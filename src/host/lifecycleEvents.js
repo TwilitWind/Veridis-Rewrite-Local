@@ -9,7 +9,9 @@ import {
 import { diffRuntimeState, refreshDiffViewer, resetDiffRuntimeState } from '../diff/state.js';
 import { isAssistantMessage } from '../diff/tracking.js';
 import { getMessageIndexFromEvent, setCurrentSwipeText } from '../chat/messageBranch.js';
-import { clearMessageDiffMeta, deleteMessageDiffSwipe, isMessageDiffReverted } from '../diff/messageMeta.js';
+import { clearMessageDiffMeta, deleteMessageDiffSwipe, getMessageDiffMeta, isMessageDiffReverted } from '../diff/messageMeta.js';
+import { recordManualEditSession } from '../diff/manualEditSessions.js';
+import { omitVariableUpdates } from '../text/variableUpdates.js';
 import { queueIncrementalChatSave } from '../chat/persistence.js';
 import { markHostChatDirtyFromIndex } from '../integrations/tauriTavern.js';
 import { getCurrentCharacterContext, getCurrentChatIdentity } from './context.js';
@@ -171,8 +173,22 @@ export function bindHostLifecycleEvents() {
             const session = generationLifecycle.getActive();
             if (session?.messageId === index) generationLifecycle.clearStreamingProgram(session.generationId);
 
-            refreshDiffViewer(index);
-            injectDiffButtonsStreamingSafe([index]);
+            // 宿主在 emit 之后才清掉编辑态并重建正文；手改计数与透视刷新都挪到
+            // 编辑关闭之后，避免打字/回车过程中按中间文本反复记账。
+            setTimeout(() => {
+                if (getAppContext().chat?.[index] !== msg) return;
+                const meta = getMessageDiffMeta(msg);
+                if (meta && !isMessageDiffReverted(msg)) {
+                    const baseline = omitVariableUpdates(meta.programMes ?? '');
+                    const current = omitVariableUpdates(msg.mes ?? '');
+                    if (recordManualEditSession(msg, baseline, current)) {
+                        markHostChatDirtyFromIndex(index);
+                        queueIncrementalChatSave();
+                    }
+                }
+                refreshDiffViewer(index);
+                injectDiffButtonsStreamingSafe([index]);
+            }, 0);
         });
     }
 

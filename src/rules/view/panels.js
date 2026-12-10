@@ -179,12 +179,12 @@ export function openEditModal(index = -1, options = {}) {
     const modal = $('#blai-rule-edit-modal');
 
     if (index === -1) {
-        $('#blai-edit-modal-title').html('<i class="fas fa-folder-plus"></i> 新增规则分组');
+        $('#blai-edit-modal-title').text('新增规则分组');
         $('#blai-edit-name').val('');
         rulesUiState.currentEditingSubrules = [{ targets: [], replacements: [], mode: 'simple', enabled: true, isEditing: false }];
     } else {
         const rule = settings.rules[index];
-        $('#blai-edit-modal-title').html('<i class="fas fa-pen"></i> 编辑分组');
+        $('#blai-edit-modal-title').text('编辑分组');
         $('#blai-edit-name').val(rule.name || '');
         rulesUiState.currentEditingSubrules = JSON.parse(JSON.stringify(rule.subRules || []));
         rulesUiState.currentEditingSubrules.forEach((sub) => {

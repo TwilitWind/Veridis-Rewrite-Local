@@ -157,8 +157,10 @@
     color: var(--blai-diff-source-manual-color);
 }
 
-/* 未选中的来源块隐藏；一个都没选时不加类，全部照常显示。 */
-#blai-diff-modal .blai-diff-source-hidden {
+/* 未选中的来源块隐藏；一个都没选时不加类，全部照常显示。
+   选择器必须比后加载的 .blai-diff-empty / .blai-diff-snippet 显示规则更具体，
+   否则隐藏类虽已加上，computed display 仍被压回 flex/blocks。 */
+#blai-diff-modal .blai-diff-modal-content [data-diff-section].blai-diff-source-hidden {
     display: none;
 }
 

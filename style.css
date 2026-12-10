@@ -960,7 +960,7 @@ body.blai-mode-sheet-open{overflow: hidden}
 .blai-diff-source[data-blai-diff-source="program"]{color: var(--blai-diff-source-program-color)}
 .blai-diff-source[data-blai-diff-source="ai"]{color: var(--blai-diff-source-ai-color)}
 .blai-diff-source-manual{color: var(--blai-diff-source-manual-color)}
-#blai-diff-modal .blai-diff-source-hidden{display: none}
+#blai-diff-modal .blai-diff-modal-content [data-diff-section].blai-diff-source-hidden{display: none}
 .blai-diff-filter-toggle{display: inline-flex;align-items: center;justify-content: center;flex: 0 0 auto;width: var(--blai-diff-head-control,var(--blai-size-28));height: var(--blai-diff-head-control,var(--blai-size-28));margin-left: 0;padding: 0;border: 0;border-radius: var(--blai-radius-sm);background-color: transparent;color: var(--text-main);font-size: var(--blai-font-12);line-height: 1;white-space: nowrap;cursor: pointer}
 .blai-diff-filter-toggle i{color: inherit}
 .blai-diff-filter-toggle.is-active,.blai-diff-filter-toggle[aria-pressed="true"]{color: var(--accent-ink)}

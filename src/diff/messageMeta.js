@@ -2,6 +2,7 @@
 import { getMessageDiffBranchKey } from '../chat/messageBranch.js';
 import { extensionName } from '../settings/defaults.js';
 import { clearMessageRuleHitTrace, shiftRuleHitTraceAfterSwipeDelete } from './ruleHitTrace.js';
+import { clearMessageManualEditSessions, shiftManualEditSessionsAfterSwipeDelete } from './manualEditSessions.js';
 import { isRecord as isObject } from '../utils/lite.js';
 
 const branchMetaKey = '__blai_diff_branch_meta';
@@ -95,6 +96,7 @@ export function pruneChatDiffMetadata(chat, retainedIndices) {
             if (firstChanged < 0) firstChanged = index;
         }
         if (clearMessageRuleHitTrace(msg) && firstChanged < 0) firstChanged = index;
+        if (clearMessageManualEditSessions(msg) && firstChanged < 0) firstChanged = index;
     }
     return firstChanged;
 }
@@ -124,6 +126,7 @@ export function deleteMessageDiffSwipe(msg, deletedIndex) {
     }
     if (Object.keys(container).length === 0) delete msg[branchMetaKey];
     if (shiftRuleHitTraceAfterSwipeDelete(msg, deletedIndex)) changed = true;
+    if (shiftManualEditSessionsAfterSwipeDelete(msg, deletedIndex)) changed = true;
     return changed;
 }
 
