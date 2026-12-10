@@ -20,10 +20,9 @@
         --blai-mobile-content-margin: var(--blai-mobile-canvas-inset);
     }
 
-    /* 反馈页每个标签页只有一个模块，正文直接铺满容器色，不再露出画布灰边；
+    /* 反馈页正文直接铺满容器色，不再露出画布灰边；
        内边距沿用五个页签共用的画布留白，视觉上内容与容器同色。 */
     #blai-purifier-popup.blai-app-shell .blai-feedback-page .blai-feedback-workspace-content {
-        --blai-mobile-content-margin: 0;
         padding: var(--blai-mobile-canvas-inset);
         border-radius: 0;
         background: var(--bg-surface);

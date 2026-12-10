@@ -89,15 +89,15 @@
     font-size: var(--blai-font-9);
 }
 
-/* 主体两栏：日志内容与反馈栏平级，两者都是容器色卡片。 */
+/* 主体两栏：外边距与模块间距都走画布 token，和工具页等模块页保持同一套留白。 */
 #blai-feedback-workspace .blai-feedback-workspace-body {
     position: relative;
     min-width: 0;
     min-height: 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--blai-size-360);
-    gap: var(--blai-space-12);
-    padding: var(--blai-space-12) var(--blai-canvas-pad) var(--blai-space-14);
+    gap: var(--blai-panel-gap);
+    padding: var(--blai-canvas-pad);
 }
 
 #blai-feedback-workspace .blai-feedback-workspace-header span {
@@ -562,13 +562,9 @@
     border-bottom: var(--blai-border-1) solid color-mix(in srgb, var(--border-color) 70%, transparent);
 }
 
-/* 宽屏两栏；用户收起后正文独占，反馈栏不再占位。 */
+/* 宽屏两栏常驻：反馈栏不提供收起，避免出现正文独占后内容被居中的怪排版。 */
 @media (min-width: 1200px) {
-    #blai-feedback-workspace[data-feedback-rail="closed"] .blai-feedback-workspace-body {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    #blai-feedback-workspace[data-feedback-rail="closed"] .blai-feedback-rail {
+    #blai-feedback-workspace .blai-feedback-rail-toggle {
         display: none;
     }
 }
@@ -587,6 +583,6 @@
         display: block;
         position: absolute;
         z-index: var(--blai-z-menu);
-        inset: var(--blai-space-12) var(--blai-canvas-pad) var(--blai-space-14);
+        inset: var(--blai-canvas-pad);
     }
 }

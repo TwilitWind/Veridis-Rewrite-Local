@@ -66,9 +66,8 @@
     gap: var(--blai-panel-gap);
 }
 
-/* 正文卡片与顶栏之间的缝隙统一走 token（顶栏铺满，正文自己留边） */
-#blai-purifier-popup .blai-home-page .blai-home-rules,
-#blai-purifier-popup .blai-feedback-page .blai-feedback-workspace-content {
+/* 首页规则卡与顶栏之间的缝隙走 token；反馈页留白由自身两栏主体的 canvas-pad 负责。 */
+#blai-purifier-popup .blai-home-page .blai-home-rules {
     margin: var(--blai-canvas-pad) !important;
 }
 
@@ -202,10 +201,9 @@
 
 @media (max-width: 600px) {
     /* 手机端首页规则卡外边距 12px，与顶栏文字起点对齐；顶栏自身不动。
-       反馈页仍沿用紧凑的 6px 边距。用变量合并为单条强制声明，不抬高闸门基线。 */
-    /* 默认档在 tokens/03-scale.css，两个页面的实际档位由 99-mobile.css 覆盖。 */
-    #blai-purifier-popup .blai-home-page .blai-home-rules,
-    #blai-purifier-popup .blai-feedback-page .blai-feedback-workspace-content {
+       反馈页留白由两栏主体的 canvas-pad 负责，不在这里再叠一层 margin。 */
+    /* 默认档在 tokens/03-scale.css，实际档位由 99-mobile.css 覆盖。 */
+    #blai-purifier-popup .blai-home-page .blai-home-rules {
         margin: var(--blai-mobile-content-margin) !important;
     }
 
