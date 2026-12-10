@@ -256,7 +256,9 @@
     }
     :is(#blai-rule-edit-modal .blai-modal-actions, #blai-subrule-edit-modal .blai-subrule-footer) {
         border-radius: 0;
-        padding-bottom: max(var(--blai-space-12), env(safe-area-inset-bottom));
+        /* 手机端底栏上下同一 token；底部含安全区，避免被手势条挡住。 */
+        padding-top: max(var(--blai-space-12), env(safe-area-inset-bottom)) !important;
+        padding-bottom: max(var(--blai-space-12), env(safe-area-inset-bottom)) !important;
     }
 
     /* 净化对比弹窗：去掉半透明遮罩与容器卡两层，整窗直接是画布底。 */

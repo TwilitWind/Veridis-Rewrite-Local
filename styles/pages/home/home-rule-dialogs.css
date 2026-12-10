@@ -159,11 +159,11 @@
     border-radius: 0 !important;
 }
 
-/* 底部保存条的底色也去掉：规则详情页只有输入框带底色 */
+/* 底部保存条的底色也去掉：规则详情页只有输入框带底色，上下留白同源。 */
 #blai-subrule-edit-modal .blai-subrule-footer {
     background: none;
     border: 0;
-    padding: var(--blai-space-10) 0 0;
+    padding: var(--blai-space-12) 0;
 }
 
 #blai-subrule-edit-modal .blai-subrule-modal-body {
@@ -385,12 +385,11 @@
     flex-shrink: 0;
 }
 
-/* 手机端两个编辑弹窗：上方留白统一交给正文的 padding-bottom，底栏只保留
-   按钮下方 12px（含安全区），不再叠一层 padding-top 造成双倍空隙。 */
+/* 手机端两个编辑弹窗：底栏上下留白同源（底部含安全区），左右沿用卡片内边距。 */
 @media screen and (max-width: 600px) {
 #blai-rule-edit-modal .blai-modal-actions,
 #blai-subrule-edit-modal .blai-subrule-footer {
-    padding: 0 var(--blai-modal-pad-x) max(var(--blai-space-12), env(safe-area-inset-bottom)) !important;
+    padding: max(var(--blai-space-12), env(safe-area-inset-bottom)) var(--blai-modal-pad-x) max(var(--blai-space-12), env(safe-area-inset-bottom)) !important;
     margin-top: 0 !important;
 }
 

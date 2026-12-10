@@ -71,12 +71,11 @@
     line-height: 1;
 }
 
-/* 需求（首页 2）：编辑规则弹窗底部按钮不再强制铺满一行 */
+/* 编辑分组弹窗底部按钮不再强制铺满一行；上下内边距由 home-rule-dialogs-detail.css 统一给。 */
 #blai-rule-edit-modal .blai-modal-actions {
     justify-content: flex-end;
     gap: var(--blai-space-10);
     margin-top: var(--blai-space-6);
-    padding-top: 0;
     border-top: 0;
 }
 
@@ -293,7 +292,7 @@
     text-align: center;
 }
 
-/* 底栏按钮上下留白统一由 home-breakpoints.css 的 padding 提供（各 12px），
+/* 底栏按钮上下留白统一由 home-rule-dialogs-detail.css 提供（各 12px），
    这里只保留 gap，不再单独压 padding-top，否则桌面会变成上 10 / 下 12。 */
 #blai-rule-edit-modal .blai-modal-actions, #blai-subrule-edit-modal .blai-subrule-footer {
     gap: var(--blai-space-8) !important;
