@@ -251,6 +251,17 @@
     font-family: inherit;
 }
 
+/* 占位符统一用主题次级文字，避免浏览器默认中性灰在冷灰深色字段上显黄。
+   酒馆对 .text_pole / textarea 的 ::placeholder 用 --SmartThemeEmColor !important；
+   把该变量重定向到本控件即可沿用宿主声明，不需要再叠一条 !important。 */
+.blai-scope :is(input, textarea) {
+    --SmartThemeEmColor: var(--blai-input-placeholder);
+}
+.blai-scope :is(input, textarea)::placeholder {
+    color: var(--blai-input-placeholder);
+    opacity: 1;
+}
+
 .blai-textarea {
     padding: var(--blai-input-pad-area);
     resize: vertical;

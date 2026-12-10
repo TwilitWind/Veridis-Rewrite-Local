@@ -1,4 +1,3 @@
-/* css-frame-guard: allow .blai-subrule-card */
 /* css-frame-guard: allow .blai-regex-flags-chip */
 /* css-frame-guard: allow .blai-edit-filter-item */
 /* 编辑器设置齿轮：顶栏只留一个入口，两项偏好收进勾选菜单。 */
@@ -71,7 +70,7 @@
     margin-bottom: var(--blai-space-12);
 }
 
-/* 规则列表靠留白分组；每条规则用抬起面从画布色弹窗里浮出。 */
+/* 规则列表靠留白分组；每条规则只用抬起面从画布色弹窗里浮出，不额外画边框。 */
 #blai-rule-edit-modal #blai-edit-subrules-container {
     display: flex;
     flex-direction: column;
@@ -87,7 +86,7 @@
     position: relative;
     margin: 0;
     padding: var(--blai-space-14);
-    border: var(--blai-border-1) solid var(--border-color);
+    border: 0;
     border-radius: var(--blai-radius-lg);
     background: var(--bg-surface);
     box-shadow: none;

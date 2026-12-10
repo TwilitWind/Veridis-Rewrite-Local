@@ -1,4 +1,3 @@
-/* css-frame-guard: allow .blai-subrule-card */
 /* ---------------------------------------------------------------------------
  * 编辑分组 / 编辑子规则：整卡画布色，顶栏底栏同色且不画边框。
  * 卡片面比抬起面（输入框/规则卡）暗一档，明度差由 --bg-base 与 --bg-surface
@@ -190,7 +189,8 @@
     background: transparent;
 }
 
-#blai-rule-edit-modal #blai-edit-subrules-container .blai-subrule-card,
+/* 规则卡只靠抬起面与卡间距表达层级，边框已在 home-rule-dialogs.css 清掉。
+   空态与替换项分段保留边界，它们不是「规则卡」。 */
 #blai-rule-edit-modal #blai-edit-subrules-container .blai-subrule-empty,
 #blai-subrule-edit-modal .blai-subrule-rewrite-segment {
     border: var(--blai-border-1) solid var(--border-color);
