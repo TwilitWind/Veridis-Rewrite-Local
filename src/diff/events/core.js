@@ -25,7 +25,8 @@ import { syncDiffTypographyState } from '../typography.js';
 import { assignDiffRevertItemIds } from '../pickRevert.js';
 import { requestManualAiRewriteForMessage } from '../../aiRewrite/index.js';
 import { closeMenuPopover, openMenuPopover } from '../../ui/popover.js';
-import { buildEmptyRewriteHint } from '../emptyHint.js';
+import { buildEmptyRewriteHint, buildFilterEmptyHtml } from '../emptyHint.js';
+import { getVisibleDiffSections } from '../sourceFilter.js';
 import { buildBaselineEmptyHtml, buildManualEditHintHtml, buildRevertedEmptyHtml, buildRevertedHistoryLostHtml, mountDiffRewriteHelp, mountDiffSourceLegend } from '../diffCopy.js';
 import { createDiffInteractions } from './interactions.js';
 
@@ -233,7 +234,7 @@ export function createDiffEventsCore() {
         syncDiffStats,
         syncDiffNavState,
         syncDiffPickModeState,
-        syncDiffFilterState,
+        syncDiffFilterControls,
         setDiffFilterEnabled,
         toggleDiffSourceFilter,
         navigateDiffItems,
@@ -275,7 +276,7 @@ export function createDiffEventsCore() {
         syncDiffPickModeState(null);
         diffRuntimeState.diffFilterEnabled = false;
         diffRuntimeState.diffSelectedSources = [];
-        syncDiffFilterState();
+        syncDiffFilterControls();
         const $diffModal = $('#blai-diff-modal');
         fadeOutThen($diffModal, () => $diffModal.hide());
         diffRuntimeState.currentMessage = null;
@@ -288,6 +289,8 @@ export function createDiffEventsCore() {
         if (!msg) { closeDiffModal(); return; }
         const meta = getMessageDiffMeta(msg);
         const mode = extension_settings[extensionName].diffViewMode === 'full' ? 'full' : 'snippet';
+        // 本轮渲染的可见来源：null 表示全部；筛选变化时由交互层触发本函数重跑。
+        const visibleSections = getVisibleDiffSections();
         closeDiffRelatedModal();
         syncDiffPreferenceMenuState();
         syncDiffRevertToggleState(msg);
@@ -325,7 +328,7 @@ export function createDiffEventsCore() {
         contentEl.html('<div class="blai-diff-empty"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i><span class="blai-diff-empty-text">正在比较文本…</span></div>');
         let rendered;
         try {
-            rendered = await renderDiffDocumentInBackground(pairs, mode, { signal: controller.signal });
+            rendered = await renderDiffDocumentInBackground(pairs, mode, { signal: controller.signal, visibleSections });
         } catch (error) {
             if (controller.signal.aborted) return;
             contentEl.html(`<div class="blai-diff-empty"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span class="blai-diff-empty-text">文本比较失败：${escapeHtml(error.message)}</span></div>`);
@@ -337,17 +340,17 @@ export function createDiffEventsCore() {
         }
         if (controller.signal.aborted || diffRuntimeState.currentMessage !== msg
             || getDiffMessageByIndex(index) !== msg || getMessageDiffBranchKey(msg) !== branchKey) return;
-        // 手改提示是「手改」来源在弹窗里的可见载体，带上 data-diff-section 供筛选隐藏。
-        const notice = hasManualEdit(msg, meta) ? buildManualEditHintHtml() : '';
-        const empty = buildEmptyRewriteHint();
+        // 手改提示属于「手改」来源，只有该来源参与渲染时才出现。
+        const showManual = visibleSections === null || visibleSections.includes('manual');
+        const notice = showManual && hasManualEdit(msg, meta) ? buildManualEditHintHtml() : '';
+        // 筛选后没有任何命中时说明筛选结果，不套用「本次净化没有改写」的规则诊断。
+        const empty = visibleSections === null ? buildEmptyRewriteHint() : buildFilterEmptyHtml();
         contentEl.html(notice + (mode === 'full'
             ? `<div class="blai-diff-full-text">${rendered.join('') || empty}</div>`
             : rendered.join('<hr class="blai-diff-divider">') || empty));
         assignDiffRevertItemIds($('#blai-diff-modal-content').get(0));
         syncDiffStats(msg);
-        // 渲染完按当前筛选/定位状态重建：来源筛选用属性挂在弹窗上由 CSS 隐藏块，
-        // 定位高亮因 DOM 重建需清掉并复位，避免指向已不存在的节点。
-        syncDiffFilterState();
+        // DOM 已按可见来源重建，定位索引随之复位，避免指向已不存在的节点。
         diffRuntimeState.diffNavIndex = -1;
         syncDiffNavState();
         syncDiffPickModeState(msg);
@@ -364,7 +367,7 @@ export function createDiffEventsCore() {
         syncDiffRelatedModeState,
         showRelatedRulesForDiffElement,
         syncDiffPreferenceMenuState,
-        syncDiffFilterState,
+        syncDiffFilterControls,
         setDiffFilterEnabled,
         toggleDiffSourceFilter,
         navigateDiffItems,

@@ -9,8 +9,8 @@ export const diffRuntimeState = {
     diffRelatedRuleMode: false,
     diffPickMode: false,
     // 改写来源筛选与逐条定位：会话内状态，不持久化（跟随每次打开弹窗重建）。
+    // 筛选口径见 sourceFilter.js：enabled 只管面板展开，selected 才决定渲染哪些来源。
     diffFilterEnabled: false,
-    // 多选来源：空数组表示不筛选；关闭筛选行时清空。
     diffSelectedSources: [],
     diffNavIndex: -1,
 };

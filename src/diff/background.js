@@ -29,8 +29,9 @@ function runComparison(kind, payload, signal) {
     });
 }
 
-export function renderDiffDocumentInBackground(pairs, mode, { signal } = {}) {
-    return runComparison('document', { pairs, mode }, signal);
+/** visibleSections 为 null 表示全部来源；数组表示只渲染这些来源的改写。 */
+export function renderDiffDocumentInBackground(pairs, mode, { signal, visibleSections = null } = {}) {
+    return runComparison('document', { pairs, mode, visibleSections }, signal);
 }
 
 export function compareTextPairsInBackground(pairs, { signal } = {}) {

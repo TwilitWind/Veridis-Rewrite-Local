@@ -227,6 +227,15 @@
     margin-bottom: 0;
 }
 
+/* 来源筛选空态：沿用提示块排版，只调淡边框，底色继承弹窗容器，避免被误读成规则诊断。 */
+#blai-diff-modal .blai-diff-modal-content .blai-diff-filter-empty {
+    border-color: color-mix(in srgb, var(--text-secondary) 12%, var(--border-color));
+}
+
+#blai-diff-modal .blai-diff-modal-content .blai-diff-filter-empty > i:first-child {
+    color: var(--text-secondary);
+}
+
 /* 手机端：透视属长文本重内容，用全屏自适应而非居中卡片。
    本段在 00-diff.css 之后构建，压过其中「85vh 居中 + 圆角边框卡片」的旧写法；
    旧写法不删是为了平板/桌面仍走那套尺寸。 */

@@ -8,6 +8,7 @@ import { refreshMessageDisplay } from '../../chat/display.js';
 import { markHostChatDirtyFromIndex } from '../../integrations/tauriTavern.js';
 import { queueIncrementalChatSave } from '../../chat/persistence.js';
 import { diffRuntimeState, getCurrentDiffIndex } from '../state.js';
+import { DIFF_SOURCE_SECTIONS, getVisibleDiffSections, sameVisibleSections } from '../sourceFilter.js';
 import { injectDiffButtons } from '../view.js';
 import {
     clearMessageDisplayText,
@@ -58,8 +59,8 @@ export function createDiffInteractions({
     };
 
 
-    // 筛选与逐条定位：改写项已由 assignDiffRevertItemIds 按 del/ins 配对编号，
-    // 这里按编号收集「当前可见」的项，供定位箭头与计数共用。隐藏项（被来源筛选掉）不参与。
+    // 改写项已由 assignDiffRevertItemIds 按 del/ins 配对编号。
+    // 筛选发生在渲染阶段，正文里不会残留被筛掉的来源，所以这里直接按 DOM 顺序收集即可。
     const getVisibleRevertItems = () => {
         const content = document.getElementById('blai-diff-modal-content');
         if (!content) return [];
@@ -67,8 +68,6 @@ export function createDiffInteractions({
         content.querySelectorAll('[data-blai-revert-item]').forEach((node) => {
             const id = node.getAttribute('data-blai-revert-item');
             if (!id) return;
-            // offsetParent 为 null：元素自身或祖先被 display:none（筛选隐藏）。
-            if (node.offsetParent === null) return;
             let group = grouped.get(id);
             if (!group) { group = []; grouped.set(id, group); }
             group.push(node);
@@ -98,14 +97,13 @@ export function createDiffInteractions({
     };
 
 
-    // 筛选开关只负责展开/收起筛选行；行内三项可多选，隐藏未选中的来源块。
-    // 一项都没选＝不筛选；关闭开关会清空选择。选中态只给背景胶囊，不加边框。
-    const syncDiffFilterState = () => {
+    // 只回显面板与 chip 的选中态；正文由 renderDiffModalContent 按可见来源重渲染。
+    // 一项都没选＝不筛选；关闭开关会清空选择。
+    const syncDiffFilterControls = () => {
         const enabled = diffRuntimeState.diffFilterEnabled === true;
         const selected = diffRuntimeState.diffSelectedSources;
         const panel = document.getElementById('blai-diff-filter-panel');
         if (panel) panel.hidden = !enabled;
-        document.getElementById('blai-diff-modal')?.setAttribute('data-diff-filter-enabled', String(enabled));
         $('#blai-diff-filter-toggle')
             .toggleClass('is-active', enabled)
             .attr('aria-pressed', enabled ? 'true' : 'false')
@@ -115,41 +113,32 @@ export function createDiffInteractions({
             chip.classList.toggle('is-active', active);
             chip.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
-        // 整块重渲染后重建可见集合；未选任何来源时不加隐藏类。
-        $('#blai-diff-modal-content [data-diff-section]').each((_, node) => {
-            const section = node.getAttribute('data-diff-section');
-            const hide = enabled && selected.length > 0 && !selected.includes(section);
-            node.classList.toggle('blai-diff-source-hidden', hide);
-        });
     };
 
-    const resetDiffFilterVisibility = () => {
-        clearNavHighlight();
+    // 筛选变化后重新比较：正文、逐条定位与撤回勾选都只基于选中的来源生成。
+    // 单纯展开/收起面板不改变可见来源，不需要比较。
+    const rerenderForFilter = (before) => {
+        syncDiffFilterControls();
+        if (sameVisibleSections(before, getVisibleDiffSections())) return;
         diffRuntimeState.diffNavIndex = -1;
-        syncDiffNavState();
-        // 被筛掉的项若已勾选，确认撤回会误伤隐藏内容；一并清掉并刷新确认按钮。
-        $('#blai-diff-modal-content .blai-diff-change-picked').each((_, node) => {
-            if (node.offsetParent === null) node.classList.remove('blai-diff-change-picked');
-        });
-        syncDiffPickConfirmState();
+        renderDiffModalContent(getCurrentDiffIndex());
     };
 
     const setDiffFilterEnabled = (enabled) => {
+        const before = getVisibleDiffSections();
         diffRuntimeState.diffFilterEnabled = enabled === true;
         if (!diffRuntimeState.diffFilterEnabled) diffRuntimeState.diffSelectedSources = [];
-        syncDiffFilterState();
-        resetDiffFilterVisibility();
+        rerenderForFilter(before);
     };
 
     const toggleDiffSourceFilter = (source) => {
-        if (!diffRuntimeState.diffFilterEnabled) return;
-        if (!['program', 'ai', 'manual'].includes(source)) return;
-        const selected = diffRuntimeState.diffSelectedSources;
-        const at = selected.indexOf(source);
-        if (at >= 0) selected.splice(at, 1);
-        else selected.push(source);
-        syncDiffFilterState();
-        resetDiffFilterVisibility();
+        if (!diffRuntimeState.diffFilterEnabled || !DIFF_SOURCE_SECTIONS.includes(source)) return;
+        const before = getVisibleDiffSections();
+        const selected = diffRuntimeState.diffSelectedSources.includes(source)
+            ? diffRuntimeState.diffSelectedSources.filter(item => item !== source)
+            : [...diffRuntimeState.diffSelectedSources, source];
+        diffRuntimeState.diffSelectedSources = DIFF_SOURCE_SECTIONS.filter(item => selected.includes(item));
+        rerenderForFilter(before);
     };
 
 
@@ -280,7 +269,7 @@ export function createDiffInteractions({
         syncDiffStats,
         syncDiffNavState,
         syncDiffPickModeState,
-        syncDiffFilterState,
+        syncDiffFilterControls,
         setDiffFilterEnabled,
         toggleDiffSourceFilter,
         navigateDiffItems,

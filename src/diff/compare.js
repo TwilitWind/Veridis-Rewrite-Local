@@ -327,8 +327,7 @@ function groupComposedOperations(operations) {
             group.push(operations[j]);
             j++;
         }
-        const attr = section ? ` data-diff-section="${section}"` : '';
-        const html = `<span class="blai-diff-change-group"${attr}>${group.map(item => renderDiffOperation(item, item.section)).join('')}</span>`;
+        const html = `<span class="blai-diff-change-group">${group.map(item => renderDiffOperation(item, item.section)).join('')}</span>`;
         grouped.push({
             type: group.some(item => item.type === 'insert') ? 'insert' : 'delete',
             text: group.map(item => item.text).join(''),
@@ -352,9 +351,18 @@ function sliceDisplayRun(run, start, end) {
     };
 }
 
-/** 现有的整段/片段渲染器，现在消费各自独立记录的配对。 */
-export function renderDiffDocument(pairs, mode) {
+/**
+ * 整段/片段渲染器。
+ * @param {string[]|null} options.visibleSections 允许出现的来源；null 表示不过滤。
+ * 筛选在生成 HTML 时就完成：不输出未选中来源的 del/ins，也不给外层块留隐藏类。
+ */
+export function renderDiffDocument(pairs, mode, { visibleSections = null } = {}) {
     const blocks = [];
+    const sections = visibleSections === null ? null : new Set(visibleSections);
+    const isVisible = operation => !sections
+        || operation.type === 'equal'
+        || sections.has(operation.section);
+    const hasVisibleChange = operations => operations.some(operation => operation.type !== 'equal' && isVisible(operation));
     const stageOperations = pairs.map(pair => ({
         section: pair.section,
         operations: getDifferencePairOperations(pair),
@@ -362,22 +370,24 @@ export function renderDiffDocument(pairs, mode) {
 
     if (mode === 'full') {
         // 全文模式把各阶段差异合成同一段正文：程序改动与用户手改不再各起一段。
+        // 合成仍用全部阶段，保证坐标不错位；只在输出时丢掉未选中的来源块。
         const composed = composeFullDiffOperations(stageOperations);
-        if (!composed.some(operation => operation.type !== 'equal')) return blocks;
-        const grouped = groupComposedOperations(composed);
-        blocks.push(...renderFullTextDiffBlocks(
+        if (!hasVisibleChange(composed)) return blocks;
+        const grouped = groupComposedOperations(composed).filter(isVisible);
+        const html = renderFullTextDiffBlocks(
             grouped,
             (operation) => operation.html ?? renderDiffOperation(operation, operation.section),
             {},
-            '',
-        ));
+            { changesOnly: sections !== null },
+        );
+        if (html) blocks.push(html);
         return blocks;
     }
 
     // 片段模式与全文模式共用一次多阶段合成：程序改写与用户手改不再各起一段。
-    // 差异标签自带来源属性，筛选仍能单独隐藏；撤回坐标也来自合成后的同一次计算。
+    // 合成用于保持撤回坐标，片段是否输出与片段内保留哪些 del/ins 都按可见来源决定。
     const composed = composeFullDiffOperations(stageOperations);
-    if (!composed.some(operation => operation.type !== 'equal')) return blocks;
+    if (!hasVisibleChange(composed)) return blocks;
     const finalPair = pairs[pairs.length - 1];
     const finalRanges = collectAiScopeSegments(finalPair.newText);
     const runs = composed
@@ -429,34 +439,37 @@ export function renderDiffDocument(pairs, mode) {
             runStart = runEnd;
             runIndex++;
         }
-        if (parts.some(part => part.type !== 'equal')) {
-            // 一个片段里可能同时有程序与手改来源；整块不标 section，
-            // 由内部 del/ins 各自带来源属性供筛选隐藏。
-            blocks.push(`<div class="blai-diff-snippet">${renderDiffOperations(parts)}</div>`);
+        // 一个片段里可能同时有多个来源：只留下可见来源的 del/ins，
+        // 上下文（equal）照常保留；没有任何可见改写时整段不输出。
+        const visibleParts = sections ? parts.filter(isVisible) : parts;
+        if (visibleParts.some(part => part.type !== 'equal')) {
+            blocks.push(`<div class="blai-diff-snippet">${renderDiffOperations(visibleParts)}</div>`);
         }
     }
     return blocks;
 }
 
-export function renderFullTextDiffBlocks(operations = [], renderOperation = renderDiffOperation, classNames = {}, section = '') {
+/**
+ * 全文按换行切成块。changesOnly 用于来源筛选：没有可见改写的纯上下文块不输出，
+ * 避免出现「只选了 AI 却还显示整段原文」。深度清理等调用方保持默认全量。
+ */
+export function renderFullTextDiffBlocks(operations = [], renderOperation = renderDiffOperation, classNames = {}, { changesOnly = false } = {}) {
     const normalClassName = classNames.normal || 'blai-diff-full-normal';
     const modifiedClassName = classNames.modified || 'blai-diff-full-modified';
-    // 来源标记：透视弹窗按 section 筛选/隐藏整块；深度清理不传 section，不产生该属性。
-    const sectionAttr = section ? ` data-diff-section="${section}"` : '';
     const blocks = [];
     let currentParts = [];
     let currentHasChange = false;
 
     const flushBlock = () => {
         const html = currentParts.join('').trim();
-        if (!html) {
+        if (!html || (changesOnly && !currentHasChange)) {
             currentParts = [];
             currentHasChange = false;
             return;
         }
 
         const className = currentHasChange ? modifiedClassName : normalClassName;
-        blocks.push(`<div class="${className}"${sectionAttr}>${html}</div>`);
+        blocks.push(`<div class="${className}">${html}</div>`);
         currentParts = [];
         currentHasChange = false;
     };

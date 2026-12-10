@@ -4,7 +4,7 @@ import { getTextDiffOperations, renderDiffDocument } from './compare.js';
 self.onmessage = ({ data }) => {
     try {
         let result;
-        if (data.kind === 'document') result = renderDiffDocument(data.pairs, data.mode);
+        if (data.kind === 'document') result = renderDiffDocument(data.pairs, data.mode, { visibleSections: data.visibleSections });
         else if (data.kind === 'pairs') {
             result = data.pairs.map(pair => getTextDiffOperations(pair.oldText, pair.newText));
         } else throw new Error('无法识别的文本比较请求。');

@@ -20,7 +20,7 @@ export function bindDiffEventHandlers(core) {
         closeDiffRelatedModal,
         showRelatedRulesForDiffElement,
         syncDiffPreferenceMenuState,
-        syncDiffFilterState,
+        syncDiffFilterControls,
         setDiffFilterEnabled,
         toggleDiffSourceFilter,
         navigateDiffItems,
@@ -34,7 +34,7 @@ export function bindDiffEventHandlers(core) {
     } = core;
 
     diffRuntimeState.diffModalClose = closeDiffModal;
-    syncDiffFilterState();
+    syncDiffFilterControls();
 
     diffRuntimeState.diffModalRefresh = (index) => {
         if ($('#blai-diff-modal').is(':visible')) renderDiffModalContent(index);
@@ -227,8 +227,8 @@ export function bindDiffEventHandlers(core) {
     });
 
 
-    // 筛选只展开/收起右侧的筛选行；来源图例纯展示，不再承担筛选交互。
-    // 行内三项可多选，再点同一项取消；都不触碰勾选态与已落盘设置。
+    // 筛选开关只展开/收起筛选行；三项可多选，再点同一项取消。
+    // 可见来源变化由交互层触发正文重渲染，来源图例仍只是展示，不碰落盘设置。
     $(document).off('click', '#blai-diff-filter-toggle').on('click', '#blai-diff-filter-toggle', function(e) {
         e.preventDefault();
         e.stopPropagation();

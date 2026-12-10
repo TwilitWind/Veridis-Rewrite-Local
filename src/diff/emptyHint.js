@@ -16,3 +16,11 @@ export function buildEmptyRewriteHint() {
         : '当前规则在这条原文上没有命中任何替换项，原文与净化结果一致。';
     return `<div class="blai-diff-empty"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span class="blai-diff-empty-text">本次净化没有产生改写。${reason}</span></div>`;
 }
+
+/** 来源筛选没有命中时的空态：只解释筛选结果，不重复规则诊断。 */
+export function buildFilterEmptyHtml() {
+    return '<div class="blai-diff-empty blai-diff-filter-empty">'
+        + '<i class="fa-solid fa-filter" aria-hidden="true"></i>'
+        + '<span class="blai-diff-empty-text">当前筛选下没有改写内容，换个来源看看。</span>'
+        + '</div>';
+}

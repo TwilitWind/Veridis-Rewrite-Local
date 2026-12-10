@@ -74,7 +74,7 @@ export function buildRevertedHistoryLostHtml() {
 }
 
 export function buildManualEditHintHtml() {
-    return '<div class="blai-diff-empty" data-diff-section="manual">'
+    return '<div class="blai-diff-empty">'
         + '<i class="fa-solid fa-pen" aria-hidden="true"></i>'
         + '<span class="blai-diff-empty-text">当前消息已被手动编辑；下方已标出手改内容。撤回会保留你的改动，与手改重叠或无法定位的改写项会跳过。</span>'
         + '</div>';
