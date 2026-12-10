@@ -120,9 +120,9 @@
 }@media (hover: hover) {
 
 
-#blai-feedback-workspace .blai-feedback-workspace-header button:hover {
-    background: var(--blai-control-hover-bg);
-    color: var(--blai-control-hover-ink);
+#blai-feedback-workspace .blai-feedback-workspace-header button:not(.is-active):not([aria-pressed="true"]):hover {
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
 }
 }
 

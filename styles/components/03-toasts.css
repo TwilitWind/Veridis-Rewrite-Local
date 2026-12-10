@@ -96,8 +96,8 @@
    让弹窗顶栏的叉号、返回箭头都拿到同一套圆角高亮。 */
 .blai-modal-shell:not(#blai-rule-search-modal) .blai-icon-btn:not(.blai-subrule-pref-toggle):hover
 {
-    background: var(--blai-control-hover-bg) !important;
-    color: var(--blai-control-hover-ink) !important;
+    background: var(--blai-state-hover-bg) !important;
+    color: var(--blai-state-hover-ink) !important;
     transform: none !important;
 }
 }
@@ -132,14 +132,19 @@
     font-size: var(--blai-modal-btn-font-size);
     font-weight: var(--blai-modal-btn-font-weight);
     box-shadow: none;
-}@media (hover: hover) {
-
-
-.blai-modal-shell .blai-primary-btn:not(.blai-danger-btn), .blai-modal-shell .blai-primary-btn:not(.blai-danger-btn):hover {
+}
+.blai-modal-shell .blai-primary-btn:not(.blai-danger-btn) {
     background: var(--accent-color) !important;
     border-color: var(--blai-border-highlight) !important;
     color: var(--accent-contrast) !important;
+}@media (hover: hover) {
+.blai-modal-shell .blai-primary-btn:not(.blai-danger-btn):hover {
+    background: var(--blai-state-primary-hover-bg) !important;
 }
+}
+/* 主按钮点击：同色加深，双端生效；不放在 hover 查询里。 */
+.blai-modal-shell .blai-primary-btn:not(.blai-danger-btn):active {
+    background: var(--blai-state-primary-active-bg) !important;
 }
 
 #blai-risk-confirm-modal .blai-risk-confirm-card, #blai-risk-info-modal .blai-risk-info-card {
@@ -361,8 +366,8 @@
 #blai-diff-modal select option:checked,
 #blai-preset-import-choice-modal select option:checked,
 #blai-feedback-workspace select option:checked {
-    background-color: var(--blai-dropdown-active-bg) !important;
-    color: var(--blai-dropdown-active-ink) !important;
+    background-color: var(--blai-state-selected-bg) !important;
+    color: var(--blai-state-selected-ink) !important;
 }
 
 #blai-purifier-popup select option:disabled,

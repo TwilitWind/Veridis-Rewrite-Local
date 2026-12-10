@@ -83,15 +83,20 @@
 
 
 #blai-feedback-workspace .blai-feedback-primary:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--accent-color) 88%, var(--text-main));
+    background: var(--blai-state-primary-hover-bg);
 }
-}@media (hover: hover) {
+}
+/* 提交按钮点击：同色加深，双端生效。 */
+#blai-feedback-workspace .blai-feedback-primary:active:not(:disabled) {
+    background: var(--blai-state-primary-active-bg);
+}
+@media (hover: hover) {
 
 
 #blai-feedback-workspace .blai-feedback-file-trigger:hover,
 #blai-feedback-workspace .blai-feedback-diagnostic-heading button:hover {
-    background: var(--blai-control-hover-bg);
-    color: var(--blai-control-hover-ink);
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
 }
 }
 

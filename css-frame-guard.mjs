@@ -87,7 +87,7 @@ function hasOpaqueBackground(decl) {
 }
 
 /* 交互态的底色是瞬时反馈，不是控件的常驻背景框。
-   插件统一用 --blai-control-hover-bg 给裸图标控件做 hover 高亮，闸门不应拦这类规则。 */
+   插件统一用 --blai-state-hover-bg 给裸图标控件做 hover 高亮，闸门不应拦这类规则。 */
 function isInteractionState(selector) {
     return /:(?:hover|active|focus(?:-visible|-within)?)\b/i.test(selector);
 }
@@ -566,8 +566,8 @@ function runSelfTest() {
         { name: '组合控件允许边框', css: '.blai-input-addon { border: 1px solid var(--border-color); }', expect: null },
         { name: '登记豁免允许边框', css: '/* css-frame-guard: allow .foo */\n.foo { border: 1px solid var(--border-color); }', expect: null },
         { name: 'UI 控件新增背景框应拦截', css: '.blai-icon-btn { background: var(--bg-surface); }', expect: '请删掉背景框' },
-        { name: 'hover 高亮底是反馈不拦截', css: '.blai-icon-btn:hover { background: var(--blai-control-hover-bg); }', expect: null },
-        { name: 'active 按下底是反馈不拦截', css: '.blai-icon-btn:active { background: var(--blai-control-hover-bg); }', expect: null },
+        { name: 'hover 高亮底是反馈不拦截', css: '.blai-icon-btn:hover { background: var(--blai-state-hover-bg); }', expect: null },
+        { name: 'active 按下底是反馈不拦截', css: '.blai-icon-btn:active { background: var(--blai-state-active-bg); }', expect: null },
         { name: 'box-shadow:none 是清除不是背景框', css: '.blai-icon-btn { box-shadow: none !important; }', expect: null },
         { name: '清除边框不应拦截', css: '.foo { border: 0 !important; background: transparent; }', expect: null },
     ];

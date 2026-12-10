@@ -96,8 +96,8 @@
 
 
 #blai-purifier-popup .blai-preset-actions-toggle:hover {
-    background: var(--blai-control-hover-bg);
-    color: var(--blai-control-hover-ink);
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
 }
 }
 
@@ -165,20 +165,26 @@
 }@media (hover: hover) {
 
 
-.blai-preset-menu .blai-preset-menu-item:hover,
+.blai-preset-menu .blai-preset-menu-item:hover {
+    outline: none;
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
+    font-weight: var(--blai-dropdown-item-weight);
+}
+}
 .blai-preset-menu .blai-preset-menu-item[aria-selected="true"],
 .blai-preset-menu .blai-preset-menu-item:focus-visible {
     outline: none;
-    background: var(--blai-dropdown-active-bg);
-    color: var(--blai-dropdown-active-ink);
+    background: var(--blai-state-selected-bg);
+    color: var(--blai-state-selected-ink);
     font-weight: var(--blai-dropdown-item-weight);
 }
-}@media (hover: hover) {
+@media (hover: hover) {
 
 
 /* 悬停只改文字色：底色已被强声明写死，这里再加一条强声明只会把层叠搞得更硬。 */
 #blai-purifier-popup .blai-home-preset-select:hover {
-    color: var(--accent-ink);
+    color: var(--blai-state-hover-ink);
 }
 }
 
@@ -264,8 +270,8 @@
 
 
 #blai-purifier-popup .blai-home-dataset-actions button:hover {
-    background: var(--blai-control-bg-hover);
-    color: var(--text-main);
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
 }
 }
 
@@ -321,8 +327,8 @@
 
 #blai-purifier-popup .blai-home-toolbar-button:hover,
 #blai-purifier-popup .blai-home-toolbar-button-primary:hover {
-    background: var(--blai-control-hover-bg);
-    color: var(--blai-control-hover-ink);
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
 }
 }
 
@@ -379,8 +385,8 @@
 
 
 #blai-purifier-popup .blai-home-batch-actions button:hover {
-    background: color-mix(in srgb, var(--text-main) 6%, transparent);
-    color: var(--accent-ink);
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
 }
 }
 
@@ -540,8 +546,8 @@
 
 
 #blai-purifier-popup .blai-home-card-menu-toggle:hover, #blai-purifier-popup .blai-home-card-pencil:hover {
-    background: var(--blai-control-hover-bg);
-    color: var(--blai-control-hover-ink);
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
 }
 }
 
@@ -633,13 +639,17 @@
 
 @media (hover: hover) {
     .blai-home-sort-menu-item:hover,
-    .blai-home-sort-menu-item:focus-visible,
-    .blai-home-more-item:hover,
-    .blai-home-more-item:focus-visible {
+    .blai-home-more-item:hover {
         outline: none;
-        background: var(--blai-dropdown-active-bg);
-        color: var(--blai-dropdown-active-ink);
+        background: var(--blai-state-hover-bg);
+        color: var(--blai-state-hover-ink);
     }
+}
+.blai-home-sort-menu-item:focus-visible,
+.blai-home-more-item:focus-visible {
+    outline: none;
+    background: var(--blai-state-selected-bg);
+    color: var(--blai-state-selected-ink);
 }
 
 /* 不能复用 .blai-preset-menu-item：那是预设切换的委托选择器，会误切预设并清空规则。 */
@@ -667,14 +677,18 @@
 .blai-home-group-filter-menu .blai-home-group-filter-item[aria-selected="true"] {
     color: var(--accent-ink);
 }@media (hover: hover) {
-
-.blai-home-group-filter-menu .blai-home-group-filter-item:hover,
-.blai-home-group-filter-menu .blai-home-group-filter-item:focus-visible {
+.blai-home-group-filter-menu .blai-home-group-filter-item:hover {
     outline: none;
-    background: var(--blai-dropdown-active-bg);
-    color: var(--blai-dropdown-active-ink);
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
     font-weight: var(--blai-dropdown-item-weight);
 }
+}
+.blai-home-group-filter-menu .blai-home-group-filter-item:focus-visible {
+    outline: none;
+    background: var(--blai-state-selected-bg);
+    color: var(--blai-state-selected-ink);
+    font-weight: var(--blai-dropdown-item-weight);
 }
 
 /* 排序模式只留「完成 / 取消」，普通动作整组让位，手机端不会多挤一排按钮。 */

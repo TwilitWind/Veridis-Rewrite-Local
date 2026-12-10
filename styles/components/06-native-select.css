@@ -138,13 +138,14 @@
     cursor: pointer;
     box-sizing: border-box;
 }@media (hover: hover) {
-
-
-.blai-native-select-item:hover,
-.blai-native-select-item[aria-selected="true"] {
-    background: var(--blai-dropdown-active-bg);
-    color: var(--blai-dropdown-active-ink);
+.blai-native-select-item:hover {
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
 }
+}
+.blai-native-select-item[aria-selected="true"] {
+    background: var(--blai-state-selected-bg);
+    color: var(--blai-state-selected-ink);
 }
 
 .blai-native-select-item[aria-disabled="true"] {

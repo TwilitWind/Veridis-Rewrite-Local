@@ -166,8 +166,8 @@
 
 
 #blai-purifier-popup .blai-clean-mode-card:hover {
-    background: var(--bg-surface);
-    color: var(--text-main);
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
 }
 }
 
@@ -295,14 +295,14 @@
 
 
 #blai-purifier-popup .blai-clean-toolbar-button:hover {
-    background: var(--blai-control-hover-bg);
-    color: var(--blai-control-hover-ink);
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
+}
 }
 
-/* 持续态仍用强调色标识，不铺底色。 */
+/* 持续态仍用强调色标识，不铺底色；不跟 hover 一起包在媒体查询里。 */
 #blai-purifier-popup .blai-clean-toolbar-button.is-active {
-    color: var(--accent-ink);
-}
+    color: var(--blai-state-selected-ink);
 }
 
 #blai-purifier-popup .blai-clean-toolbar-button > i {

@@ -189,8 +189,8 @@
 
 .blai-diff-filter-toggle:hover,
 .blai-diff-filter-chip:hover {
-    background-color: var(--blai-control-hover-bg);
-    color: var(--blai-control-hover-ink);
+    background-color: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
 }
 }
 
@@ -257,8 +257,8 @@
 
 
 .blai-diff-nav-btn:hover:not(:disabled) {
-    background-color: var(--blai-control-hover-bg);
-    color: var(--blai-control-hover-ink);
+    background-color: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
 }
 }
 
@@ -441,8 +441,8 @@
 
 
 .blai-diff-actions-item:hover {
-    background: var(--blai-dropdown-active-bg) !important;
-    color: var(--blai-dropdown-active-ink) !important;
+    background: var(--blai-state-hover-bg) !important;
+    color: var(--blai-state-hover-ink) !important;
 }
 }
 
@@ -559,7 +559,7 @@
 
 .blai-diff-related-candidate:hover {
     border-color: var(--blai-border-highlight) !important;
-    background: var(--bg-surface) !important;
+    background: var(--blai-state-hover-bg) !important;
 }
 }
 
@@ -736,8 +736,8 @@
 
 .blai-diff-btn-bottom:hover {
     opacity: 1 !important;
-    background: var(--blai-control-hover-bg);
-    color: var(--blai-control-hover-ink) !important;
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink) !important;
 }
 }
 

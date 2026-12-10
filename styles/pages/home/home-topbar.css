@@ -170,9 +170,11 @@
         line-height: 1;
     }
 
-    #blai-purifier-popup .blai-preset-actions-toggle:hover {
-        background: var(--blai-control-hover-bg);
-        color: var(--blai-control-hover-ink);
+    @media (hover: hover) {
+        #blai-purifier-popup .blai-preset-actions-toggle:hover {
+            background: var(--blai-state-hover-bg);
+            color: var(--blai-state-hover-ink);
+        }
     }
 
     #blai-purifier-popup .blai-preset-actions-toggle:focus-visible {
@@ -313,8 +315,8 @@
 
 .blai-rule-menu-item:hover:not(:disabled),
 :is(.blai-subrule-menu-item, .blai-subrule-pref-item):hover:not(:disabled) {
-    background: var(--blai-dropdown-active-bg) !important;
-    color: var(--blai-dropdown-active-ink) !important;
+    background: var(--blai-state-hover-bg) !important;
+    color: var(--blai-state-hover-ink) !important;
 }
 }@media (hover: hover) {
 
@@ -348,7 +350,7 @@
 .blai-rule-menu-item--danger:hover:not(:disabled) i,
 .blai-subrule-menu-item--danger:hover:not(:disabled),
 .blai-subrule-menu-item--danger:hover:not(:disabled) i {
-    background-color: color-mix(in srgb, var(--status-danger) 16%, var(--bg-surface)) !important;
+    background-color: var(--blai-state-danger-hover-solid-bg) !important;
     color: var(--status-danger) !important;
 }
 }

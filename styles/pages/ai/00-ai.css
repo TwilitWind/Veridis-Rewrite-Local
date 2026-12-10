@@ -158,7 +158,7 @@
 
 
 .blai-ai-toast-stop:hover {
-    background: color-mix(in srgb, currentColor 24%, transparent) !important;
+    background: var(--blai-state-hover-bg) !important;
     border-color: currentColor !important;
 }
 }
@@ -569,8 +569,8 @@
 /* 复合字段内的图标不单独换底色：hover 由整块字段承接，避免左右两色。 */
 #blai-purifier-popup.blai-app-shell .blai-ai-icon-button:not(.blai-ai-compound-control .blai-ai-icon-button):hover {
     border-color: transparent !important;
-    background: var(--blai-control-hover-bg) !important;
-    color: var(--blai-control-hover-ink) !important;
+    background: var(--blai-state-hover-bg) !important;
+    color: var(--blai-state-hover-ink) !important;
 }
 }
 

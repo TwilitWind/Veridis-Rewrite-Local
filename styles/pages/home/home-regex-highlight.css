@@ -376,7 +376,7 @@
 
 
 .blai-subrule-close-btn:hover {
-    color: var(--text-main) !important;
+    color: var(--blai-state-hover-ink) !important;
 }
 }
 
@@ -410,8 +410,8 @@
 
 
 .blai-subrule-footer-save:hover {
-    background: color-mix(in srgb, var(--accent-color) 88%, var(--text-main) 12%) !important;
-    border-color: color-mix(in srgb, var(--blai-border-highlight) 88%, var(--text-main) 12%) !important;
+    background: var(--blai-state-primary-hover-bg) !important;
+    border-color: var(--blai-state-primary-hover-border) !important;
 }
 }
 
@@ -529,7 +529,7 @@
 
 
 .blai-transfer-btn:hover {
-    background: var(--bg-surface) !important;
+    background: var(--blai-state-hover-bg) !important;
 }
 }
 

@@ -68,12 +68,25 @@
        宿主原生 textarea:focus 会画自己的主题色边框，插件控件用同名优先级覆盖，
        不再出现「强调色内环 + 宿主色外框」两种颜色叠在一起。 */
     --blai-border-highlight: var(--accent-color);
-    /* 交互控件反馈态：hover 只在 @media (hover:hover) 生效（触屏不粘滞），
-       active 双端通用且只用中性底色，不再做点击缩放。强调色块只留给「选中 / 展开」
-       的 --blai-focus-fill，避免悬停、按下、选中三种状态长得一样。 */
-    --blai-control-hover-bg: var(--blai-control-bg-hover);
-    --blai-control-hover-ink: var(--text-main);
-    --blai-control-active-bg: var(--blai-control-bg-pressed);
+    /* 交互状态唯一出口：组件层只引用下面这组语义令牌，不再自己调 color-mix。
+       hover 中性且只在 @media (hover:hover) 生效；active 双端通用、同色再深一档；
+       selected / focus 是持续态，用强调色填充；primary / danger 各自保留色相。 */
+    --blai-state-hover-bg: var(--blai-control-bg-hover);
+    --blai-state-hover-ink: var(--text-main);
+    --blai-state-hover-border: color-mix(in srgb, var(--blai-border-highlight) 32%, var(--border-color) 68%);
+    --blai-state-hover-border-strong: color-mix(in srgb, var(--blai-border-highlight) 42%, var(--border-color) 58%);
+    --blai-state-active-bg: var(--blai-control-bg-pressed);
+    --blai-state-selected-bg: var(--blai-focus-fill);
+    --blai-state-selected-ink: var(--blai-focus-ink);
+    --blai-state-selected-active-bg: color-mix(in srgb, var(--blai-focus-fill) 82%, #000);
+    --blai-state-primary-hover-bg: color-mix(in srgb, var(--accent-color) 94%, #000);
+    --blai-state-primary-hover-border: color-mix(in srgb, var(--blai-border-highlight) 88%, var(--text-main) 12%);
+    --blai-state-primary-active-bg: color-mix(in srgb, var(--accent-color) 84%, #000);
+    --blai-state-danger-hover-bg: color-mix(in srgb, var(--status-danger) 10%, transparent);
+    --blai-state-danger-hover-solid-bg: color-mix(in srgb, var(--status-danger) 16%, var(--bg-surface));
+    --blai-state-danger-active-bg: color-mix(in srgb, var(--status-danger) 18%, transparent);
+    --blai-state-danger-solid-active-bg: color-mix(in srgb, var(--status-danger) 82%, #000);
+    --blai-state-row-hover-bg: color-mix(in srgb, var(--text-main) 5%, transparent);
     /* 危险实心块（删除类按钮）上的文字色 */
     --danger-contrast: #FFFFFF;
 

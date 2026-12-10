@@ -123,7 +123,7 @@
 
 #blai-deep-clean-reverted-modal .blai-deep-clean-reverted-back:hover,
 #blai-deep-clean-reverted-modal .blai-deep-clean-reverted-close:hover {
-    color: var(--text-main);
+    color: var(--blai-state-hover-ink);
 }
 }
 
@@ -225,8 +225,8 @@
 }@media (hover: hover) {
 
 .blai-deep-clean-reverted-locate:hover {
-    background: color-mix(in srgb, var(--accent-color) 8%, transparent);
-    color: var(--accent-ink);
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
 }
 }
 .blai-deep-clean-reverted-texts {

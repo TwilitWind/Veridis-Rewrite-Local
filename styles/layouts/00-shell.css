@@ -234,8 +234,8 @@
 
 
 #blai-purifier-popup .blai-global-icon-button:hover {
-    background: var(--blai-control-hover-bg);
-    color: var(--blai-control-hover-ink);
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
 }
 }
 

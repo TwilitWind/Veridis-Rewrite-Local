@@ -116,10 +116,16 @@ body.blai-mode-sheet-open {
     cursor: pointer;
 }
 
+@media (hover: hover) {
+.blai-mode-sheet-option:not(.is-active):hover {
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
+}
+}
 .blai-mode-sheet-option.is-active {
     border-color: var(--blai-border-highlight);
-    background: var(--blai-dropdown-active-bg);
-    color: var(--blai-dropdown-active-ink);
+    background: var(--blai-state-selected-bg);
+    color: var(--blai-state-selected-ink);
 }
 
 .blai-mode-sheet-option-title {
@@ -141,7 +147,7 @@ body.blai-mode-sheet-open {
 }
 
 .blai-mode-sheet-option.is-active .blai-mode-sheet-option-desc {
-    color: var(--blai-dropdown-active-ink);
+    color: var(--blai-state-selected-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,3 +1,4 @@
+/* css-frame-guard: allow .blai-deep-clean-preview-filter-option */
 /* 深度清理：预览筛选、纵向条目导航与当前条目差异。桌面与窄容器共用同一套单列布局。 */
 
 #blai-deep-clean-workspace .blai-deep-clean-source-legend {
@@ -186,18 +187,22 @@
 }@media (hover: hover) {
 
 
-.blai-deep-clean-preview-filter-option:hover,
+.blai-deep-clean-preview-filter-option:hover {
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
+}
+}
 .blai-deep-clean-preview-filter-option[aria-pressed="true"] {
-    background: var(--blai-dropdown-active-bg);
-    color: var(--blai-dropdown-active-ink);
+    background: var(--blai-state-selected-bg);
+    color: var(--blai-state-selected-ink);
 }
-}@media (hover: hover) {
-
-
-.blai-deep-clean-preview-filter-option:hover .blai-deep-clean-preview-filter-option-count,
+@media (hover: hover) {
+.blai-deep-clean-preview-filter-option:hover .blai-deep-clean-preview-filter-option-count {
+    color: var(--blai-state-hover-ink);
+}
+}
 .blai-deep-clean-preview-filter-option[aria-pressed="true"] .blai-deep-clean-preview-filter-option-count {
-    color: var(--blai-dropdown-active-ink);
-}
+    color: var(--blai-state-selected-ink);
 }
 
 /* 顶栏里的列表入口、条目翻页与筛选触发器统一用轻量文字控件，不堆边框和底色；
@@ -227,8 +232,8 @@
     .blai-deep-clean-preview-change-nav button,
     .blai-deep-clean-preview-filter-trigger
 ):not(:disabled):hover {
-    background: var(--blai-control-hover-bg);
-    color: var(--blai-control-hover-ink);
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
 }
 }
 
@@ -325,12 +330,12 @@
 
 
 #blai-deep-clean-workspace .blai-deep-clean-preview-row:hover {
-    background: color-mix(in srgb, var(--accent-color) 5%, transparent);
+    background: var(--blai-state-row-hover-bg);
 }
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-preview-row.is-active {
-    background: color-mix(in srgb, var(--accent-color) 8%, transparent);
+    background: var(--blai-state-selected-bg);
     box-shadow: inset var(--blai-border-2) 0 0 var(--blai-border-highlight);
 }
 
@@ -502,8 +507,8 @@
 }@media (hover: hover) {
 
 #blai-deep-clean-workspace .blai-deep-clean-preview-reverted-open:hover {
-    background: var(--blai-control-hover-bg);
-    color: var(--blai-control-hover-ink);
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
 }
 }
 

@@ -6,7 +6,7 @@
 
 - 省略号一律竖向；红底只留删除 / 清空确认。
 - 四周留白 `--blai-dropdown-pad`、行间 `--blai-dropdown-gap`；高亮铺在留白内的行，不贴破容器圆角（窄屏色块顶边，首末行还要补角）。
-- 自绘菜单选中态走 `--blai-dropdown-active-bg`（强调色 18% + 当前容器表面）与 `--blai-dropdown-active-ink`，与省略号菜单共用同一套 token（实心强调底 + 白字像浏览器原生 select 蓝底）。
+- 自绘菜单的悬停 / 按下 / 选中分别走 `--blai-state-hover-bg`、`--blai-state-active-bg`、`--blai-state-selected-bg`（配套 ink 令牌），与省略号菜单共用同一套状态令牌；portal 菜单由 `popover.js` 把这些令牌连同主题变量一起复制到 body 下的菜单元素。
 - 高度取「自然高 / 约 12 行 / 视口 60% / 锚点可用空间」四者最小；CSS 给上限，portal 脚本按锚点再收紧。
 - 宽度取 `max(触发器宽, 选项自然宽)` 再受视口约束；菜单项单行，超视口才省略。
 - 带图标菜单项用固定图标列 `--blai-dropdown-icon-slot`，图标居中、文字起点统一（FA 字形宽度不一，实测 13 / 10 / 16px）。

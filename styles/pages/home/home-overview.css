@@ -193,7 +193,7 @@
 
 
 .blai-subrule-mini-btn:hover {
-    background: var(--bg-surface) !important;
+    background: var(--blai-state-hover-bg) !important;
     border-color: var(--blai-border-highlight) !important;
 }
 }

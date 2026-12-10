@@ -228,7 +228,7 @@
 
 
 #blai-purifier-popup .blai-tools-version-update-action:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--accent-color) 88%, var(--text-main));
+    background: var(--blai-state-primary-hover-bg);
 }
 }
 
@@ -298,7 +298,7 @@
 
 
 #blai-purifier-popup .blai-tools-binding-main-action:hover {
-    background: color-mix(in srgb, var(--bg-surface) 38%, transparent);
+    background: var(--blai-state-hover-bg);
 }
 }
 

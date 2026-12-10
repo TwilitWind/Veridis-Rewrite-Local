@@ -260,7 +260,7 @@
 
 
 #blai-edit-subrules-container .blai-subrule-action-btn:hover {
-    background: var(--blai-control-bg-hover) !important;
+    background: var(--blai-state-hover-bg) !important;
 }
 }
 

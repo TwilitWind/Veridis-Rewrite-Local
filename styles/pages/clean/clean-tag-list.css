@@ -1,3 +1,4 @@
+/* css-frame-guard: allow .blai-clean-tag-item */
 /* 净化页标签列表、分组开关、下拉菜单。 */
 
 /* 跳过用户输入 / 保护用户人设两行的状态文字只供读屏，视觉隐藏。 */
@@ -70,9 +71,12 @@
 }@media (hover: hover) {
 
 
-#blai-purifier-popup .blai-clean-tag-item:hover, #blai-purifier-popup .blai-clean-tag-item.is-active {
-    background: color-mix(in srgb, var(--bg-surface) 66%, transparent);
+#blai-purifier-popup .blai-clean-tag-item:hover {
+    background: var(--blai-state-hover-bg);
 }
+}
+#blai-purifier-popup .blai-clean-tag-item.is-active {
+    background: var(--blai-state-selected-bg);
 }
 
 #blai-purifier-popup .blai-clean-tag-item.is-disabled {
@@ -149,8 +153,8 @@
 
 
 #blai-purifier-popup .blai-clean-tag-action:hover {
-    background: var(--blai-control-hover-bg);
-    color: var(--blai-control-hover-ink);
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
 }
 }@media (hover: hover) {
 
@@ -234,8 +238,8 @@
 
 
 .blai-clean-group-menu-item:hover:not(:disabled) {
-    background: var(--blai-dropdown-active-bg) !important;
-    color: var(--blai-dropdown-active-ink) !important;
+    background: var(--blai-state-hover-bg) !important;
+    color: var(--blai-state-hover-ink) !important;
 }
 }
 
@@ -259,7 +263,7 @@
 
 .blai-clean-group-menu-item--danger:hover:not(:disabled),
 .blai-clean-group-menu-item--danger:hover:not(:disabled) i {
-    background-color: color-mix(in srgb, var(--status-danger) 16%, var(--bg-surface)) !important;
+    background-color: var(--blai-state-danger-hover-solid-bg) !important;
     color: var(--status-danger) !important;
 }
 }
@@ -465,8 +469,8 @@
 
 
 .blai-clean-add-menu-item:hover {
-    background: var(--blai-dropdown-active-bg);
-    color: var(--blai-dropdown-active-ink);
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
 }
 }
 

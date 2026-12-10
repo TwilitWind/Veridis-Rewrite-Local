@@ -233,17 +233,14 @@
     /* 下拉列表统一令牌：原生 select 的 option 与自绘浮层菜单共用同一组外观变量。
        浮层菜单由 popover.js 挂到 body，主题变量由 copyThemeVars 内联到菜单元素，
        故令牌同时挂在这组菜单选择器自身（而非只在 :root），避免 var 在 :root 处提前求值。
-       原生 option 在 #blai-purifier-popup 内解析，也依赖这里的根作用域声明。 */
+       悬停 / 按下 / 选中统一读 01-palette.css 的 --blai-state-*，这里只保留外观变量。 */
 .blai-scope {
     --blai-dropdown-bg: var(--bg-surface);
     --blai-dropdown-ink: var(--text-main);
-    /* 点击 / 选中 / 菜单高亮统一用「底色填充」表达，不再用描边：
-       强调色只染 18% 表面，文字用强调字色。原先实心强调底 + 反差白字像浏览器原生
-       select 蓝底；而描边在字段里会被右侧图标截断，看起来像半截高亮框。 */
+    /* 选中 / 展开用「底色填充」表达，不再用描边：强调色只染 18% 表面，文字用强调字色。
+       原先实心强调底 + 反差白字像浏览器原生 select 蓝底；而描边在字段里会被右侧图标截断。 */
     --blai-focus-fill: color-mix(in srgb, var(--accent-color) 18%, var(--bg-surface));
     --blai-focus-ink: var(--accent-ink);
-    --blai-dropdown-active-bg: var(--blai-focus-fill);
-    --blai-dropdown-active-ink: var(--blai-focus-ink);
     --blai-dropdown-border: var(--border-color);
     --blai-dropdown-radius: var(--blai-control-radius);
     /* 菜单四方向留白：上下左 6px、右侧再加 --blai-scrollbar-gutter，行间 2px，每行自带小圆角。

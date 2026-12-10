@@ -196,7 +196,12 @@
         line-height: 1;
     }
 
-    .blai-diff-related-mode .blai-diff-change:hover,
+    @media (hover: hover) {
+        .blai-diff-related-mode .blai-diff-change:hover {
+            outline: none !important;
+            box-shadow: var(--blai-ring-inset) var(--blai-border-highlight) !important;
+        }
+    }
     .blai-diff-related-mode .blai-diff-change-selected {
         outline: none !important;
         box-shadow: var(--blai-ring-inset) var(--blai-border-highlight) !important;

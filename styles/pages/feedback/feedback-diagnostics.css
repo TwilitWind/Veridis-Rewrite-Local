@@ -73,8 +73,8 @@
 
 
 #blai-feedback-workspace .blai-feedback-heading-action:hover {
-    background: color-mix(in srgb, var(--text-main) 6%, transparent);
-    color: var(--text-main);
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
 }
 }
 
@@ -100,9 +100,13 @@
 
 
 #blai-feedback-workspace .blai-feedback-heading-action.is-danger:hover {
-    background: color-mix(in srgb, var(--status-danger) 10%, transparent);
+    background: var(--blai-state-danger-hover-bg);
     color: var(--status-danger);
 }
+}
+#blai-feedback-workspace .blai-feedback-heading-action.is-danger:active {
+    background: var(--blai-state-danger-active-bg);
+    color: var(--status-danger);
 }
 
 /* 日志类视图的按钮只留图标：尺寸与可点击区域保持一致，说明交给 title / aria-label。 */

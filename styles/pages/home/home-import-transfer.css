@@ -133,7 +133,7 @@
 
 
 #blai-rule-search-modal .blai-rule-search-clear:hover {
-    color: var(--text-main) !important;
+    color: var(--blai-state-hover-ink) !important;
     transform: translateY(-50%) !important;
 }
 }
@@ -164,8 +164,8 @@
 
 
 .blai-rule-search-scope-item:hover {
-    color: var(--text-main) !important;
-    border-color: color-mix(in srgb, var(--blai-border-highlight) 42%, var(--border-color)) !important;
+    color: var(--blai-state-hover-ink) !important;
+    border-color: var(--blai-state-hover-border-strong) !important;
 }
 }
 
@@ -308,8 +308,8 @@
 
 
 .blai-rule-search-menu-item:hover {
-    background: var(--blai-dropdown-active-bg) !important;
-    color: var(--blai-dropdown-active-ink) !important;
+    background: var(--blai-state-hover-bg) !important;
+    color: var(--blai-state-hover-ink) !important;
 }
 }
 

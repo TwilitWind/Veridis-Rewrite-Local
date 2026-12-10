@@ -1,3 +1,4 @@
+/* css-frame-guard: allow .blai-info-trigger */
 /* 通用说明按钮与说明气泡：工具页楼层数与 API 连接共用。
    气泡由 popover.js 挂到 body，字体、边框、投影都必须由自身令牌解析，不能依赖插件容器。 */
 
@@ -22,13 +23,15 @@
     transition: color var(--blai-duration-fast) var(--blai-ease-out),
         background-color var(--blai-duration-fast) var(--blai-ease-out);
 }@media (hover: hover) {
-
-
-:is(#blai-purifier-popup, #blai-ai-generation-modal) .blai-info-trigger:hover,
-:is(#blai-purifier-popup, #blai-ai-generation-modal) .blai-info-trigger[aria-expanded="true"] {
-    background: color-mix(in srgb, var(--accent-color) 12%, transparent);
-    color: var(--accent-ink);
+:is(#blai-purifier-popup, #blai-ai-generation-modal) .blai-info-trigger:hover {
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
 }
+}
+/* 展开是持续态，写在 hover 之后，避免被中性 hover 抹掉。 */
+:is(#blai-purifier-popup, #blai-ai-generation-modal) .blai-info-trigger[aria-expanded="true"] {
+    background: var(--blai-state-selected-bg);
+    color: var(--blai-state-selected-ink);
 }
 
 :is(#blai-purifier-popup, #blai-ai-generation-modal) .blai-info-trigger:focus-visible {

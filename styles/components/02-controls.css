@@ -82,8 +82,8 @@
 
 
 #blai-purifier-popup .text-btn:not(.accent):hover, #blai-purifier-popup .mini-btn:not(.accent):hover, #blai-purifier-popup .round-btn:hover, #blai-purifier-popup .field.blai-proxy-field:not(.is-disabled):hover {
-    background: var(--bg-surface) !important;
-    border-color: color-mix(in srgb, var(--blai-border-highlight) 32%, var(--border-color) 68%) !important;
+    background: var(--blai-state-hover-bg) !important;
+    border-color: var(--blai-state-hover-border) !important;
 }
 }
 
@@ -311,9 +311,9 @@
 
 
 .blai-icon-btn:hover {
-    background: var(--blai-control-hover-bg) !important;
+    background: var(--blai-state-hover-bg) !important;
     transform: none !important;
-    color: var(--blai-control-hover-ink) !important;
+    color: var(--blai-state-hover-ink) !important;
 }
 }
 
@@ -546,14 +546,18 @@
 
 
 .blai-secondary-btn:hover {
-    background: var(--bg-surface) !important;
+    background: var(--blai-state-hover-bg) !important;
 }
 }@media (hover: hover) {
 
 
 .blai-primary-btn:not(.blai-danger-btn):hover {
-    background: var(--accent-color) !important;
+    background: var(--blai-state-primary-hover-bg) !important;
 }
+}
+/* 点击反馈：主按钮同色加深，不落入通用中性 active。 */
+.blai-primary-btn:not(.blai-danger-btn):active {
+    background: var(--blai-state-primary-active-bg) !important;
 }
 
 .blai-primary-btn:disabled, .blai-primary-btn.blai-is-disabled {
@@ -638,6 +642,12 @@
     border-color: var(--status-danger);
     color: var(--danger-contrast);
 }
+}
+/* 危险实心按钮点击：同色加深，双端生效；不放在 hover 查询里。 */
+.blai-plugin-dialog button.blai-danger-btn:active {
+    background: var(--blai-state-danger-solid-active-bg) !important;
+    border-color: var(--status-danger);
+    color: var(--danger-contrast);
 }
 
 .blai-related-active-icon {
@@ -773,18 +783,23 @@
 }@media (hover: hover) {
 
 
-.blai-theme-menu button:hover,
-.blai-theme-menu button:focus-visible {
-    background: var(--blai-dropdown-active-bg);
-    color: var(--blai-dropdown-active-ink);
+.blai-theme-menu button:hover {
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
 }
-}@media (hover: hover) {
-
-
-.blai-theme-menu button:hover > i:first-child,
-.blai-theme-menu button:focus-visible > i:first-child {
+}
+/* 键盘焦点是持续态，触屏键盘也要看得见，不跟 hover 一起包在媒体查询里。 */
+.blai-theme-menu button:focus-visible {
+    background: var(--blai-state-selected-bg);
+    color: var(--blai-state-selected-ink);
+}
+@media (hover: hover) {
+.blai-theme-menu button:hover > i:first-child {
     color: inherit;
 }
+}
+.blai-theme-menu button:focus-visible > i:first-child {
+    color: inherit;
 }
 
 /* 滑动开关：纯 CSS 轨道 + 滑块，不依赖 Font Awesome / SVG。

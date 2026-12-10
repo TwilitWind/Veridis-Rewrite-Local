@@ -95,8 +95,8 @@
 
 
 #blai-diff-modal :is(.blai-icon-btn, .blai-diff-modal-close):hover {
-    background-color: var(--blai-control-hover-bg) !important;
-    color: var(--blai-control-hover-ink) !important;
+    background-color: var(--blai-state-hover-bg) !important;
+    color: var(--blai-state-hover-ink) !important;
     transform: none;
 }
 }

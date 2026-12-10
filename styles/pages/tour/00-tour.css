@@ -64,8 +64,9 @@
 #blai-tour-layer button { min-height: var(--blai-size-32); padding: var(--blai-space-6) var(--blai-space-10); border: var(--blai-border-1) solid var(--border-color); border-radius: var(--blai-radius-8); background: var(--bg-surface); color: var(--text-main); font: inherit; font-size: var(--blai-font-12); font-weight: var(--blai-weight-bold); }@media (hover: hover) {
 
 
-#blai-tour-layer button:not(.blai-tour-primary):hover:not(:disabled), #blai-tour-layer button:not(.blai-tour-primary):focus-visible { border-color: var(--blai-border-highlight); color: var(--accent-ink); outline: none; }
+#blai-tour-layer button:not(.blai-tour-primary):hover:not(:disabled) { background: var(--blai-state-hover-bg); color: var(--blai-state-hover-ink); outline: none; }
 }
+#blai-tour-layer button:not(.blai-tour-primary):focus-visible { background: var(--blai-state-selected-bg); color: var(--blai-state-selected-ink); outline: none; }
 
 #blai-tour-layer .blai-tour-primary { border-color: var(--blai-border-highlight); background: var(--accent-color); color: var(--accent-contrast); }
 

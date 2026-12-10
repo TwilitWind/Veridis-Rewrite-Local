@@ -1,7 +1,7 @@
 // 负责挂载到 body 的下拉菜单：逃出祖先的溢出裁剪，并在下方空间不足时翻转到锚点上方。
 const PORTAL_CLASS = 'blai-portal-menu';
 const ANCHOR_MARK = 'data-blai-popover-anchor';
-const THEME_VARS = ['--bg-base', '--bg-surface', '--accent-color', '--text-main', '--text-secondary', '--border-color', '--status-danger', '--status-success', '--blai-dropdown-active-bg', '--blai-dropdown-active-ink', '--blai-shadow-color', '--blai-shadow-sm', '--blai-dropdown-shadow', '--blai-scrollbar-thumb-color', '--blai-scrollbar-thumb-hover-color', '--blai-scrollbar-track', '--blai-scrollbar-size', '--blai-scrollbar-radius', '--blai-scrollbar-inset', '--blai-scrollbar-gutter'];
+const THEME_VARS = ['--bg-base', '--bg-surface', '--accent-color', '--text-main', '--text-secondary', '--border-color', '--status-danger', '--status-success', '--blai-state-hover-bg', '--blai-state-hover-ink', '--blai-state-active-bg', '--blai-state-selected-bg', '--blai-state-selected-ink', '--blai-state-selected-active-bg', '--blai-shadow-color', '--blai-shadow-sm', '--blai-dropdown-shadow', '--blai-scrollbar-thumb-color', '--blai-scrollbar-thumb-hover-color', '--blai-scrollbar-track', '--blai-scrollbar-size', '--blai-scrollbar-radius', '--blai-scrollbar-inset', '--blai-scrollbar-gutter'];
 const CLEARED_STYLES = ['position', 'top', 'left', 'right', 'bottom', 'margin', 'transform', 'will-change', 'z-index', 'max-height'];
 const IMPORTANT_POSITION_PROPS = ['position', 'left', 'top', 'right', 'bottom', 'transform', 'margin', 'max-height'];
 const MENU_GAP = 6;
@@ -37,7 +37,7 @@ function copyThemeVars(anchor, menu) {
     THEME_VARS.forEach((name) => {
         const value = String(computed.getPropertyValue(name) || '').trim();
         // 关闭菜单时不再清空主题变量（见 closeMenuPopover），这里只改真正变化的项，
-        // 避免每次展开都重写 19 个自定义属性触发整棵菜单的样式重算。
+        // 避免每次展开都重写这批自定义属性触发整棵菜单的样式重算。
         if (value && menu.style.getPropertyValue(name) !== value) menu.style.setProperty(name, value);
     });
 }

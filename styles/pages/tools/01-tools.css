@@ -205,7 +205,7 @@
 
 
 #blai-purifier-popup .blai-tools-primary-button:hover {
-    background: color-mix(in srgb, var(--accent-color) 88%, var(--text-main));
+    background: var(--blai-state-primary-hover-bg);
 }
 }
 
@@ -314,8 +314,8 @@
 
 
 #blai-purifier-popup .blai-tools-header-action:hover {
-    border-color: var(--blai-border-highlight);
-    color: var(--accent-ink);
+    border-color: var(--blai-state-hover-border);
+    color: var(--blai-state-hover-ink);
 }
 }
 
@@ -466,11 +466,18 @@
 }@media (hover: hover) {
 
 
-#blai-binding-history-modal .blai-binding-history-delete:hover,
+#blai-binding-history-modal .blai-binding-history-delete:hover {
+    color: var(--status-danger);
+    background: var(--blai-state-danger-hover-bg);
+}
+}
 #blai-binding-history-modal .blai-binding-history-delete:focus-visible {
     color: var(--status-danger);
-    background: color-mix(in srgb, var(--status-danger) 10%, transparent);
+    background: var(--blai-state-danger-hover-bg);
 }
+#blai-binding-history-modal .blai-binding-history-delete:active {
+    color: var(--status-danger);
+    background: var(--blai-state-danger-active-bg);
 }
 
 #blai-binding-history-modal .blai-binding-history-badge {

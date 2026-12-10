@@ -18,8 +18,8 @@
 
 
 #blai-deep-clean-workspace .blai-deep-clean-mode-option:hover {
-    background: var(--bg-surface);
-    color: var(--text-main);
+    background: var(--blai-state-hover-bg);
+    color: var(--blai-state-hover-ink);
 }
 }
 
@@ -231,7 +231,7 @@
 
 
 #blai-deep-clean-workspace .blai-deep-clean-choice:hover {
-    background: color-mix(in srgb, var(--bg-base) 54%, var(--bg-surface));
+    background: var(--blai-state-hover-bg);
 }
 }
 
