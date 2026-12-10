@@ -97,7 +97,9 @@ function openPluginDialog({ title = '提示', message, value = null, placeholder
     return new Promise((resolve) => {
         const theme = String($('#blai-purifier-popup').attr('data-theme') || 'auto');
         const titleId = `blai-plugin-dialog-title-${++dialogSeq}`;
-        const $modal = $('<div class="blai-modal-shell blai-plugin-dialog" role="presentation"></div>')
+        // 动态挂到 body，不继承插件面板的 blai-scope：必须自带作用域类，
+        // 否则 --bg-surface 等主题 token 取不到，对话框卡片会变成透明。
+        const $modal = $('<div class="blai-modal-shell blai-plugin-dialog blai-scope" role="presentation"></div>')
             .attr('data-theme', theme);
         const $card = $('<div class="blai-modal-card blai-plugin-dialog-card" role="dialog" aria-modal="true"></div>')
             .attr('aria-labelledby', titleId)
@@ -177,7 +179,9 @@ export function showUnsavedChangesModal(message = '规则分组有未保存的�
     return new Promise((resolve) => {
         const theme = String($('#blai-purifier-popup').attr('data-theme') || 'auto');
         const titleId = `blai-plugin-dialog-title-${++dialogSeq}`;
-        const $modal = $('<div class="blai-modal-shell blai-plugin-dialog" role="presentation"></div>')
+        // 动态挂到 body，不继承插件面板的 blai-scope：必须自带作用域类，
+        // 否则 --bg-surface 等主题 token 取不到，对话框卡片会变成透明。
+        const $modal = $('<div class="blai-modal-shell blai-plugin-dialog blai-scope" role="presentation"></div>')
             .attr('data-theme', theme);
         const $card = $('<div class="blai-modal-card blai-plugin-dialog-card" role="dialog" aria-modal="true"></div>')
             .attr('aria-labelledby', titleId)
