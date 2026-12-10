@@ -87,6 +87,7 @@ export function renderFeedbackForm(slots = {}) {
         }
         return;
     }
+    // 文案按 Ant Design 中文文案规范收敛：用户视角、术语一致、说明只保留决策所需信息。
     content.innerHTML = `
         <form id="blai-feedback-form" class="blai-feedback-form" novalidate>
             <div class="blai-feedback-form-main">
@@ -107,7 +108,7 @@ export function renderFeedbackForm(slots = {}) {
 
                 <fieldset class="blai-feedback-fieldset">
                     <legend>涉及区域</legend>
-                    <p>可多选；例如深度清理中的结果或审查问题，可以同时选择「深度清理」和「净化结果 / 审查」。</p>
+                    <p>可多选。跨区域问题可同时勾选相关区域。</p>
                     <div class="blai-feedback-area-chips">
                         ${feedbackAreas.map((area) => `
                             <label class="blai-feedback-area-chip">
@@ -127,16 +128,16 @@ export function renderFeedbackForm(slots = {}) {
             <aside class="blai-feedback-form-side">
                 <section class="blai-feedback-attachments" aria-labelledby="blai-feedback-attachments-title">
                     <h3 id="blai-feedback-attachments-title">可选诊断附件</h3>
-                    <p>仅勾选的附件会在生成预览时读取。</p>
-                    ${diagnosticAttachment('第三方扩展与酒馆助手脚本环境', 'installedEnabledExtensions', true, '包括已安装且未禁用的第三方扩展，以及酒馆助手中已启用的全局脚本；不会附加脚本正文。')}
-                    ${diagnosticAttachment('运行日志', 'runtimeLog', true, '包括本插件已记录的结构化运行事件；不会附加请求与返回中的提示词、请求或回复正文。')}
-                    ${diagnosticAttachment('失败记录（最新）的诊断', 'deepCleanLatestFailure', Boolean(slots.latestFailure))}
-                    ${diagnosticAttachment('失败记录（更早）的诊断', 'deepCleanPreviousFailure', Boolean(slots.previousFailure))}
-                    ${diagnosticAttachment('成功记录（最近）的诊断', 'deepCleanLastSuccess', Boolean(slots.lastSuccess))}
+                    <p>仅附上你勾选的诊断信息。</p>
+                    ${diagnosticAttachment('已启用的扩展与脚本', 'installedEnabledExtensions', true, '包含第三方扩展和酒馆助手全局脚本，不附加脚本正文。')}
+                    ${diagnosticAttachment('运行日志', 'runtimeLog', true, '包含本插件记录的结构化运行事件，不含提示词、请求正文或模型回复。')}
+                    ${diagnosticAttachment('失败记录 · 最新', 'deepCleanLatestFailure', Boolean(slots.latestFailure))}
+                    ${diagnosticAttachment('失败记录 · 更早', 'deepCleanPreviousFailure', Boolean(slots.previousFailure))}
+                    ${diagnosticAttachment('成功记录 · 最近', 'deepCleanLastSuccess', Boolean(slots.lastSuccess))}
                     <div class="blai-feedback-file-picker">
                         <div class="blai-feedback-file-copy">
-                            <span>选择文件（可多选）</span>
-                            <p id="blai-feedback-files-help">最多 5 个文件，每个不超过 10 MiB；支持图片、PDF、文本和 JSON。仅上传你主动选择的文件。</p>
+                            <span>附加文件</span>
+                            <p id="blai-feedback-files-help">最多 5 个，每个不超过 10 MiB；支持图片、PDF、文本和 JSON。只有你选择的文件会随反馈提交。</p>
                         </div>
                         <input id="blai-feedback-files" name="feedbackFiles" type="file" multiple accept="image/*,application/pdf,text/*,application/json" aria-describedby="blai-feedback-files-help">
                         <button id="blai-feedback-files-trigger" class="blai-feedback-file-trigger" type="button" aria-controls="blai-feedback-files"><i class="fas fa-paperclip" aria-hidden="true"></i><span>选择文件</span></button>
@@ -151,7 +152,7 @@ export function renderFeedbackForm(slots = {}) {
 
             <div class="blai-feedback-form-footer">
                 <p class="blai-feedback-privacy" role="note">
-                    本插件不会自动读取或附加 API Key、聊天内容、提示词、AI 回复、角色卡正文或世界书正文。建议在详细说明和所选文件中不要包含敏感信息。
+                    插件不会自动附加 API Key、聊天内容、提示词、AI 回复、角色卡正文或世界书正文。提交前可检查详细说明和所选文件，避免包含敏感信息。
                 </p>
             </div>
 

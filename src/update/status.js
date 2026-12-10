@@ -89,7 +89,7 @@ export function projectFeedbackUpdateWarning() {
     content.querySelector('.blai-feedback-update-warning')?.remove();
     if (!updateState || updateState.kind === 'latest') return;
 
-    const warning = makeElement('p', 'blai-feedback-update-warning', '当前不是最新版本哦，建议先更新再反馈～');
+    const warning = makeElement('p', 'blai-feedback-update-warning', '建议先更新，再提交反馈。');
     warning.setAttribute('role', 'note');
     content.insertBefore(warning, form);
 }
