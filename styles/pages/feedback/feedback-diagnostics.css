@@ -1,3 +1,4 @@
+/* css-frame-guard: allow .blai-feedback-log-output */
 /* 反馈页：本地诊断与预览。 */
 
 /* 三个内容视图的标题行吸顶：滚动日志时标题与右侧按钮一直可见。
@@ -144,7 +145,8 @@
     padding: var(--blai-feedback-box-pad);
     overflow: auto;
     box-sizing: border-box;
-    border: 0;
+    /* 运行日志与请求与返回共用这一个类：用边框把日志正文包起来。 */
+    border: var(--blai-border-1) solid var(--border-color);
     border-radius: var(--blai-radius-10);
     background: var(--bg-base);
     color: var(--text-main);
