@@ -144,8 +144,8 @@
     padding: var(--blai-feedback-box-pad);
     overflow: auto;
     box-sizing: border-box;
-    border: var(--blai-border-1) solid var(--border-color);
-    border-radius: var(--blai-radius-9);
+    border: 0;
+    border-radius: var(--blai-radius-10);
     background: var(--bg-base);
     color: var(--text-main);
     font-family: var(--blai-feedback-font);
@@ -185,8 +185,7 @@
 }
 
 #blai-feedback-workspace .blai-feedback-diagnostic-record {
-    padding: var(--blai-space-22) 0;
-    border-top: var(--blai-border-1) solid var(--border-color);
+    padding: var(--blai-space-18) 0;
 }
 
 #blai-feedback-workspace .blai-feedback-diagnostic-record dl {

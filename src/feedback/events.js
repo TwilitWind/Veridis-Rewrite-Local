@@ -155,9 +155,9 @@ function haveSameValues(left, right) {
 function isCurrentVisibleFeedbackForm(form) {
     const workspace = document.getElementById('blai-feedback-workspace');
     const page = workspace?.closest?.('.page-panel[data-page="feedback"]');
+    // 反馈表单常驻右栏，不依赖顶部标签；只要日志页还在前台就算有效。
     return document.getElementById('blai-feedback-form') === form
-        && Boolean(page?.classList?.contains('active'))
-        && workspace?.dataset.feedbackView === 'submit';
+        && Boolean(page?.classList?.contains('active'));
 }
 
 function feedbackPreviewInputsStillMatch(form, capturedForm, capturedDiagnostics, capturedAttachments) {
@@ -177,68 +177,52 @@ function feedbackPreviewInputsStillMatch(form, capturedForm, capturedDiagnostics
 }
 
 function showWorkspaceView(view) {
-    invalidateFeedbackPreview();
-    clearRenderedFeedbackPreview({ preserveSubmissionStatus: true });
-
-    // 标签切换直接渲染，不做淡出/淡入：与切页一致，点击后内容立刻到位。
-    const render = () => {
-        if (view === 'runtime-log') renderRuntimeLog();
-        else if (view === 'ai-context') renderAiContext();
-        else if (view === 'diagnostics') renderDeepCleanDiagnostics(getDeepCleanDiagnosticSlots());
-        else renderFeedbackForm(getDeepCleanDiagnosticSlots());
-    };
-    render();
+    // 反馈表单常驻右栏，切换顶部标签不再重置草稿或预览。
+    if (view === 'runtime-log') renderRuntimeLog();
+    else if (view === 'ai-context') renderAiContext();
+    else renderDeepCleanDiagnostics(getDeepCleanDiagnosticSlots());
     openFeedbackWorkspace(view);
 }
 
 export function openFeedbackPage(view = 'runtime-log') {
+    // 每次进入日志页同步一次附件可用性与反馈表单草稿。
+    renderFeedbackForm(getDeepCleanDiagnosticSlots());
     showWorkspaceView(view);
+    syncFeedbackRailToggle();
 }
 
-import { openMenuPopover, closeMenuPopover, getPortalMenu } from '../ui/popover.js';
+// 记录上次断点，跨断点时丢弃用户覆盖，让默认态重新生效。
+let feedbackRailWasNarrow = null;
+
+/** 开关文案与实际展开态对齐：宽屏默认展开、窄屏默认收起。 */
+function syncFeedbackRailToggle() {
+    const toggle = document.getElementById('blai-feedback-rail-toggle');
+    const rail = document.getElementById('blai-feedback-rail');
+    if (!toggle || !rail) return;
+    const workspace = rail.closest('#blai-feedback-workspace');
+    const narrow = window.innerWidth < 1200;
+    if (feedbackRailWasNarrow !== null && narrow !== feedbackRailWasNarrow) delete workspace?.dataset.feedbackRail;
+    feedbackRailWasNarrow = narrow;
+    const open = getComputedStyle(rail).display !== 'none';
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.title = open ? '收起提交反馈' : '展开提交反馈';
+}
 
 export function bindFeedbackEvents() {
-    $(document).off('click', '#blai-feedback-workspace [data-blai-area-select] .blai-feedback-area-trigger').on('click', '#blai-feedback-workspace [data-blai-area-select] .blai-feedback-area-trigger', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        // 菜单打开后被 portal 到 body，不能只从原 wrap 里找（第二次会找不到）。
-        const menu = getPortalMenu(this, '[data-blai-area-select]', '.blai-feedback-area-options');
-        if (!menu) return;
-        // 浮层被外部点击静默关闭时只改 hidden，这里以 hidden 为唯一真源。
-        if (!menu.hidden) {
-            closeMenuPopover(menu);
-            menu.hidden = true;
-            this.setAttribute('aria-expanded', 'false');
-        } else {
-            menu.style.width = `${Math.round(this.getBoundingClientRect().width)}px`;
-            menu.hidden = false;
-            this.setAttribute('aria-expanded', 'true');
-            openMenuPopover(this, menu);
-        }
+    // 涉及区域改为直接勾选的胶囊；checkbox 本身就是业务读取源，只需回显选中态。
+    $(document).off('change', '#blai-feedback-workspace input[name="feedbackArea"]').on('change', '#blai-feedback-workspace input[name="feedbackArea"]', updateFeedbackAreaSummary);
+
+    // 右侧反馈栏：宽屏默认展开、窄屏默认收起；用户点击可覆盖当前断点默认值。
+    $(document).off('click', '#blai-feedback-rail-toggle').on('click', '#blai-feedback-rail-toggle', function() {
+        const workspace = document.getElementById('blai-feedback-workspace');
+        const rail = document.getElementById('blai-feedback-rail');
+        if (!workspace || !rail) return;
+        const isOpen = getComputedStyle(rail).display !== 'none';
+        workspace.dataset.feedbackRail = isOpen ? 'closed' : 'open';
+        syncFeedbackRailToggle();
     });
 
-    // 浮层选项点击：切换 form 内的隐藏 checkbox（业务读取源），保持菜单展开以连续多选。
-    $(document).off('click', '.blai-feedback-area-option').on('click', '.blai-feedback-area-option', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        const area = String($(this).attr('data-area') || '');
-        const form = document.getElementById('blai-feedback-form');
-        const checkbox = form?.querySelector(`input[name="feedbackArea"][value="${CSS.escape(area)}"]`);
-        if (!checkbox) return;
-        checkbox.checked = !checkbox.checked;
-        $(checkbox).trigger('change');
-        $(this).attr('aria-checked', checkbox.checked ? 'true' : 'false')
-            .toggleClass('is-checked', checkbox.checked);
-    });
-
-    // 表单重渲染 / 外部改 checkbox 时同步浮层勾选态（用 change 委托即可覆盖）。
-    $(document).off('change', '#blai-feedback-workspace input[name="feedbackArea"]').on('change', '#blai-feedback-workspace input[name="feedbackArea"]', function() {
-        updateFeedbackAreaSummary();
-        const area = String(this.value || '');
-        $(`.blai-feedback-area-option[data-area="${CSS.escape(area)}"]`)
-            .attr('aria-checked', this.checked ? 'true' : 'false')
-            .toggleClass('is-checked', this.checked);
-    });
+    $(window).off('resize.blaiFeedbackRail').on('resize.blaiFeedbackRail', syncFeedbackRailToggle);
 
     $(document).off('click', '#blai-feedback-workspace [data-feedback-view]').on('click', '#blai-feedback-workspace [data-feedback-view]', function() {
         showWorkspaceView(String($(this).attr('data-feedback-view') || 'runtime-log'));

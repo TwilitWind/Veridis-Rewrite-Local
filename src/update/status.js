@@ -83,9 +83,9 @@ function projectToolsVersion(message = '正在检查版本信息…') {
 
 export function projectFeedbackUpdateWarning() {
     const form = document.getElementById('blai-feedback-form');
-    const content = document.getElementById('blai-feedback-workspace-content');
+    // 表单常驻右侧栏，提示块跟着表单走；不再往日志内容区插入。
+    const content = form?.parentElement;
     if (!form || !content) return;
-    // 提示块是表单外的独立节点：表单重渲染或标签切换后都从内容区统一清掉，避免残留。
     content.querySelector('.blai-feedback-update-warning')?.remove();
     if (!updateState || updateState.kind === 'latest') return;
 

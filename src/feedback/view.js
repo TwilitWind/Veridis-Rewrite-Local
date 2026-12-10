@@ -35,13 +35,12 @@ function feedbackAreaDisplayLabel(value) {
     return feedbackAreaLabels[value] || value;
 }
 
+/** 涉及区域已改为直接勾选的胶囊，这里的同步只负责回显选中态（兼容外部改 checkbox）。 */
 export function updateFeedbackAreaSummary() {
-    const summary = document.querySelector('#blai-feedback-workspace .blai-feedback-area-summary');
-    if (!summary) return;
-    const selectedLabels = [...document.querySelectorAll('#blai-feedback-form input[name="feedbackArea"]:checked')]
-        .map((input) => feedbackAreaDisplayLabel(input.value));
-    summary.textContent = selectedLabels.length ? selectedLabels.join('、') : '选择涉及区域';
-    summary.classList.toggle('is-empty', selectedLabels.length === 0);
+    document.querySelectorAll('#blai-feedback-form .blai-feedback-area-chip').forEach((chip) => {
+        const input = chip.querySelector('input[name="feedbackArea"]');
+        chip.classList.toggle('is-checked', input?.checked === true);
+    });
 }
 
 function escapeHtml(value) {
@@ -70,10 +69,10 @@ function diagnosticAttachment(label, name, available = true, description = '') {
 }
 
 export function renderFeedbackForm(slots = {}) {
-    const content = document.getElementById('blai-feedback-workspace-content');
+    // 反馈表单常驻右侧栏，不再跟着顶部标签重渲染；这里只负责首次挂载与附件可用性同步。
+    const content = document.getElementById('blai-feedback-rail-content');
     if (!content) return;
-    if (feedbackDraftForm) {
-        content.replaceChildren(feedbackDraftForm);
+    if (feedbackDraftForm?.isConnected) {
         projectFeedbackUpdateWarning();
         updateFeedbackAreaSummary();
         if (!feedbackDraftForm.querySelector('#blai-feedback-preview-generate').disabled) {
@@ -108,25 +107,14 @@ export function renderFeedbackForm(slots = {}) {
 
                 <fieldset class="blai-feedback-fieldset">
                     <legend>涉及区域</legend>
-                    <p>可选择多个相关区域；例如深度清理中的结果或审查问题，可以同时选择「深度清理」和「净化结果 / 审查」。</p>
-                    <div class="blai-feedback-area-select" data-blai-area-select>
-                        <button type="button" class="blai-feedback-area-trigger" aria-haspopup="true" aria-expanded="false">
-                            <span class="blai-feedback-area-summary">选择区域</span>
-                            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-                        </button>
-                        <div class="blai-feedback-area-options blai-scope" hidden>
+                    <p>可多选；例如深度清理中的结果或审查问题，可以同时选择「深度清理」和「净化结果 / 审查」。</p>
+                    <div class="blai-feedback-area-chips">
                         ${feedbackAreas.map((area) => `
-                            <button type="button" class="blai-feedback-area-option" data-area="${escapeHtml(area)}" role="checkbox" aria-checked="false">
-                                <span class="blai-feedback-area-check" aria-hidden="true"></span>
+                            <label class="blai-feedback-area-chip">
+                                <input class="blai-check-native" type="checkbox" name="feedbackArea" value="${escapeHtml(area)}">
                                 <span>${escapeHtml(feedbackAreaDisplayLabel(area))}</span>
-                            </button>
+                            </label>
                         `).join('')}
-                        </div>
-                        <div class="blai-feedback-area-anchors" hidden>
-                        ${feedbackAreas.map((area) => `
-                            <input type="checkbox" name="feedbackArea" value="${escapeHtml(area)}">
-                        `).join('')}
-                        </div>
                     </div>
                 </fieldset>
 
