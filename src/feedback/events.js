@@ -178,6 +178,12 @@ function feedbackPreviewInputsStillMatch(form, capturedForm, capturedDiagnostics
 
 function showWorkspaceView(view) {
     // 反馈表单常驻右栏，切换顶部标签不再重置草稿或预览。
+    // 'feedback' 是手机端第 4 个标签：只切视图状态，不重渲染任何日志正文，
+    // 也不调用 renderFeedbackForm（那会清空已填内容）。
+    if (view === 'feedback') {
+        openFeedbackWorkspace('feedback');
+        return;
+    }
     if (view === 'runtime-log') renderRuntimeLog();
     else if (view === 'ai-context') renderAiContext();
     else renderDeepCleanDiagnostics(getDeepCleanDiagnosticSlots());
@@ -185,8 +191,13 @@ function showWorkspaceView(view) {
 }
 
 export function openFeedbackPage(view = 'runtime-log') {
-    // 每次进入日志页同步一次附件可用性与反馈表单草稿。
-    renderFeedbackForm(getDeepCleanDiagnosticSlots());
+    // 手机端表单 DOM 常驻，只在首次渲染一次；再次进入不清空已填草稿。
+    // 桌面/窄屏保留原来每次同步附件与草稿的行为。
+    const form = document.getElementById('blai-feedback-form');
+    const mobile = window.matchMedia('(max-width: 600px)').matches;
+    if (!mobile || !form) {
+        renderFeedbackForm(getDeepCleanDiagnosticSlots());
+    }
     showWorkspaceView(view);
     syncFeedbackRailToggle();
 }
@@ -205,6 +216,11 @@ function syncFeedbackRailToggle() {
     feedbackRailWasNarrow = narrow;
     const open = getComputedStyle(rail).display !== 'none';
     toggle.setAttribute('aria-expanded', String(open));
+    if (window.matchMedia('(max-width: 600px)').matches) {
+        // 手机端它是第 4 个标签，不是覆盖层开关；文案与展开态无关。
+        toggle.title = '提交反馈';
+        return;
+    }
     toggle.title = open ? '收起提交反馈' : '展开提交反馈';
 }
 
@@ -217,6 +233,12 @@ export function bindFeedbackEvents() {
         const workspace = document.getElementById('blai-feedback-workspace');
         const rail = document.getElementById('blai-feedback-rail');
         if (!workspace || !rail) return;
+        // 手机端：提交反馈是第 4 个标签页，走视图互斥；表单常驻不重建，已填内容保留。
+        // 桌面与窄屏保持原「覆盖层开关」逻辑，不受影响。
+        if (window.matchMedia('(max-width: 600px)').matches) {
+            openFeedbackWorkspace('feedback');
+            return;
+        }
         const isOpen = getComputedStyle(rail).display !== 'none';
         workspace.dataset.feedbackRail = isOpen ? 'closed' : 'open';
         syncFeedbackRailToggle();

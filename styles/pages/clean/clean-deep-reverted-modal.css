@@ -92,14 +92,14 @@
 }
 #blai-deep-clean-reverted-modal .blai-deep-clean-reverted-header h3 {
     color: var(--text-main);
-    font-size: var(--blai-font-15);
+    font-size: var(--blai-fs-title);
     font-weight: var(--blai-weight-bold);
     line-height: 1.25;
     white-space: nowrap;
 }
 #blai-deep-clean-reverted-modal .blai-deep-clean-reverted-header p {
     color: var(--text-secondary);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     line-height: 1.35;
 }
 #blai-deep-clean-reverted-modal .blai-deep-clean-reverted-back,
@@ -163,7 +163,7 @@
     gap: var(--blai-space-2);
 }
 #blai-deep-clean-reverted-modal .blai-deep-clean-reverted-header p {
-    font-size: var(--blai-font-9);
+    font-size: var(--blai-fs-note);
     line-height: 1.25;
 }
 #blai-deep-clean-reverted-modal .blai-deep-clean-reverted-list {

@@ -6,7 +6,10 @@ import { openMenuPopover, closeMenuPopover, getPortalMenu } from '../../ui/popov
 import { deepCleanRuntimeState } from '../state.js';
 import { applyDeepCleanPreviewSelection } from '../lifecycle.js';
 import { cancelDeepCleanReviewComparisons } from '../review.js';
-import { renderDeepCleanPreview, renderDeepCleanScanResult, closeDeepCleanInitialSelection } from '../view.js';
+import { renderDeepCleanPreview, refreshDeepCleanPreviewDocument, renderDeepCleanScanResult, closeDeepCleanInitialSelection } from '../view.js';
+import { getAppContext } from '../../host/appContext.js';
+import { cycleDiffPreference } from '../../diff/preferences.js';
+import { syncDeepCleanPreviewTypography } from '../previewTypography.js';
 import { openDeepCleanRevertedModal, closeDeepCleanRevertedModal } from '../view/reverted-modal.js';
 import {
     createDeepCleanPreviewSession,
@@ -101,6 +104,42 @@ $(document).off('click', '[data-deep-clean-preview-filter-trigger]').on('click',
     this.setAttribute('aria-expanded', 'true');
 });
 
+// 预览设置 ⋮：四项偏好与净化对比同款文案，但读写独立的 deepCleanPreview* 键。
+$(document).off('click', '[data-deep-clean-preview-settings-toggle]').on('click', '[data-deep-clean-preview-settings-toggle]', function(event) {
+    event.preventDefault();
+    const menu = getPortalMenu(this, '.blai-deep-clean-preview-settings-wrap', '.blai-deep-clean-preview-settings-menu');
+    if (!menu) return;
+    if (!menu.hidden) {
+        closeMenuPopover(menu);
+        return;
+    }
+    openMenuPopover(this, menu);
+    this.setAttribute('aria-expanded', 'true');
+    syncDeepCleanPreviewTypography();
+});
+
+$(document).off('click', '[data-deep-clean-preview-pref]').on('click', '[data-deep-clean-preview-pref]', function(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    const key = String($(this).attr('data-deep-clean-preview-pref') || '');
+    const preview = currentPreviewSession();
+    if (!preview) return;
+    const value = cycleDiffPreference(key);
+    if (value === null) return;
+    getAppContext().saveSettingsDebounced?.();
+    // 菜单 portal 到 body 后仍是被点项的祖先；只关当前这一份，
+    // 不误关页面重渲染后残留的旧菜单。
+    const menu = this.closest('.blai-deep-clean-preview-settings-menu');
+    if (menu) closeMenuPopover(menu);
+    if (key === 'deepCleanPreviewViewMode') {
+        preview.displayMode = value;
+        // 只换正文：顶栏、筛选状态与滚动位置都不动，不重新计算 diff。
+        refreshDeepCleanPreviewDocument(preview);
+    } else {
+        syncDeepCleanPreviewTypography();
+    }
+});
+
 $(document).off('click', '[data-deep-clean-preview-filter]').on('click', '[data-deep-clean-preview-filter]', function() {
     const preview = currentPreviewSession();
     if (!preview) return;
@@ -168,9 +207,9 @@ $(document).off('change', '[data-deep-clean-preview-include]').on('change', '[da
         }
     }
     $('[data-deep-clean-preview-run]')
-        .text(`清理所选（${preview.included.size}）`)
-        .attr('aria-label', `清理所选（${preview.included.size}）`)
-        .attr('title', `清理所选（${preview.included.size}）`)
+        .text(`清理所选 ${preview.included.size}`)
+        .attr('aria-label', `清理所选 ${preview.included.size}`)
+        .attr('title', `清理所选 ${preview.included.size}`)
         .prop('disabled', preview.included.size === 0);
     // 菜单项是 `<span>标签</span><span>数量</span>`：只改数量，不能把标签写成数字。
     const setFilterCount = (value, count) => {

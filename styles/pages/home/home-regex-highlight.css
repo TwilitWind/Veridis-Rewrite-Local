@@ -51,7 +51,7 @@
        font-weight 同 textarea 的 normal（400）——各类 token 只用颜色区分，一律不加粗。
        曾把本值当普通 textarea 的 1.5 改过，实测光标反而错位，原因是本输入框被上面的 1.55 覆盖。 */
     font-family: inherit;
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-normal);
     line-height: 1.55;
     letter-spacing: normal;
@@ -128,7 +128,7 @@
     gap: var(--blai-space-8);
     margin: 0 0 var(--blai-space-6);
     color: var(--text-secondary);
-    font-size: var(--blai-font-11-5);
+    font-size: var(--blai-fs-note);
     line-height: 1.5;
 }
 
@@ -144,7 +144,7 @@
     background: var(--bg-base);
     color: var(--text-main);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
     letter-spacing: 0.04em;
 }
@@ -231,7 +231,7 @@
     box-sizing: border-box;
     /* 字体必须与输入框一致（13px / line-height 1.55），否则高亮字形与光标位置对不齐 */
     font-family: inherit;
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-body);
     line-height: 1.55;
     letter-spacing: normal;
     word-spacing: normal;
@@ -264,7 +264,7 @@
     border-radius: var(--blai-radius-full);
     background: var(--bg-surface);
     color: var(--text-secondary);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     line-height: 1.5;
     white-space: nowrap;
     overflow: hidden;
@@ -302,7 +302,7 @@
     border-radius: var(--blai-radius-8);
     color: var(--text-secondary);
     background: transparent;
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     box-sizing: border-box;
 }
 
@@ -361,7 +361,7 @@
     background: transparent;
     border: none;
     color: var(--text-secondary);
-    font-size: var(--blai-font-22);
+    font-size: var(--blai-fs-hero);
     padding: 0;
     min-width: var(--blai-size-36);
     width: var(--blai-size-36);
@@ -402,7 +402,7 @@
     border: var(--blai-border-1) solid var(--blai-border-highlight) !important;
     background: var(--accent-color) !important;
     color: var(--accent-contrast) !important;
-    font-size: var(--blai-font-13) !important;
+    font-size: var(--blai-fs-body) !important;
     font-weight: var(--blai-weight-bold) !important;
     letter-spacing: 0 !important;
     box-shadow: none !important;
@@ -523,7 +523,7 @@
     cursor: pointer;
     transition: background 0.2s;
     white-space: nowrap;
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-body);
     line-height: 1.2;
 }@media (hover: hover) {
 

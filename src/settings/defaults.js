@@ -377,6 +377,11 @@ export const defaultSettings = {
     diffLineHeight: 1.5,
     diffParagraphGap: 8,
     diffFontSize: 'medium',
+    // 深度清理预览的排版偏好与净化对比各自独立，默认值贴近深度清理原有视觉。
+    deepCleanPreviewViewMode: 'snippet',
+    deepCleanPreviewFontSize: 'medium',
+    deepCleanPreviewLineHeight: 1.8,
+    deepCleanPreviewParagraphGap: 8,
     diffButtonInExtraMenu: false,
     showBottomDiffButton: true,
     diffTrackedMessageLimit: defaultTrackedDiffMessages,

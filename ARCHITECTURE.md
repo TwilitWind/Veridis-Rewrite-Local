@@ -86,6 +86,7 @@ jQuery(() => { createDefaultSettings → 旧命名空间导入 → legacy 拷贝
 - **净化与撤回**：`compileProcessors` 不含 AI 规则，先 AI 后程序；撤回只看 `meta` 是否存在，手动编辑后仍可撤回。
 - **深度清理**：只处理当前角色卡的世界书与聊天记录，`is_system === true` 不跳过，运行预设由 `frozenRunInput` 冻结。
 - **界面与浮层**：五个 page id 与两套导航按钮成对；禁用原生对话框，大弹窗必须是 body 直属；层级只走 `--blai-z-*`，portal 定位只由 `ui/popover.js` 写。
+- **分端布局**：手机端差异只落在 `styles/pages/99-mobile-split.css` 的 `@media (max-width: 600px)` 内，桌面关键声明由 `styles/split-layout-baseline.json` 固定；提交前跑 `mobile-layout-guard.mjs`。净化页手机标签固定两项、日志页固定四项，`matchMedia('(max-width: 600px)')` 在 `feedback/view.js` / `ui/cleanMobileTabs.js` 隔离手机页内标签与桌面覆盖层行为，互不串改。
 - **切换**：切页、弹窗、菜单一律即时显示，不做转场；快速连点由 `ui/shell.js` 的 `pendingPageSwap` 只保留最后一次目标。portal 菜单的定位元素不叠 transform。
 
 ## 五、专项文档

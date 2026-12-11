@@ -1,0 +1,199 @@
+/* css-frame-guard: allow .blai-clean-mobile-header */
+/* css-frame-guard: allow .blai-feedback-header-row */
+/* css-frame-guard: allow .blai-feedback-rail-toggle */
+/* css-frame-guard: allow .blai-clean-mobile-tab */
+/* 手机端双页分端布局（本次新增规则的唯一落点）。
+   所有声明都在 @media (max-width: 600px) 内，桌面端不命中任何一条；
+   mobile-layout-guard.mjs 会机械守住这条边界。 */
+
+@media (max-width: 600px) {
+    /* ---------------- 日志页：整页容器色 + 四项标签整行等分 ---------------- */
+    /* 工作区由画布底改容器底：顶栏、正文同色，正文不再外套一张卡。 */
+    #blai-purifier-popup.blai-app-shell .blai-feedback-page .blai-feedback-workspace {
+        background: var(--bg-surface);
+    }
+
+    /* 四个标签（运行日志 / 请求与返回 / 清理诊断 / 提交反馈）整行等分。 */
+    #blai-feedback-workspace .blai-feedback-header-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border-bottom: var(--blai-border-1) solid var(--blai-border-soft);
+    }
+
+    /* nav 退成透明容器，让三个按钮直接成为四等分网格的前三格。 */
+    #blai-feedback-workspace .blai-feedback-workspace-nav {
+        display: contents;
+    }
+
+    #blai-feedback-workspace .blai-feedback-workspace-nav button {
+        flex: 1 1 0;
+        width: 100%;
+        min-width: 0;
+        justify-content: center;
+        padding: 0 var(--blai-space-2);
+        border-radius: 0;
+        font: inherit;
+        font-size: var(--blai-fs-body);
+        font-weight: var(--blai-weight-normal);
+        letter-spacing: normal;
+        line-height: inherit;
+        text-align: center;
+    }
+
+    /* workspace.css 的 .is-active 另有 font-weight:500，同选择器在此盖回常规字重。 */
+    #blai-feedback-workspace .blai-feedback-workspace-nav button.is-active {
+        font-weight: var(--blai-weight-normal);
+    }
+
+    /* 提交反馈是第 4 个标签：外观、颜色、垂直对齐全部照搬左侧三项标签。
+       align-items:flex-end 让它和左侧一样贴着底边/指示条，不再悬在中间偏上。 */
+    #blai-feedback-workspace .blai-feedback-rail-toggle {
+        flex: 1 1 0;
+        width: 100%;
+        min-width: 0;
+        min-height: var(--blai-size-34);
+        justify-content: center;
+        align-items: flex-end;
+        padding: 0 var(--blai-space-2);
+        border: 0;
+        /* 宿主的 .text-btn 圆角在移动端仍会抢到这枚按钮；伪标签必须直角。 */
+        border-radius: 0 !important;
+        background: transparent;
+        /* 未选中与左侧一致用次级文字色；不再跟 aria-expanded 变色。 */
+        color: var(--text-secondary);
+        font: inherit;
+        font-size: var(--blai-fs-body);
+        font-weight: var(--blai-weight-normal);
+        letter-spacing: normal;
+        line-height: inherit;
+        box-shadow: none;
+    }
+
+    #blai-feedback-workspace .blai-feedback-rail-toggle > i {
+        display: none;
+    }
+
+    #blai-feedback-workspace .blai-feedback-rail-toggle > span {
+        display: inline-block;
+        position: relative;
+        /* 与左侧四项标签同一档留白（feedback-diagnostics.css 手机端压到 space-5），
+           指示条才能贴住同一条底边，不再比左侧高 3px。 */
+        padding-bottom: var(--blai-space-5);
+        font-size: inherit;
+        font-weight: inherit;
+        color: inherit;
+        letter-spacing: normal;
+        line-height: inherit;
+    }
+
+    /* 高亮只由第 4 标签选中态驱动，和左侧三项同一套强调色/指示条。 */
+    #blai-feedback-workspace .blai-feedback-rail-toggle.is-active {
+        color: var(--accent-ink);
+        font-weight: var(--blai-weight-normal);
+    }
+
+    #blai-feedback-workspace .blai-feedback-rail-toggle.is-active > span::after {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        left: 0;
+        right: 0;
+        bottom: calc(-1 * var(--blai-border-1));
+        height: var(--blai-border-2);
+        background: var(--accent-color);
+    }
+
+    /* 第 4 标签正文：rail 占满整行作为单栏正文，日志 content 让位。
+       表单 DOM 常驻，仅切换显隐，已填内容不丢。 */
+    #blai-feedback-workspace[data-feedback-view="feedback"] .blai-feedback-workspace-content {
+        display: none;
+    }
+
+    #blai-feedback-workspace[data-feedback-view="feedback"] .blai-feedback-rail {
+        display: block;
+        position: static;
+        inset: auto;
+        z-index: auto;
+        width: 100%;
+    }
+
+    #blai-feedback-workspace:not([data-feedback-view="feedback"]) .blai-feedback-rail {
+        display: none;
+    }
+
+    /* ---------------- 净化页：顶栏与标签栏共用容器色 ---------------- */
+    /* 全局顶栏与页内标签栏合成一块容器色，去掉中间的分隔线。 */
+    #blai-purifier-popup.blai-app-shell[data-active-page="clean"] .blai-global-header {
+        border-bottom: 0;
+    }
+
+    #blai-purifier-popup.blai-app-shell .blai-clean-page {
+        padding-top: 0;
+    }
+
+    #blai-purifier-popup .blai-clean-mobile-header {
+        display: block;
+        margin: 0 calc(-1 * var(--blai-mobile-canvas-inset));
+        padding: 0 var(--blai-mobile-canvas-inset);
+        background: var(--bg-surface);
+        border-bottom: var(--blai-border-1) solid var(--blai-border-soft);
+    }
+
+    #blai-purifier-popup .blai-clean-mobile-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #blai-purifier-popup .blai-clean-mobile-tab {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: var(--blai-size-38);
+        justify-content: center;
+        padding: 0 var(--blai-space-2);
+        display: inline-flex;
+        align-items: flex-end;
+        border: 0;
+        border-radius: 0;
+        text-align: center;
+        background: transparent;
+        color: var(--text-secondary);
+        font: inherit;
+        font-size: var(--blai-fs-body);
+        font-weight: var(--blai-weight-normal);
+        white-space: nowrap;
+        box-shadow: none;
+    }
+
+    #blai-purifier-popup .blai-clean-mobile-tab > span {
+        display: inline-block;
+        position: relative;
+        padding-bottom: var(--blai-space-8);
+        color: inherit;
+        font-size: inherit;
+        font-weight: inherit;
+    }
+
+    #blai-purifier-popup .blai-clean-mobile-tab.is-active {
+        background: transparent;
+        color: var(--accent-ink);
+        font-weight: var(--blai-weight-normal);
+    }
+
+    #blai-purifier-popup .blai-clean-mobile-tab.is-active > span::after {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        left: 0;
+        right: 0;
+        bottom: calc(-1 * var(--blai-border-1));
+        height: var(--blai-border-2);
+        background: var(--accent-color);
+    }
+
+    /* 二选一：数据属性由 cleanMobileTabs.js 写入，桌面无对应规则、两栏照常并行。 */
+    #blai-purifier-popup .blai-clean-page[data-clean-mobile-tab="scope"] .blai-clean-secondary-column,
+    #blai-purifier-popup .blai-clean-page[data-clean-mobile-tab="settings"] .blai-clean-primary-column {
+        display: none;
+    }
+}

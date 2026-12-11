@@ -126,7 +126,7 @@
 
 #blai-deep-clean-workspace .blai-deep-clean-header h2 {
     color: var(--text-main);
-    font-size: var(--blai-font-15);
+    font-size: var(--blai-fs-title);
     font-weight: var(--blai-weight-bold);
     line-height: 1.25;
     white-space: nowrap;
@@ -139,6 +139,9 @@
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--blai-space-4);
     flex: 0 0 auto;
     margin-left: auto;
 }
@@ -181,7 +184,7 @@
 
 #blai-deep-clean-workspace :is(.blai-deep-clean-loading, .blai-deep-clean-error, .blai-deep-clean-empty) {
     color: var(--text-secondary);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     line-height: 1.55;
     text-align: center;
 }
@@ -197,7 +200,7 @@
     border: var(--blai-border-1) solid var(--border-color);
     border-radius: var(--blai-radius-sm);
     font: inherit;
-    font-size: var(--blai-modal-btn-font-size);
+    font-size: var(--blai-fs-control);
     font-weight: var(--blai-modal-btn-font-weight);
     box-shadow: none;
 }
@@ -272,7 +275,7 @@
 #blai-deep-clean-workspace .blai-deep-clean-section h3 {
     margin: 0 0 var(--blai-space-8);
     color: var(--text-main);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-bold);
     line-height: 1.35;
 }
@@ -280,7 +283,7 @@
 #blai-deep-clean-workspace .blai-deep-clean-section > p {
     margin-top: var(--blai-space-4);
     color: var(--text-secondary);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     line-height: 1.5;
 }
 
@@ -294,7 +297,7 @@
     background: var(--bg-surface);
     color: var(--text-main);
     font: inherit;
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-options {
@@ -316,7 +319,7 @@
 #blai-deep-clean-workspace .blai-deep-clean-option > :is(span, legend) {
     padding: 0;
     color: var(--text-main);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
 }
 
@@ -336,7 +339,7 @@
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-hidden-toggle > span {
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-normal);
 }
 
@@ -380,7 +383,7 @@
     font-family: 'Font Awesome 6 Free';
     font-weight: var(--blai-weight-icon);
     color: var(--accent-contrast);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     line-height: 1;
     display: flex;
     align-items: center;

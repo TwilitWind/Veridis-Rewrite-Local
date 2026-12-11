@@ -10,8 +10,10 @@ import {
 } from '../preview.js';
 import { deepCleanSafeHtml, setDeepCleanWorkspaceHeader, deepCleanHeaderBackAction, deepCleanHeaderCloseAction } from './selection.js';
 import { renderDiffChangeTag } from '../../diff/compare.js';
+import { splitTextRangeIntoSentences } from '../../text/sentences.js';
 import { deepCleanRuntimeState } from '../state.js';
 import { resolveReviewRunsText } from '../review.js';
+import { syncDeepCleanPreviewTypography } from '../previewTypography.js';
 
 function previewKey(mode, itemIndex) {
     return `${mode}:${itemIndex}`;
@@ -70,6 +72,14 @@ function renderPreviewList(preview, items) {
 
 /** 预览差异与透视净化共用 del/ins 标记契约：删除线 + 来源色底纹，不复用审核态的选中样式。
     每个改写项左侧的复选框默认勾选；取消勾选 = 该项撤销改写、保留原文。 */
+/** 片段模式只取改写项前后各一句作为局部上下文，与净化对比的片段口径一致。 */
+function localContextSentences(text, { last = false } = {}) {
+    const source = String(text || '');
+    const sentences = splitTextRangeIntoSentences(source, { start: 0, end: source.length })
+        .map((range) => source.slice(range.start, range.end));
+    return last ? sentences.slice(-1)[0] || '' : sentences[0] || '';
+}
+
 function renderPreviewDiffDocument(preview, reviewItem) {
     const section = preview.mode === 'ai' ? 'ai' : 'program';
     const itemIndex = preview.currentItemIndex;
@@ -97,7 +107,24 @@ function renderPreviewDiffDocument(preview, reviewItem) {
             + `<input id="${checkId}" class="blai-check-native" type="checkbox" data-deep-clean-preview-change-check="${blockIndex}" ${isReverted ? '' : 'checked'} aria-label="启用第 ${changeIndex + 1} 项改写">`
             + `</span><span class="blai-deep-clean-preview-change-body">${body}</span></span>`;
     };
-    return `<div class="blai-diff-full-text blai-deep-clean-preview-diff">${blocks.map(renderBlock).join('')}</div>`;
+    if (preview.displayMode === 'full') {
+        return `<div class="blai-diff-full-text blai-deep-clean-preview-diff">${blocks.map(renderBlock).join('')}</div>`;
+    }
+    // 片段模式：每条改写单独成块，只带前后各一句上下文，复选框仍按原 blockIndex 工作。
+    const snippets = [];
+    blocks.forEach((block, index) => {
+        if (block.type !== 'diff') return;
+        const beforeBlock = blocks[index - 1];
+        const afterBlock = blocks[index + 1];
+        const before = beforeBlock?.type === 'equal'
+            ? localContextSentences(resolveReviewRunsText(beforeBlock.runs), { last: true }) : '';
+        const after = afterBlock?.type === 'equal'
+            ? localContextSentences(resolveReviewRunsText(afterBlock.runs)) : '';
+        const beforeHtml = before ? `<span class="blai-deep-clean-preview-equal">${deepCleanSafeHtml(before)}</span>` : '';
+        const afterHtml = after ? `<span class="blai-deep-clean-preview-equal">${deepCleanSafeHtml(after)}</span>` : '';
+        snippets.push(`<div class="blai-deep-clean-preview-snippet">${beforeHtml}${renderBlock(block, index)}${afterHtml}</div>`);
+    });
+    return `<div class="blai-diff-full-text blai-deep-clean-preview-diff is-snippet">${snippets.join('')}</div>`;
 }
 
 function renderPreviewDocument(preview, itemIndex, entry) {
@@ -127,6 +154,8 @@ function renderPreviewDocument(preview, itemIndex, entry) {
 
 export function renderDeepCleanPreview(preview) {
     if (!preview) return;
+    // 首次进入从独立设置读回片段 / 全文；之后同一会话内以 preview 为准，切条目不重置。
+    if (preview.displayMode === undefined) preview.displayMode = syncDeepCleanPreviewTypography().viewMode;
     const content = document.getElementById('blai-deep-clean-content');
     // 整块重绘会丢失原生滚动位置；勾选与切条目都必须把这两处滚回原处。
     const oldList = content?.querySelector('.blai-deep-clean-preview-list');
@@ -153,10 +182,21 @@ export function renderDeepCleanPreview(preview) {
     const currentRevertedCount = getRevertedBlockSet(preview, preview.currentItemIndex)?.size || 0;
     const revertedEntries = listRevertedBlocks(preview);
 
+    // 预览设置 ⋮ 与关闭叉号同在工作区顶栏右侧，⋮ 紧挨叉号左边。
+    const settingsActionHtml = `
+        <div class="blai-deep-clean-preview-settings-wrap">
+            <button type="button" class="blai-deep-clean-preview-settings-trigger" data-deep-clean-preview-settings-toggle aria-haspopup="true" aria-expanded="false" aria-label="预览设置" title="预览设置"><i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i></button>
+            <div class="blai-deep-clean-preview-filter-menu blai-deep-clean-preview-settings-menu" hidden>
+                <button type="button" class="blai-deep-clean-preview-filter-option" data-deep-clean-preview-pref="deepCleanPreviewViewMode" title="切换片段 / 全文模式"><i class="fa-solid fa-list-ul" data-deep-clean-preview-pref-icon="viewMode" aria-hidden="true"></i><span data-deep-clean-preview-pref-text="viewMode">片段模式</span></button>
+                <button type="button" class="blai-deep-clean-preview-filter-option" data-deep-clean-preview-pref="deepCleanPreviewFontSize" title="切换正文字号（片段与全文通用）"><i class="fa-solid fa-font" aria-hidden="true"></i><span data-deep-clean-preview-pref-text="fontSize">字号大小: 中</span></button>
+                <button type="button" class="blai-deep-clean-preview-filter-option" data-deep-clean-preview-pref="deepCleanPreviewLineHeight" title="切换正文行距（片段与全文通用）"><i class="fa-solid fa-text-height" aria-hidden="true"></i><span data-deep-clean-preview-pref-text="lineHeight">行高距离: 1.8</span></button>
+                <button type="button" class="blai-deep-clean-preview-filter-option" data-deep-clean-preview-pref="deepCleanPreviewParagraphGap" title="切换段落间距（片段与全文通用）"><i class="fa-solid fa-grip-lines" aria-hidden="true"></i><span data-deep-clean-preview-pref-text="paragraphGap">段落间距: 标准</span></button>
+            </div>
+        </div>`;
     setDeepCleanWorkspaceHeader(
         '预览并筛选',
         `角色卡: ${characterName(preview.run)}`,
-        deepCleanHeaderCloseAction(),
+        `${settingsActionHtml}${deepCleanHeaderCloseAction()}`,
         deepCleanHeaderBackAction('data-deep-clean-preview-back', '返回扫描结果'),
     );
     if (items.length === 0) {
@@ -190,13 +230,13 @@ export function renderDeepCleanPreview(preview) {
     const itemNavHtml = () => `
         <nav class="blai-deep-clean-preview-item-nav" aria-label="条目导航">
             <button type="button" data-deep-clean-preview-nav="previous" aria-label="上一个条目" title="上一个条目" ${position <= 0 ? 'disabled' : ''}><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-            <span class="blai-deep-clean-preview-item-step"><span class="blai-deep-clean-preview-item-step-label">条目 </span>${position + 1}/${items.length}</span>
+            <span class="blai-deep-clean-preview-item-step">${position + 1}/${items.length}</span>
             <button type="button" data-deep-clean-preview-nav="next" aria-label="下一个条目" title="下一个条目" ${position >= items.length - 1 ? 'disabled' : ''}><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
         </nav>`;
     const entryBarHtml = () => `
         <div class="blai-deep-clean-preview-entry-bar">
             <label class="blai-deep-clean-preview-include" title="勾选后本条纳入本次清理，取消勾选则跳过"><input class="blai-check-native" type="checkbox" data-deep-clean-preview-include ${preview.included.has(preview.currentItemIndex) ? 'checked' : ''} aria-label="本条纳入清理"></label>
-            <h3>条目·${deepCleanSafeHtml(compactIdentity(currentItem))}</h3>
+            <h3>条目 · ${deepCleanSafeHtml(compactIdentity(currentItem))}</h3>
             <div class="blai-deep-clean-preview-entry-trailing">${generateButton}</div>
         </div>`;
     const changeNavHtml = blockCount ? `
@@ -210,7 +250,7 @@ export function renderDeepCleanPreview(preview) {
         <div class="blai-deep-clean-preview ${listOpen ? 'is-list-open' : ''}">
             <header class="blai-deep-clean-preview-header">
                 <div class="blai-deep-clean-preview-bar">
-                    <button type="button" class="blai-deep-clean-preview-list-toggle" data-deep-clean-preview-list-toggle aria-expanded="${listOpen}" aria-label="${listOpen ? '收起' : '展开'}条目列表（${items.length}）" title="${listOpen ? '收起' : '展开'}条目列表（${items.length}）"><i class="fas fa-list" aria-hidden="true"></i><span class="blai-deep-clean-preview-list-label-full">条目列表（${items.length}）</span><span class="blai-deep-clean-preview-list-label-short">列表（${items.length}）</span></button>
+                    <button type="button" class="blai-deep-clean-preview-list-toggle" data-deep-clean-preview-list-toggle aria-expanded="${listOpen}" aria-label="${listOpen ? '收起' : '展开'}条目 ${items.length}" title="${listOpen ? '收起' : '展开'}条目 ${items.length}"><i class="fas fa-list" aria-hidden="true"></i><span class="blai-deep-clean-preview-list-label">条目 ${items.length}</span></button>
                     <div class="blai-deep-clean-preview-bar-trailing">
                         ${itemNavHtml()}
                         <div class="blai-deep-clean-preview-filter-wrap">
@@ -237,8 +277,8 @@ export function renderDeepCleanPreview(preview) {
             </div>
             <footer class="blai-deep-clean-preview-actions">
                 <span class="blai-deep-clean-preview-actions-spacer"></span>
-                <button class="blai-deep-clean-secondary-action" type="button" data-deep-clean-preview-run-all aria-label="清理全部（${preview.itemIndexes.length}）" title="清理全部（${preview.itemIndexes.length}）">清理全部（${preview.itemIndexes.length}）</button>
-                <button class="blai-deep-clean-primary-action" type="button" data-deep-clean-preview-run aria-label="清理所选（${selectedCount}）" title="清理所选（${selectedCount}）" ${selectedCount === 0 ? 'disabled' : ''}>清理所选（${selectedCount}）</button>
+                <button class="blai-deep-clean-secondary-action" type="button" data-deep-clean-preview-run-all aria-label="清理全部 ${preview.itemIndexes.length}" title="清理全部 ${preview.itemIndexes.length}">清理全部 ${preview.itemIndexes.length}</button>
+                <button class="blai-deep-clean-primary-action" type="button" data-deep-clean-preview-run aria-label="清理所选 ${selectedCount}" title="清理所选 ${selectedCount}" ${selectedCount === 0 ? 'disabled' : ''}>清理所选 ${selectedCount}</button>
             </footer>
         </div>
     `);
@@ -252,4 +292,19 @@ export function renderDeepCleanPreview(preview) {
     preview.revealActiveRow = false;
     const documentPane = content?.querySelector('.blai-deep-clean-preview-document');
     if (documentPane) documentPane.scrollTop = Number(preview.documentScrollTop) || 0;
+    syncDeepCleanPreviewTypography();
+}
+
+/** 只重绘正文：片段/全文切换不碰顶栏与菜单，滚动位置原地保留。 */
+export function refreshDeepCleanPreviewDocument(preview) {
+    if (!preview) return;
+    const pane = document.querySelector('#blai-deep-clean-content .blai-deep-clean-preview-document');
+    if (!pane) return;
+    const scrollTop = pane.scrollTop;
+    const entry = preview.currentItemIndex === null
+        ? null
+        : preview.diffCache.get(previewKey(preview.mode, preview.currentItemIndex));
+    pane.innerHTML = renderPreviewDocument(preview, preview.currentItemIndex, entry);
+    pane.scrollTop = scrollTop;
+    syncDeepCleanPreviewTypography();
 }

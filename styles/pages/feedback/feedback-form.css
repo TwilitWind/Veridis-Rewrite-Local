@@ -15,7 +15,7 @@
 
 #blai-feedback-workspace .blai-feedback-check small {
     color: var(--text-secondary);
-    font-size: var(--blai-font-9);
+    font-size: var(--blai-fs-note);
 }
 
 #blai-feedback-workspace .blai-feedback-check-copy {
@@ -46,7 +46,7 @@
     padding: var(--blai-space-9) 0;
     border-block: var(--blai-border-1) solid var(--border-color);
     color: var(--text-secondary);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     line-height: 1.6;
 }
 
@@ -60,7 +60,7 @@
     background: transparent;
     color: var(--text-main);
     font: inherit;
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
 }
 
@@ -77,7 +77,7 @@
     background: var(--accent-color);
     color: var(--accent-contrast);
     border-radius: var(--blai-radius-sm);
-    font-size: var(--blai-modal-btn-font-size);
+    font-size: var(--blai-fs-control);
     font-weight: var(--blai-modal-btn-font-weight);
 }@media (hover: hover) {
 
@@ -113,7 +113,7 @@
 #blai-feedback-workspace .blai-feedback-status {
     min-height: var(--blai-size-20);
     color: var(--text-secondary);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     line-height: 1.45;
 }
 
@@ -129,7 +129,7 @@
     min-height: var(--blai-size-20);
     margin-top: var(--blai-space-8);
     color: var(--text-secondary);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     line-height: 1.45;
 }
 
@@ -161,7 +161,7 @@
     background: var(--bg-base);
     color: var(--text-main);
     font-family: var(--blai-feedback-font);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     line-height: 1.55;
     white-space: pre;
     overflow-wrap: normal;
@@ -179,7 +179,7 @@
     background: var(--bg-base);
     color: var(--text-main);
     font-family: var(--blai-feedback-font);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     line-height: 1.55;
     white-space: pre-wrap;
     overflow-wrap: anywhere;

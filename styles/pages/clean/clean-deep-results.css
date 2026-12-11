@@ -2,7 +2,7 @@
 
 #blai-deep-clean-workspace .blai-deep-clean-completion-summary h4 {
     color: var(--accent-ink);
-    font-size: var(--blai-font-9);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -32,13 +32,13 @@
 
 #blai-deep-clean-workspace .blai-deep-clean-completion-metrics dt {
     color: var(--text-secondary);
-    font-size: var(--blai-font-9);
+    font-size: var(--blai-fs-note);
     line-height: 1.35;
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-completion-metrics dd {
     color: var(--text-main);
-    font-size: var(--blai-font-17);
+    font-size: var(--blai-fs-title);
     font-weight: var(--blai-weight-bold);
     font-variant-numeric: tabular-nums;
 }
@@ -93,7 +93,7 @@
 
 #blai-deep-clean-workspace .blai-deep-clean-review-head p {
     color: var(--text-secondary);
-    font-size: var(--blai-font-9);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -102,7 +102,7 @@
 #blai-deep-clean-workspace .blai-deep-clean-review-head h3 {
     margin-top: var(--blai-space-4);
     color: var(--text-main);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-bold);
     overflow-wrap: anywhere;
 }
@@ -123,7 +123,7 @@
     background: var(--bg-surface);
     color: var(--text-secondary);
     font: inherit;
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
     box-shadow: none;
 }
@@ -141,7 +141,7 @@
     display: inline-block;
     margin-top: var(--blai-space-6);
     color: var(--text-secondary);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
 }
 
@@ -172,7 +172,7 @@
     background: transparent;
     color: var(--text-secondary);
     font: inherit;
-    font-size: var(--blai-font-9);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
     box-shadow: none;
 }
@@ -190,7 +190,7 @@
 #blai-deep-clean-workspace .blai-deep-clean-review-projection {
     min-height: 1.5em;
     color: var(--text-main);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     line-height: 1.65;
     overflow-wrap: anywhere;
     white-space: pre-wrap;
@@ -318,7 +318,7 @@
     align-items: center;
     gap: var(--blai-space-7);
     color: var(--text-secondary);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-review-apply strong {

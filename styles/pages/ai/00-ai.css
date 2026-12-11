@@ -53,7 +53,7 @@
     transform: translateY(-50%);
     font-family: "Font Awesome 6 Free";
     font-weight: var(--blai-weight-icon);
-    font-size: var(--blai-font-15);
+    font-size: var(--blai-fs-title);
     color: var(--blai-toast-ink);
     pointer-events: none;
 }
@@ -123,7 +123,7 @@
     border: 0;
     background: transparent;
     color: var(--blai-toast-ink);
-    font-size: var(--blai-font-20);
+    font-size: var(--blai-fs-hero);
     line-height: 1;
     text-shadow: none;
     opacity: .85;
@@ -151,7 +151,7 @@
     background: color-mix(in srgb, currentColor 14%, transparent);
     color: inherit;
     font: inherit;
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     line-height: 1.2;
     cursor: pointer;
 }@media (hover: hover) {
@@ -213,8 +213,8 @@
 #blai-ai-prompt-modal .blai-ai-prompt-modal-title p {
     margin: 0 !important;
     color: var(--text-secondary) !important;
-    font-size: var(--blai-font-12) !important;
-    font-weight: var(--blai-weight-bold) !important;
+    font-size: var(--blai-fs-body) !important;
+    font-weight: var(--blai-weight-normal) !important;
     line-height: 1.4 !important;
 }
 
@@ -248,7 +248,7 @@
     box-sizing: border-box !important;
     resize: none !important;
     padding: var(--blai-space-14) !important;
-    font-size: var(--blai-font-14) !important;
+    font-size: var(--blai-fs-sub) !important;
     line-height: 1.55 !important;
 }
 
@@ -341,7 +341,7 @@
     /* 酒馆宿主给 h2 带 margin-bottom:22px，会把副标题推得很远；三页统一为 0 + p 的 4px */
     margin: 0;
     color: var(--text-main);
-    font-size: var(--blai-font-15);
+    font-size: var(--blai-fs-title);
     font-weight: var(--blai-weight-bold);
     line-height: 1.3;
 }
@@ -355,13 +355,13 @@
     min-width: 0;
     margin: 0 0 var(--blai-space-8);
     color: var(--text-main);
-    font-size: var(--blai-font-14);
+    font-size: var(--blai-fs-sub);
     font-weight: var(--blai-weight-bold);
     line-height: 1.3;
 }
 
 #blai-purifier-popup.blai-app-shell #blai-ai-generation-title {
-    font-size: var(--blai-font-14);
+    font-size: var(--blai-fs-sub);
 }
 
 
@@ -394,7 +394,7 @@
 :is(#blai-purifier-popup.blai-app-shell, #blai-ai-generation-modal) :is(.blai-ai-control-label, .blai-ai-control-heading) {
     min-width: 0;
     color: var(--text-main);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     font-style: normal;
     /* 字段名是正文信息不是标题：正文字号（--blai-font-12 = --blai-fs-body）+ 常规字重，加粗只留给标题。 */
     font-weight: var(--blai-weight-normal);
@@ -421,7 +421,7 @@
     border: 0 !important;
     color: var(--text-main) !important;
     font-family: inherit !important;
-    font-size: var(--blai-font-13) !important;
+    font-size: var(--blai-fs-body) !important;
     line-height: 1 !important;
     box-shadow: none !important;
 }
@@ -547,7 +547,7 @@
     padding: 0;
     display: inline-grid;
     place-items: center;
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
 }
 
 /* 连接区复合字段的 6 个图标按钮（预设保存/菜单、Key 眼睛/清空、模型刷新/菜单）
@@ -624,7 +624,7 @@
 
 #blai-purifier-popup.blai-app-shell .blai-ai-model-select optgroup {
     color: var(--text-secondary);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-normal);
 }
 
@@ -690,7 +690,7 @@
     align-items: center;
     gap: var(--blai-switch-gap);
     color: var(--text-main);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
     line-height: 1;
     cursor: pointer;
@@ -707,7 +707,7 @@
     align-items: center;
     justify-content: flex-start;
     flex: 0 0 auto;
-    font-size: var(--blai-font-18);
+    font-size: var(--blai-fs-hero);
     line-height: 1;
     color: var(--text-secondary);
 }

@@ -49,7 +49,7 @@
     }
 
     #blai-purifier-popup.blai-app-shell :is(.blai-feedback-fieldset legend, .blai-feedback-control > span, .blai-feedback-file-copy > span) {
-        font-size: var(--blai-mobile-type-small);
+        font-size: var(--blai-fs-body);
     }
 
     /* 提交反馈：隐私说明、状态与按钮各占整行，附件按钮铺满，

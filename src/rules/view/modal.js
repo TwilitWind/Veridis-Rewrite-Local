@@ -278,11 +278,11 @@ export function renderTags() {
             : '';
         const menuItems = sortMode
             ? `<button type="button" class="blai-rule-menu-item" data-rule-action="pin-top" data-index="${i}" ${i === 0 ? 'disabled' : ''}><i class="fas fa-angle-double-up" aria-hidden="true"></i>置顶</button>
-                                <button type="button" class="blai-rule-menu-item" data-rule-action="up" data-index="${i}" ${i === 0 ? 'disabled' : ''}><i class="fas fa-arrow-up" aria-hidden="true"></i>上移</button>
-                                <button type="button" class="blai-rule-menu-item" data-rule-action="down" data-index="${i}" ${i === rules.length - 1 ? 'disabled' : ''}><i class="fas fa-arrow-down" aria-hidden="true"></i>下移</button>
+                                <button type="button" class="blai-rule-menu-item" data-rule-action="up" data-index="${i}" ${i === 0 ? 'hidden' : ''}><i class="fas fa-arrow-up" aria-hidden="true"></i>上移</button>
+                                <button type="button" class="blai-rule-menu-item" data-rule-action="down" data-index="${i}" ${i === rules.length - 1 ? 'hidden' : ''}><i class="fas fa-arrow-down" aria-hidden="true"></i>下移</button>
                                 <button type="button" class="blai-rule-menu-item" data-rule-action="pin-bottom" data-index="${i}" ${i === rules.length - 1 ? 'disabled' : ''}><i class="fas fa-angle-double-down" aria-hidden="true"></i>置底</button>`
-            : `<button type="button" class="blai-rule-menu-item" data-rule-action="up" data-index="${i}" ${i === 0 ? 'disabled' : ''}><i class="fas fa-arrow-up" aria-hidden="true"></i>上移</button>
-                                <button type="button" class="blai-rule-menu-item" data-rule-action="down" data-index="${i}" ${i === rules.length - 1 ? 'disabled' : ''}><i class="fas fa-arrow-down" aria-hidden="true"></i>下移</button>
+            : `<button type="button" class="blai-rule-menu-item" data-rule-action="up" data-index="${i}" ${i === 0 ? 'hidden' : ''}><i class="fas fa-arrow-up" aria-hidden="true"></i>上移</button>
+                                <button type="button" class="blai-rule-menu-item" data-rule-action="down" data-index="${i}" ${i === rules.length - 1 ? 'hidden' : ''}><i class="fas fa-arrow-down" aria-hidden="true"></i>下移</button>
                                 <button type="button" class="blai-rule-menu-item" data-rule-action="copy" data-index="${i}"><i class="fas fa-clone" aria-hidden="true"></i>复制</button>
                                 <button type="button" class="blai-rule-menu-item" data-rule-action="transfer" data-index="${i}"><i class="fas fa-arrows-turn-right" aria-hidden="true"></i>移动</button>
                                 <button type="button" class="blai-rule-menu-item blai-rule-menu-item--danger" data-rule-action="delete" data-index="${i}"><i class="fas fa-trash" aria-hidden="true"></i>删除</button>`;

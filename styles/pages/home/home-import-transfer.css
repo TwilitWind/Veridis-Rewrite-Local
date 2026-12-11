@@ -27,7 +27,7 @@
     border-radius: var(--blai-radius-8);
     background: var(--bg-surface);
     color: var(--text-secondary);
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-body);
     line-height: 1.5;
 }
 
@@ -90,7 +90,7 @@
     top: 50%;
     transform: translateY(-50%);
     color: var(--text-secondary);
-    font-size: var(--blai-font-15);
+    font-size: var(--blai-fs-title);
     pointer-events: none;
 }
 
@@ -102,7 +102,7 @@
     height: var(--blai-size-44);
     padding: 0 var(--blai-space-40) 0 var(--blai-space-40);
     border-radius: var(--blai-radius-10);
-    font-size: var(--blai-font-15);
+    font-size: var(--blai-fs-title);
     line-height: var(--blai-size-44);
     white-space: nowrap;
     overflow-x: auto;
@@ -156,7 +156,7 @@
     border-radius: var(--blai-radius-sm);
     background: var(--bg-surface);
     color: var(--text-secondary);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-bold);
     cursor: pointer;
     white-space: nowrap;
@@ -195,18 +195,18 @@
 }
 
 .blai-rule-search-empty-icon {
-    font-size: var(--blai-font-24);
+    font-size: var(--blai-fs-hero);
     color: var(--text-secondary);
 }
 
 .blai-rule-search-empty-title {
-    font-size: var(--blai-font-18);
+    font-size: var(--blai-fs-hero);
     font-weight: var(--blai-weight-bold);
     color: var(--text-main);
 }
 
 .blai-rule-search-empty-text {
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-body);
     line-height: 1.6;
 }
 
@@ -253,7 +253,7 @@
     gap: var(--blai-space-6);
     min-width: 0;
     color: var(--text-secondary);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-bold);
     line-height: 1.4;
 }
@@ -295,7 +295,7 @@
     border-radius: var(--blai-dropdown-item-radius);
     background: transparent;
     color: var(--blai-dropdown-ink);
-    font-size: var(--blai-dropdown-item-font);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-dropdown-item-weight);
     text-align: left;
     padding: 0 var(--blai-dropdown-item-pad-x);
@@ -318,7 +318,7 @@
     align-items: center;
     gap: var(--blai-space-6);
     min-width: 0;
-    font-size: var(--blai-font-14);
+    font-size: var(--blai-fs-sub);
 }
 
 .blai-rule-search-result-preview .blai-source {
@@ -348,7 +348,7 @@
 
 .blai-subrule-mini-btn {
     padding: var(--blai-space-5) var(--blai-space-8);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
 }
 
 .blai-regex-replacement-chip-main {
@@ -362,7 +362,7 @@
 .blai-transfer-actions > .blai-transfer-btn {
     flex: 1 1 0;
     min-width: 0;
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     padding: var(--blai-transfer-btn-pad);
 }
 
@@ -382,13 +382,13 @@
 
 .blai-rule-search-input {
     height: var(--blai-size-42);
-    font-size: var(--blai-font-16);
+    font-size: var(--blai-fs-title);
     padding: 0 var(--blai-space-36) 0 var(--blai-space-38);
 }
 
 .blai-rule-search-field-icon {
     left: var(--blai-space-13);
-    font-size: var(--blai-font-14);
+    font-size: var(--blai-fs-sub);
 }
 
 .blai-rule-search-clear {
@@ -405,7 +405,7 @@
 }
 
 .blai-rule-search-empty-title {
-    font-size: var(--blai-font-16);
+    font-size: var(--blai-fs-title);
 }
 
 .blai-rule-search-result-card {
@@ -420,7 +420,7 @@
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
     gap: var(--blai-space-4) var(--blai-space-8);
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-body);
 }
 .blai-rule-search-result-preview .blai-tag {
     grid-column: 1;
@@ -478,7 +478,7 @@
 .blai-subrule-footer-save {
     min-height: var(--blai-size-38);
     max-height: none;
-    font-size: var(--blai-font-14);
+    font-size: var(--blai-fs-sub);
 }}
 
 @media screen and (min-width: 601px) and (max-width: 1024px) {
@@ -513,7 +513,7 @@
     border-radius: var(--blai-radius-full);
     background: var(--accent-color);
     color: var(--accent-contrast);
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-bold);
     line-height: 1;
 }

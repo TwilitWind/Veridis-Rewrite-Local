@@ -93,7 +93,7 @@
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-header #blai-deep-clean-description {
-    font-size: var(--blai-font-9);
+    font-size: var(--blai-fs-note);
     line-height: 1.25;
 }
 
@@ -116,7 +116,7 @@
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-resource-header h3 {
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-body);
 }
 
 /* 窄屏下「规则预设 + 处理模式」并排会把选项压成 56px 宽、文字竖排，改为整列堆叠。 */
@@ -169,7 +169,7 @@
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-processing-intro h3 {
-    font-size: var(--blai-font-18);
+    font-size: var(--blai-fs-hero);
 }
 
 /* 指标桌面与窄容器都保持 3 列并排，只收紧列间距与内边距，不退回逐条分隔线。 */
@@ -240,7 +240,7 @@
 
 #blai-purifier-popup .blai-clean-mode-title > i {
     width: var(--blai-size-19);
-    font-size: var(--blai-font-16);
+    font-size: var(--blai-fs-title);
 }
 }
 
@@ -268,7 +268,7 @@
 
 #blai-purifier-popup .blai-clean-mode-title > i {
     width: var(--blai-size-17);
-    font-size: var(--blai-font-15);
+    font-size: var(--blai-fs-title);
 }
 
 #blai-purifier-popup .blai-clean-mode-copy {
@@ -276,11 +276,11 @@
 }
 
 #blai-purifier-popup .blai-clean-mode-copy strong {
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
 }
 
 #blai-purifier-popup .blai-clean-mode-desc {
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     line-height: 1.4;
 }
 

@@ -212,7 +212,7 @@
     border-radius: var(--blai-radius-8);
     background: color-mix(in srgb, var(--accent-color) 6%, var(--bg-surface));
     color: var(--text-secondary);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     line-height: 1.6;
 }
 
@@ -271,12 +271,12 @@
 #blai-diff-modal .blai-diff-source {
     gap: var(--blai-space-2);
     padding: var(--blai-space-4);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
 }
 
 #blai-diff-modal .blai-diff-filter-chip {
     padding: var(--blai-space-4) var(--blai-space-8);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
 }
 
 /* 筛选只留图标：继续跟随两行共用的控件 token，不被带文字的 padding 撑大。 */
@@ -285,7 +285,7 @@
     height: var(--blai-diff-head-control);
     min-height: var(--blai-diff-head-control);
     padding: 0;
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
 }
 
 #blai-diff-modal .blai-diff-filter-panel {
@@ -384,8 +384,8 @@
 }
 }
 
-/* 桌面端：标题眼睛图标与来源图例圆点共用一条左侧槽位。
-   两行第一项的图标左缘、文字左缘都从同一条竖线起，不再靠字号差“碰巧对齐”。 */
+/* 桌面端：标题眼睛图标占一条左侧槽位，标题文字从同一竖线起。
+   来源图例已去掉实心圆点，只保留带色文字与计数。 */
 @media screen and (min-width: 601px) {
 #blai-diff-modal {
     --blai-diff-head-icon-slot: var(--blai-size-16);
@@ -399,26 +399,5 @@
     display: inline-flex;
     align-items: center;
     justify-content: flex-start;
-}
-#blai-diff-modal .blai-diff-source {
-    padding-left: 0;
-}
-#blai-diff-modal .blai-diff-source > i {
-    position: relative;
-    flex: 0 0 var(--blai-diff-head-icon-slot);
-    width: var(--blai-diff-head-icon-slot);
-    height: var(--blai-size-9);
-    background: none;
-}
-#blai-diff-modal .blai-diff-source > i::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 50%;
-    width: var(--blai-size-9);
-    height: var(--blai-size-9);
-    border-radius: var(--blai-radius-full);
-    background-color: currentColor;
-    transform: translateY(-50%);
 }
 }

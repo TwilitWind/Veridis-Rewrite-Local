@@ -42,6 +42,7 @@
   "pages/clean/clean-deep-reverted-modal.css",
   "pages/clean/clean-deep-responsive.css",
   "pages/clean/clean-deep-polish.css",
+  "pages/clean/clean-mobile-tabs.css",
   "pages/tools/00-tools.css",
   "pages/tools/01-tools.css",
   "pages/feedback/feedback-workspace.css",
@@ -50,6 +51,7 @@
   "pages/ai/00-ai.css",
   "pages/ai/01-ai.css",
   "pages/ai/02-prompt-guide.css",
-  "pages/99-mobile.css"
+  "pages/99-mobile.css",
+  "pages/99-mobile-split.css"
  ]
 }

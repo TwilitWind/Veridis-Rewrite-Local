@@ -31,7 +31,7 @@
 
 #blai-deep-clean-workspace :is(.blai-deep-clean-section h3, .blai-deep-clean-resource-header h3) {
     margin-bottom: var(--blai-space-6);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     line-height: 1.3;
 }
 
@@ -83,7 +83,7 @@
 
 #blai-deep-clean-workspace .blai-deep-clean-empty {
     padding: var(--blai-space-4) 0;
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
 }
 
 /* 底栏左右留白与其它弹窗底栏一致（--blai-modal-pad-x），按钮距卡片右缘同样是 20px。 */
@@ -191,7 +191,7 @@
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-result > header h3 {
-    font-size: var(--blai-font-14);
+    font-size: var(--blai-fs-sub);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-result > header p {
@@ -272,7 +272,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-normal);
     line-height: 1.35;
 }
@@ -301,11 +301,11 @@
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-state > i {
-    font-size: var(--blai-font-16);
+    font-size: var(--blai-fs-title);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-state h3 {
-    font-size: var(--blai-font-14);
+    font-size: var(--blai-fs-sub);
 }
 
 /* 错误页只有一行报错和一个按钮：沿用大工作区尺寸，但把内容在面板里上下左右居中，避免贴着左上角。 */

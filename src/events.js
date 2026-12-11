@@ -24,6 +24,7 @@ import { bindComposerButtonAiRewriteEvent, updateComposerButtonSetting } from '.
 import { bindMiniModeEvents, setMiniModeExpandHandler, setMiniModeEnabled, isMiniModeEnabled, isMiniModeActive, enterMiniMode, exitMiniMode } from './ui/miniMode.js';
 import { bindFeedbackEvents, openFeedbackPage } from './feedback/events.js';
 import { bindInfoPopoverEvents } from './ui/infoPopover.js';
+import { bindCleanMobileTabs } from './ui/cleanMobileTabs.js';
 import { bindTourEvents, offerMainTourFirstUse } from './ui/tour.js';
 
 export function bindEvents() {
@@ -58,6 +59,7 @@ export function bindEvents() {
     setMiniModeExpandHandler(() => refreshPurifierUi({ restorePage: true }));
     bindMiniModeEvents();
     bindFeedbackEvents();
+    bindCleanMobileTabs();
     bindInfoPopoverEvents();
     bindTourEvents();
 

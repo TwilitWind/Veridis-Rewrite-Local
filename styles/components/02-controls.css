@@ -24,7 +24,7 @@
 #blai-purifier-popup .field span, #blai-purifier-popup .row-main strong {
     min-width: 0;
     color: var(--text-main);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-bold);
     white-space: nowrap;
     overflow: hidden;
@@ -34,7 +34,7 @@
 #blai-purifier-popup .field small {
     min-width: 0;
     color: var(--text-secondary);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
     white-space: nowrap;
     overflow: hidden;
@@ -50,7 +50,7 @@
     color: var(--text-main);
     background: transparent;
     border: var(--blai-border-1) solid var(--border-color);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
     white-space: nowrap;
     box-shadow: none;
@@ -143,7 +143,7 @@
 #blai-purifier-popup .clean-row p {
     margin: 0;
     color: var(--text-secondary);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     line-height: 1.45;
     font-weight: var(--blai-weight-bold);
 }
@@ -171,7 +171,7 @@
 .blai-legacy-warning-icon {
     flex: 0 0 auto;
     color: var(--status-danger);
-    font-size: var(--blai-font-16);
+    font-size: var(--blai-fs-title);
     line-height: 1;
 }
 
@@ -181,14 +181,14 @@
 }
 
 .blai-legacy-warning-title {
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-bold);
     line-height: 1.25;
 }
 
 .blai-legacy-warning-text {
     margin-top: var(--blai-space-2);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     line-height: 1.35;
     color: var(--text-secondary);
 }
@@ -201,7 +201,7 @@
     border-radius: var(--blai-radius-sm);
     background: var(--bg-surface);
     color: var(--text-main);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-bold);
     cursor: pointer;
     white-space: nowrap;
@@ -245,7 +245,7 @@
     border: var(--blai-field-border);
     background: var(--blai-field-bg);
     color: var(--text-main);
-    font-size: var(--blai-font-18);
+    font-size: var(--blai-fs-hero);
     box-sizing: border-box;
     outline: none;
     font-family: inherit;
@@ -265,7 +265,7 @@
 .blai-textarea {
     padding: var(--blai-input-pad-area);
     resize: vertical;
-    font-size: var(--blai-font-14);
+    font-size: var(--blai-fs-sub);
     line-height: 1.5;
 }
 
@@ -297,7 +297,7 @@
 .blai-field-error {
     display: none;
     margin-top: var(--blai-space-6);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     line-height: 1.45;
     color: var(--status-danger);
 }
@@ -310,7 +310,7 @@
     padding: 0 var(--blai-space-10);
     min-height: var(--blai-size-30);
     min-width: var(--blai-size-30);
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-body);
     line-height: 1;
     border-radius: var(--blai-radius-sm);
     background: transparent;
@@ -334,7 +334,7 @@
     justify-content: center;
     padding: var(--blai-space-4) var(--blai-space-10);
     border-radius: var(--blai-radius-4);
-    font-size: var(--blai-font-14);
+    font-size: var(--blai-fs-sub);
     margin-right: var(--blai-space-12);
     font-weight: var(--blai-weight-bold);
     color: var(--accent-contrast);
@@ -345,7 +345,7 @@
 }
 
 .blai-badge-compact {
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     padding: var(--blai-space-2) var(--blai-space-5);
     min-width: auto;
     margin-right: var(--blai-space-6);
@@ -358,7 +358,7 @@
     background-color: var(--blai-field-bg);
     padding: var(--blai-input-pad-inline-wide);
     border-radius: var(--blai-control-radius);
-    font-size: var(--blai-font-14);
+    font-size: var(--blai-fs-sub);
     color: var(--text-main);
     cursor: pointer;
     height: var(--blai-size-40);
@@ -411,7 +411,7 @@
     font-family: 'Font Awesome 6 Free';
     font-weight: var(--blai-weight-icon);
     color: var(--accent-contrast);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -422,7 +422,7 @@
     color: var(--accent-contrast);
     padding: var(--blai-space-2) var(--blai-space-6);
     border-radius: var(--blai-radius-10);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     white-space: nowrap;
     display: inline-flex;
     align-items: center;
@@ -444,7 +444,7 @@
     opacity: 0.58;
     width: 100%;
     text-align: center;
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-body);
     padding: var(--blai-space-20) 0;
     color: var(--text-secondary);
 }
@@ -581,7 +581,7 @@
 .blai-modal-actions .blai-secondary-btn, .blai-modal-actions .blai-primary-btn, .blai-modal-actions button {
     flex: 1;
     padding: var(--blai-modal-btn-pad);
-    font-size: var(--blai-modal-btn-font-size);
+    font-size: var(--blai-fs-control);
     font-weight: var(--blai-modal-btn-font-weight);
     display: flex;
     justify-content: center;
@@ -623,7 +623,7 @@
     color: var(--text-main);
     padding: var(--blai-input-pad-dialog);
     border-radius: var(--blai-control-radius);
-    font-size: var(--blai-font-14);
+    font-size: var(--blai-fs-sub);
 }
 
 /* 焦点只画一层内描边：不要再叠 border-color，否则手机端会看到外框 + 内框两条线。 */
@@ -677,7 +677,7 @@
     background: color-mix(in srgb, var(--text-main) 7%, transparent);
     color: var(--text-main);
     font: inherit;
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     line-height: 1;
     cursor: pointer;
 }
@@ -706,7 +706,7 @@
     overflow: hidden;
     display: block;
     height: var(--blai-size-32);
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-body);
     padding: var(--blai-input-pad-inline-tight);
 }
 
@@ -715,7 +715,7 @@
 }
 
 .blai-input, .blai-textarea {
-    font-size: var(--blai-font-14);
+    font-size: var(--blai-fs-sub);
 }
 
 .blai-textarea {
@@ -766,7 +766,7 @@
     border-radius: var(--blai-dropdown-item-radius);
     background: transparent;
     color: var(--blai-dropdown-ink);
-    font-size: var(--blai-dropdown-item-font);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-dropdown-item-weight);
     text-align: left;
     cursor: pointer;
@@ -776,7 +776,7 @@
     flex: 0 0 var(--blai-size-14);
     width: var(--blai-size-14);
     color: var(--accent-color);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
 }
 
 .blai-theme-menu button > span {
@@ -785,7 +785,7 @@
 
 .blai-theme-menu button > i.blai-theme-menu-check {
     flex: 0 0 auto;
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     opacity: 0;
 }
 

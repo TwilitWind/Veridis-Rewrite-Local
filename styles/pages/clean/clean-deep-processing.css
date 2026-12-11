@@ -23,7 +23,7 @@
 
 #blai-deep-clean-workspace .blai-deep-clean-processing-intro h3 {
     color: var(--text-main);
-    font-size: var(--blai-font-22);
+    font-size: var(--blai-fs-hero);
     font-weight: var(--blai-weight-bold);
     letter-spacing: -.02em;
 }
@@ -72,7 +72,7 @@
     border-radius: 50%;
     background: var(--bg-surface);
     color: var(--accent-ink);
-    font-size: var(--blai-font-9);
+    font-size: var(--blai-fs-note);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-pipeline li.is-active .blai-deep-clean-pipeline-marker {
@@ -96,7 +96,7 @@
 
 #blai-deep-clean-workspace .blai-deep-clean-pipeline strong {
     color: inherit;
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-bold);
 }
 
@@ -165,7 +165,7 @@
 
 #blai-deep-clean-workspace .blai-deep-clean-batch-head h3 {
     color: var(--text-secondary);
-    font-size: var(--blai-font-9);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -183,7 +183,7 @@
     flex-wrap: wrap;
     gap: var(--blai-space-6);
     color: var(--text-secondary);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-bold);
     line-height: 1.2;
 }
@@ -196,7 +196,7 @@
 
 #blai-deep-clean-workspace .blai-deep-clean-batch-metrics strong {
     color: var(--text-main);
-    font-size: var(--blai-font-16);
+    font-size: var(--blai-fs-title);
     font-weight: var(--blai-weight-bold);
     line-height: 1;
     font-variant-numeric: tabular-nums;
@@ -215,7 +215,7 @@
     gap: var(--blai-space-9);
     border-block: var(--blai-border-1) solid var(--border-color);
     color: var(--text-main);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
     line-height: 1.45;
 }
@@ -236,7 +236,7 @@
 #blai-deep-clean-workspace .blai-deep-clean-batch-contents h4 {
     margin-bottom: var(--blai-space-8);
     color: var(--text-main);
-    font-size: var(--blai-font-9);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -253,7 +253,7 @@
     padding: var(--blai-space-8) 0 var(--blai-space-8) var(--blai-space-12);
     border-bottom: var(--blai-border-1) solid color-mix(in srgb, var(--border-color) 62%, transparent);
     color: var(--text-secondary);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     line-height: 1.45;
     overflow-wrap: anywhere;
 }
@@ -272,7 +272,7 @@
 #blai-deep-clean-workspace .blai-deep-clean-batch-empty {
     padding: var(--blai-space-18) 0;
     color: var(--text-secondary);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     line-height: 1.5;
 }
 
@@ -289,14 +289,14 @@
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-result > header h3 {
-    font-size: var(--blai-font-20);
+    font-size: var(--blai-fs-hero);
     font-weight: var(--blai-weight-bold);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-result > header p {
     margin-top: var(--blai-space-6);
     color: var(--text-secondary);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
 }
 
 /* 扫描统计三列并排：标签在上、数值在下，靠留白分组，不用逐条分隔线。 */
@@ -409,17 +409,17 @@
 
 #blai-deep-clean-workspace .blai-deep-clean-state > i {
     color: var(--accent-ink);
-    font-size: var(--blai-font-20);
+    font-size: var(--blai-fs-hero);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-state h3 {
-    font-size: var(--blai-font-16);
+    font-size: var(--blai-fs-title);
     font-weight: var(--blai-weight-bold);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-state p {
     color: var(--text-secondary);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     line-height: 1.55;
 }
 

@@ -88,7 +88,7 @@
 
 #blai-purifier-popup .blai-clean-section-header h2, #blai-purifier-popup .blai-clean-danger-header h2 {
     margin: 0;
-    font-size: var(--blai-font-15);
+    font-size: var(--blai-fs-title);
     font-weight: var(--blai-weight-bold);
     line-height: 1.3;
 }
@@ -207,7 +207,7 @@
 #blai-purifier-popup .blai-clean-mode-title > i {
     width: var(--blai-size-20);
     flex: none;
-    font-size: var(--blai-font-17);
+    font-size: var(--blai-fs-title);
     text-align: center;
 }
 
@@ -220,7 +220,7 @@
 
 #blai-purifier-popup .blai-clean-mode-copy strong {
     color: inherit;
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-bold);
     line-height: 1.35;
 }
@@ -229,7 +229,7 @@
     display: block;
     margin: 0;
     color: var(--text-secondary);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     line-height: 1.55;
     text-align: left;
     text-indent: 0;
@@ -257,7 +257,7 @@
 }
 
 #blai-purifier-popup .blai-clean-list-label strong {
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-bold);
 }
 
@@ -272,7 +272,7 @@
     background: var(--bg-surface);
     color: var(--text-secondary);
     font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
     font-variant-numeric: tabular-nums;
 }
@@ -288,7 +288,7 @@
     background: transparent;
     color: var(--text-secondary);
     font: inherit;
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-bold);
     box-shadow: none;
 }@media (hover: hover) {
@@ -307,7 +307,7 @@
 
 #blai-purifier-popup .blai-clean-toolbar-button > i {
     width: var(--blai-size-17);
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-body);
     text-align: center;
 }
 
@@ -364,7 +364,7 @@
 #blai-purifier-popup .blai-clean-group-caret {
     width: var(--blai-size-14);
     flex: 0 0 var(--blai-size-14);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     line-height: 1;
     text-align: center;
     color: var(--text-secondary);
@@ -383,7 +383,7 @@
 #blai-purifier-popup .blai-clean-group-title {
     min-width: 0;
     overflow: hidden;
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-bold);
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -400,7 +400,7 @@
     background: var(--bg-surface);
     color: var(--text-secondary);
     font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-    font-size: var(--blai-font-9);
+    font-size: var(--blai-fs-note);
     font-variant-numeric: tabular-nums;
 }
 

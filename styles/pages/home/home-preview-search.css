@@ -19,7 +19,7 @@
     background: transparent;
     color: var(--accent-ink);
     /* 与编辑弹窗的标记保持同一字号和字重，形成层级（两端均为 13px / 600）。 */
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-body);
     /* 类型标记加粗，和后面的规则正文拉开层级。 */
     font-weight: var(--blai-weight-bold);
     line-height: 1.2;
@@ -32,7 +32,7 @@
     white-space: nowrap;
     color: var(--text-main);
     /* 规则正文统一对齐编辑弹窗的 13px / 1.5，不再首页偏小。 */
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-normal);
     line-height: 1.5;
 }
@@ -42,21 +42,21 @@
     display: inline-flex;
     align-items: center;
     color: var(--text-main);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-normal);
     line-height: 1.2;
 }
 
 #blai-purifier-popup .blai-home-rule-arrow {
     color: var(--text-main);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     text-align: center;
 }
 
 :is(#blai-purifier-popup, #blai-rule-edit-modal) .blai-home-more-text {
     padding: var(--blai-space-3) 0 var(--blai-space-1);
     color: var(--text-secondary);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-normal);
     text-align: right;
 }
@@ -67,7 +67,7 @@
     display: grid;
     place-items: center;
     color: var(--text-secondary);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
 }
 
 #blai-purifier-popup .blai-home-empty-state {
@@ -85,16 +85,16 @@
 
 #blai-purifier-popup .blai-home-empty-state i {
     color: var(--accent-ink);
-    font-size: var(--blai-font-22);
+    font-size: var(--blai-fs-hero);
 }
 
 #blai-purifier-popup .blai-home-empty-state strong {
     color: var(--text-main);
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-body);
 }
 
 #blai-purifier-popup .blai-home-empty-state span {
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
 }
 @media (max-width: 1120px) {
 
@@ -158,7 +158,7 @@
 #blai-purifier-popup .blai-home-preset-select {
     height: var(--blai-size-38);
     padding: 0 var(--blai-space-24) 0 var(--blai-space-9);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
 }
 
 #blai-purifier-popup .blai-home-metrics {
@@ -167,11 +167,11 @@
     flex: 1 1 auto;
     justify-content: flex-end;
     gap: var(--blai-space-8);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
 }
 
 #blai-purifier-popup .blai-home-metric b {
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
 }
 
 #blai-purifier-popup .blai-home-dataset-actions {
@@ -185,7 +185,7 @@
     min-height: var(--blai-size-30);
     padding-inline: var(--blai-space-3);
     gap: var(--blai-space-3);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
 }
 
 #blai-purifier-popup .blai-home-toolbar-actions {
@@ -196,7 +196,7 @@
     min-height: var(--blai-size-30);
     padding-inline: var(--blai-space-6);
     gap: var(--blai-space-4);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
 }
 
 #blai-purifier-popup .blai-home-batch-actions {
@@ -212,7 +212,7 @@
     min-height: var(--blai-size-32);
     padding: 0 var(--blai-space-5);
     gap: var(--blai-space-3);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
 }
 
 #blai-purifier-popup .blai-home-card {
@@ -234,7 +234,7 @@
 }
 
 .blai-modal-shell .blai-field-label, .blai-modal-shell .blai-edit-field > label, .blai-modal-shell .blai-subrule-field > label {
-    font-size: var(--blai-font-14);
+    font-size: var(--blai-fs-sub);
     line-height: 1.35;
     font-weight: var(--blai-weight-bold);
 }

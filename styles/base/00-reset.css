@@ -222,7 +222,7 @@ input[type="checkbox"].blai-check-native:checked::after {
     content: '\f00c';
     font-family: 'Font Awesome 6 Free';
     font-weight: var(--blai-weight-icon);
-    font-size: var(--blai-checkbox-check-size);
+    font-size: var(--blai-fs-note);
     line-height: 1;
     position: absolute;
     inset: 0;

@@ -4,11 +4,18 @@
 
 ## 插件入口与启动（9224 实测必读）
 
-- 酒馆页面重载后**插件注入约需 6~7 秒**，过早找 DOM 会拿到空节点或 0×0 几何；先等注入完成再操作。
-- 打开面板的正确路径：**点酒馆魔法棒 `#extensionsMenuButton` 展开菜单 → 点列表项 `#blai-wand-btn`（文案「词汇映射」）**。
+- 酒馆刷新后齿轮 UI（`#blai-wand-btn`）要几秒才挂载，过早找 DOM 会拿到空节点或 0×0 几何；按它 `attached` 判定就绪（走 `createProbe().reload()`），不要固定 sleep、不要把 timeout 缩到 2 秒内。
+- 打开插件的路径：**点酒馆魔法棒 `#extensionsMenuButton` 展开菜单 → 点列表项 `#blai-wand-btn`（文案「词汇映射」）**。
 - 菜单状态会被记住：再次打开前先判断 `#extensionsMenu` 是否可见，可见就别再点魔法棒（会关掉）。菜单项可能在滚动区外，用事件派发点击更稳。
 - 面板 `#blai-purifier-popup` 打开后，内部 `.rail-btn[data-page-target]` 切页；桌面端部分 rail 不可见，用事件派发 click 切首页。
-- 连 9224 一律走 `safe-cdp.mjs` 的 `connectSafe()`，脚本只碰插件自身 DOM。细则见工作区 AGENTS.md「调试与看图硬规则」。
+- 连 9224 一律从 `probe-template.mjs` 的 `createProbe()` 起手（内部含写回拦截、禁缓存、UA/视口、开面板、切页）；用它的 `read` / `shot` / checker 的 `eq` / `style` / `rect` 写断言，不重复手搓 evaluate。脚本只碰插件自身 DOM。细则见工作区 AGENTS.md「调试与看图硬规则」。
+
+## 双端布局不变量（禁瞎改）
+
+- 手机端差异只落在 `styles/pages/99-mobile-split.css` 的 `@media (max-width: 600px)` 内；桌面关键声明以 `styles/split-layout-baseline.json` 为准。
+- 净化页手机端固定「标签范围 / 净化设置」两标签，顶栏与标签共用容器色；日志页手机端固定四项整行等分标签、整页容器色、每项一个模块，「提交反馈」是第 4 个标签（与左侧三项同字号字重 / 颜色 / 垂直对齐、互斥高亮、表单作正文且内容保留）。桌面端两页保持原画布分区 / 左右两栏，提交反馈仍是覆盖层开关。
+- 标签行高亮一律直角（手机点击、桌面悬停 / 点击），选中指示条压住顶栏最下沿；编辑规则弹窗「处理方式」两项字重 400。
+- 提交前跑 `node mobile-layout-guard.mjs`；双端实测按工作区 `docs/testing/testing.md` §3 执行。
 
 ## 本机装机副本路径（工作区硬规则 6 指路到这里）
 

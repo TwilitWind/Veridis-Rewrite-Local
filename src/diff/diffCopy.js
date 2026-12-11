@@ -12,7 +12,8 @@ export function renderSourceLegend(items) {
         const data = key ? ` data-blai-diff-source="${escapeHtml(key)}"` : '';
         const title = escapeHtml(item.title || item.label || '');
         const count = item.countId ? ` <span class="blai-diff-stat" id="${escapeHtml(item.countId)}">0</span>` : '';
-        return `<span class="${className}"${data} title="${title}"><i aria-hidden="true"></i>${escapeHtml(item.label || '')}${count}</span>`;
+        // 顶栏已靠文字色区分来源，不再画实心圆点；图例只留带色文字与计数。
+        return `<span class="${className}"${data} title="${title}">${escapeHtml(item.label || '')}${count}</span>`;
     }).join('');
 }
 

@@ -16,7 +16,7 @@
     background: var(--bg-surface);
     color: var(--accent-ink);
     box-shadow: var(--blai-shadow-md);
-    font-size: var(--blai-font-16);
+    font-size: var(--blai-fs-title);
     cursor: grab;
     touch-action: none;
     transition: left var(--blai-duration-slow) var(--blai-ease-out), top var(--blai-duration-slow) var(--blai-ease-out), transform var(--blai-duration-fast) var(--blai-ease-out), box-shadow var(--blai-duration-fast) var(--blai-ease-out), background var(--blai-duration-fast) var(--blai-ease-out), opacity var(--blai-duration-fast) var(--blai-ease-out);

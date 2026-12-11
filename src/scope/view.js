@@ -32,6 +32,9 @@ function buildScopeTagChipHtml(scopeTag, editId, index = 0, total = 1) {
     // COT 思维链是多个内置标签合并成的展示项，不适合按单项移动。
     const movable = !isCotScopeTagEntry(scopeTag);
     const moveDisabled = (disabled) => (!movable || disabled ? 'disabled' : '');
+    // 下拉菜单首项不显示上移、末项不显示下移；仍不可移动的标签保留灰显。
+    const moveUpAttr = index === 0 ? ' hidden' : moveDisabled(false);
+    const moveDownAttr = index === total - 1 ? ' hidden' : moveDisabled(false);
     return `
         <div class="blai-clean-tag-item ${activeClass} ${disabledClass}" data-id="${safeHtml(scopeTag.id)}">
             <button type="button" class="blai-clean-tag-copy" data-id="${safeHtml(scopeTag.id)}" title="${safeHtml(chipTitle)}">
@@ -47,8 +50,8 @@ function buildScopeTagChipHtml(scopeTag, editId, index = 0, total = 1) {
                 <div class="blai-clean-tag-menu-wrap">
                     <button type="button" class="blai-clean-tag-action blai-clean-tag-menu-open" data-id="${safeHtml(scopeTag.id)}" title="更多操作" aria-label="更多操作" aria-haspopup="true" aria-expanded="false"><i class="fas fa-ellipsis-vertical" aria-hidden="true"></i></button>
                     <div class="blai-clean-tag-menu" hidden>
-                        <button type="button" class="blai-clean-group-menu-item blai-clean-tag-move-up" data-id="${safeHtml(scopeTag.id)}" ${moveDisabled(index === 0)}><i class="fas fa-arrow-up" aria-hidden="true"></i>上移</button>
-                        <button type="button" class="blai-clean-group-menu-item blai-clean-tag-move-down" data-id="${safeHtml(scopeTag.id)}" ${moveDisabled(index === total - 1)}><i class="fas fa-arrow-down" aria-hidden="true"></i>下移</button>
+                        <button type="button" class="blai-clean-group-menu-item blai-clean-tag-move-up" data-id="${safeHtml(scopeTag.id)}" ${moveUpAttr}><i class="fas fa-arrow-up" aria-hidden="true"></i>上移</button>
+                        <button type="button" class="blai-clean-group-menu-item blai-clean-tag-move-down" data-id="${safeHtml(scopeTag.id)}" ${moveDownAttr}><i class="fas fa-arrow-down" aria-hidden="true"></i>下移</button>
                         <button type="button" class="blai-clean-group-menu-item blai-clean-group-menu-item--danger blai-clean-tag-delete" data-id="${safeHtml(scopeTag.id)}"><i class="fas fa-trash" aria-hidden="true"></i>删除</button>
                     </div>
                 </div>
@@ -151,8 +154,8 @@ export function renderScopeTagsModal({ animate = false } = {}) {
                     <div class="blai-clean-group-menu-wrap">
                         <button type="button" class="blai-clean-tag-action blai-clean-group-menu-open" data-group-id="${safeHtml(group.id)}" title="分组操作" aria-label="分组操作" aria-haspopup="true" aria-expanded="false"><i class="fas fa-ellipsis-vertical" aria-hidden="true"></i></button>
                         <div class="blai-clean-group-menu" hidden>
-                            <button type="button" class="blai-clean-group-menu-item blai-clean-group-move-up" data-group-id="${safeHtml(group.id)}" ${groupMenuDisabledAttr(groupIndex === 0)}><i class="fas fa-arrow-up" aria-hidden="true"></i>上移</button>
-                            <button type="button" class="blai-clean-group-menu-item blai-clean-group-move-down" data-group-id="${safeHtml(group.id)}" ${groupMenuDisabledAttr(groupIndex === grouped.length - 1)}><i class="fas fa-arrow-down" aria-hidden="true"></i>下移</button>
+                            <button type="button" class="blai-clean-group-menu-item blai-clean-group-move-up" data-group-id="${safeHtml(group.id)}" ${groupIndex === 0 ? ' hidden' : ''}><i class="fas fa-arrow-up" aria-hidden="true"></i>上移</button>
+                            <button type="button" class="blai-clean-group-menu-item blai-clean-group-move-down" data-group-id="${safeHtml(group.id)}" ${groupIndex === grouped.length - 1 ? ' hidden' : ''}><i class="fas fa-arrow-down" aria-hidden="true"></i>下移</button>
                             <button type="button" class="blai-clean-group-menu-item blai-clean-group-menu-item--danger blai-clean-group-delete" data-group-id="${safeHtml(group.id)}" ${groupMenuDisabledAttr(isDefaultGroup)}><i class="fas fa-trash" aria-hidden="true"></i>删除</button>
                         </div>
                     </div>

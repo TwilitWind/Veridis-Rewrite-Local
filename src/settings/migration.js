@@ -196,6 +196,13 @@ export function ensureSettingsShape() {
     settings.diffLineHeight = normalizeDiffLineHeight(settings.diffLineHeight);
     settings.diffParagraphGap = normalizeDiffParagraphGap(settings.diffParagraphGap);
     settings.diffFontSize = normalizeDiffFontSize(settings.diffFontSize);
+    // 深度清理预览偏好：新键缺失时按默认值归一，不继承净化对比的选择。
+    if (!['snippet', 'full'].includes(settings.deepCleanPreviewViewMode)) settings.deepCleanPreviewViewMode = 'snippet';
+    settings.deepCleanPreviewFontSize = normalizeDiffFontSize(settings.deepCleanPreviewFontSize);
+    settings.deepCleanPreviewLineHeight = settings.deepCleanPreviewLineHeight === undefined
+        ? defaultSettings.deepCleanPreviewLineHeight
+        : normalizeDiffLineHeight(settings.deepCleanPreviewLineHeight);
+    settings.deepCleanPreviewParagraphGap = normalizeDiffParagraphGap(settings.deepCleanPreviewParagraphGap);
     if (settings.diffButtonInExtraMenu === undefined) settings.diffButtonInExtraMenu = false;
     if (settings.showBottomDiffButton === undefined) settings.showBottomDiffButton = true;
     settings.diffTrackedMessageLimit = normalizeDiffTrackedMessageLimit(settings.diffTrackedMessageLimit);

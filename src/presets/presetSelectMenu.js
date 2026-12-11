@@ -28,7 +28,9 @@ export function bindPresetSelectMenu(switchPreset) {
     });
 
     // 点选项：先关菜单再切换预设（切换含未保存确认弹窗）。
-    $(document).off('click', '.blai-preset-menu-item').on('click', '.blai-preset-menu-item', async function(e) {
+    // 必须限定在 #blai-preset-menu 内：⋮ 操作菜单与 AI 预设菜单复用 .blai-preset-menu-item，
+    // 用裸类选择器会让这些菜单的点击也走到这里，data-preset 为空就会误切到空预设。
+    $(document).off('click', '#blai-preset-menu .blai-preset-menu-item').on('click', '#blai-preset-menu .blai-preset-menu-item', async function(e) {
         e.preventDefault();
         e.stopPropagation();
         const newPreset = String($(this).attr('data-preset') || '');

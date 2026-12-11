@@ -127,7 +127,7 @@
     margin-bottom: 0;
 }
 :is(#blai-rule-edit-modal, #blai-subrule-edit-modal) .blai-field-label {
-    font-size: var(--blai-field-label-fs);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-normal);
     line-height: 1.35;
     margin-top: var(--blai-field-label-gap-above);
@@ -220,7 +220,7 @@
 /* 「识别替换 / 更新替换项」与「待输入样本」用同一套字号和胶囊圆角。
    覆盖 import-transfer 里的紧凑字号，动态文案切换后仍保持同款。 */
 #blai-modal-sub-regex-recognize {
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     border-radius: var(--blai-radius-full);
 }
 

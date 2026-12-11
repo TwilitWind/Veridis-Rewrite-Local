@@ -47,9 +47,9 @@
      所以页面只需普通留白，不需要再留一整个导航高度（旧值 84px 造成大空白）。 */
   --blai-page-bottom-gap: 24px;
 
-  /* 字号：5 档语义刻度。组件只引用语义档，档值在此唯一定义。
+  /* 字号：5 档语义刻度。全仓 font-size 只引用这里的语义档，档值在此唯一定义。
      5 档 = 浅字说明 / 正文 / 容器内次级标题 / 容器标题 / 顶栏标题。
-     旧的数字 token 保留为别名指向对应档位，已有组件引用无需改动即自动收敛。 */
+     旧数字别名与零散字号变量已全部收敛删除，font-size 不再有第二套写法。 */
   --blai-fs-note: 11px;
   --blai-fs-body: 13px;
   --blai-fs-sub: 14px;
@@ -68,25 +68,6 @@
   --blai-fs-mono-template: 9px;
   --blai-fs-mono-counter: 10px;
 
-  /* 旧数字 token → 5 档别名（映射见 docs/font-convergence-plan.md）。
-     兼容层已冻结：新代码一律用上面的 --blai-fs-* 语义档，不再新增对 --blai-font-* 的引用；
-     存量引用保持可用以便渐进迁移，禁止反向把语义档改回数字别名。 */
-  --blai-font-8: var(--blai-fs-note);
-  --blai-font-9: var(--blai-fs-note);
-  --blai-font-10: var(--blai-fs-note);
-  --blai-font-11: var(--blai-fs-note);
-  --blai-font-11-5: var(--blai-fs-note);
-  --blai-font-12: var(--blai-fs-body);
-  --blai-font-12-5: var(--blai-fs-body);
-  --blai-font-13: var(--blai-fs-body);
-  --blai-font-14: var(--blai-fs-sub);
-  --blai-font-15: var(--blai-fs-title);
-  --blai-font-16: var(--blai-fs-title);
-  --blai-font-17: var(--blai-fs-title);
-  --blai-font-18: var(--blai-fs-hero);
-  --blai-font-20: var(--blai-fs-hero);
-  --blai-font-22: var(--blai-fs-hero);
-  --blai-font-24: var(--blai-fs-hero);
 
   /* 字重：正文正常 400、按钮等控件中等 500、小标题加粗 600。 */
   --blai-weight-normal: 400;
@@ -136,7 +117,6 @@
   --blai-checkbox-size: var(--blai-size-15);
   --blai-checkbox-radius: var(--blai-radius-4);
   --blai-checkbox-border-width: var(--blai-border-1-5);
-  --blai-checkbox-check-size: var(--blai-font-9);
 
   /* 圆角；--blai-radius-full 只用于本就为圆形的元素（色点、开关轨道、进度条、滚动条、圆形图标）。 */
   /* 语义档位：大组件（Modal 等承载内容的卡片）用 lg，输入类小控件（Button/Input）用 sm，全端同一档。 */
@@ -289,7 +269,6 @@
      字号与上下间距收成一组 token，双端一致，避免各弹窗各写内联 style。
      视觉间距：距上方控件 15px、距下方控件 10px，由标签 margin 唯一决定
      （字段容器的 gap / margin 全部归零，见 home-breakpoints.css）。 */
-  --blai-field-label-fs: var(--blai-fs-body);
   --blai-field-label-gap-above: var(--blai-space-15);
   --blai-field-label-gap-below: var(--blai-space-10);
 }
@@ -335,7 +314,6 @@
   /* 弹窗/对话框底部操作按钮：字号、字重、内边距、外边距与高度共用一组令牌。
      --blai-modal-btn-pad 桌面与手机在各自 :root 里分别定义（见本文件末尾的手机 media），
      当前取值相同但可独立调整；字号跟随 --blai-fs-control，手机端自动升一档。 */
-  --blai-modal-btn-font-size: var(--blai-fs-control);
   --blai-modal-btn-font-weight: var(--blai-weight-medium);
   --blai-modal-btn-pad: var(--blai-btn-pad);
   --blai-modal-btn-margin: var(--blai-space-0);

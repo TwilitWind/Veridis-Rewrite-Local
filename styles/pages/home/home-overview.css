@@ -4,7 +4,7 @@
 
 #blai-purifier-popup .edit-field > span {
     color: var(--text-main);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-bold);
 }
 
@@ -118,7 +118,7 @@
 }
 
 .blai-field-label {
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-body);
     color: var(--text-secondary);
 }
 
@@ -184,7 +184,7 @@
     border: var(--blai-border-1) solid var(--border-color);
     background: var(--bg-surface);
     color: var(--text-main);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-normal);
     line-height: 1.2;
     cursor: pointer;

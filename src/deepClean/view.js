@@ -4,4 +4,4 @@
 export { openDeepCleanInitialSelection, closeDeepCleanInitialSelection, showInitialSelectionError, renderDeepCleanScanProgress, renderDeepCleanScanResult } from './view/selection.js';
 export { renderDeepCleanBatchProgress, renderDeepCleanLookaheadProgress, renderDeepCleanComplete } from './view/progress.js';
 export { renderDeepCleanReview, renderDeepCleanApplyProgress, renderDeepCleanInitialSelection } from './view/apply.js';
-export { renderDeepCleanPreview } from './view/preview.js';
+export { renderDeepCleanPreview, refreshDeepCleanPreviewDocument } from './view/preview.js';

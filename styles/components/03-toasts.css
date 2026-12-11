@@ -18,7 +18,7 @@
     /* 默认 info 的写死背景；具体语义色由下面的 [data-type] 覆盖，均不跟随主题。 */
     background: var(--blai-toast-info-bg);
     color: var(--blai-toast-ink);
-    font-size: var(--blai-font-14);
+    font-size: var(--blai-fs-sub);
     /* 吐司统一常规字重；只有标题 + 副标题同时存在时才分层加粗标题。 */
     font-weight: var(--blai-weight-normal);
     line-height: 1.5;
@@ -42,7 +42,7 @@
 
 .blai-toast > i {
     color: inherit;
-    font-size: var(--blai-font-15);
+    font-size: var(--blai-fs-title);
 }
 
 .blai-toast-content {
@@ -62,7 +62,7 @@
 
 .blai-toast-description {
     display: block;
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-normal);
     line-height: 1.35;
 }
@@ -107,7 +107,7 @@
     min-height: var(--blai-size-38);
     /* 单行输入框/下拉框统一 13px：.blai-input 基线的 18px 只该留给多行文本域，
        否则提示语（placeholder）会比同排控件大一整号。 */
-    font-size: var(--blai-font-13) !important;
+    font-size: var(--blai-fs-body) !important;
     border-radius: var(--blai-control-radius) !important;
     /* 非 AI 弹窗只保留容器色 + 边框；AI 弹窗由 02-themes.css 切到控件底色并去边框。 */
     border: var(--blai-field-border) !important;
@@ -129,7 +129,7 @@
     border: var(--blai-border-1) solid var(--border-color);
     background: transparent;
     color: var(--text-main);
-    font-size: var(--blai-modal-btn-font-size);
+    font-size: var(--blai-fs-control);
     font-weight: var(--blai-modal-btn-font-weight);
     box-shadow: none;
 }
@@ -222,7 +222,7 @@
     box-sizing: border-box !important;
 }
 .blai-modal-shell :is(input, select, textarea) {
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
 }
 
 /* 单行输入/下拉给 38px 触控高度；checkbox/radio 自绘成 15px 方块，
@@ -234,7 +234,7 @@
 
 /* 弹窗正文（.blai-dialog-body-text）不压到 note 档，否则说明文字比按钮还小、主次颠倒。 */
 .blai-modal-shell small, .blai-modal-shell p:not(.blai-dialog-body-text), .blai-modal-shell .blai-subrule-mode-hint, .blai-modal-shell .blai-field-error {
-    font-size: var(--blai-font-10) !important;
+    font-size: var(--blai-fs-note) !important;
     line-height: 1.4 !important;
 }
 
@@ -251,7 +251,7 @@
     padding: var(--blai-dialog-btn-pad, var(--blai-modal-btn-pad)) !important;
     margin: var(--blai-modal-btn-margin) !important;
     border-radius: var(--blai-radius-sm) !important;
-    font-size: var(--blai-modal-btn-font-size) !important;
+    font-size: var(--blai-fs-control) !important;
     font-weight: var(--blai-modal-btn-font-weight) !important;
 }
 
@@ -314,7 +314,7 @@
     height: var(--blai-dialog-btn-height, var(--blai-size-32));
     max-height: var(--blai-dialog-btn-height, var(--blai-size-32));
     padding: var(--blai-dialog-btn-pad, var(--blai-modal-btn-pad));
-    font-size: var(--blai-modal-btn-font-size);
+    font-size: var(--blai-fs-control);
 }
 
 /* 分组转移保留三按钮铺排，只把内边距、字号与高度收进同一令牌。 */
@@ -323,7 +323,7 @@
     height: var(--blai-dialog-btn-height, var(--blai-size-32));
     max-height: var(--blai-dialog-btn-height, var(--blai-size-32));
     padding: var(--blai-transfer-btn-pad);
-    font-size: var(--blai-modal-btn-font-size);
+    font-size: var(--blai-fs-control);
 }
 
 /* 需求二.5：分组详情（标签编辑器）与规则/子规则详情弹窗用「小范围」阴影，
@@ -354,7 +354,7 @@
 #blai-feedback-workspace select option {
     background-color: var(--blai-dropdown-bg) !important;
     color: var(--blai-dropdown-ink) !important;
-    font-size: var(--blai-dropdown-item-font);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-dropdown-item-weight);
 }
 

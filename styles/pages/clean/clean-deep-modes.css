@@ -53,7 +53,7 @@
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-mode-copy strong {
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
 }
 
@@ -63,7 +63,7 @@
 
 #blai-deep-clean-workspace .blai-deep-clean-mode-copy small {
     color: var(--text-secondary);
-    font-size: var(--blai-font-9);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-normal);
     line-height: 1.4;
 }
@@ -92,7 +92,7 @@
 
 #blai-deep-clean-workspace .blai-deep-clean-resource-header h3 {
     margin: 0;
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-bold);
     letter-spacing: 0;
 }
@@ -100,7 +100,7 @@
 #blai-deep-clean-workspace .blai-deep-clean-resource-header p {
     margin-top: var(--blai-space-4);
     color: var(--text-secondary);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-resource-header p strong {
@@ -144,7 +144,7 @@
 #blai-deep-clean-workspace .blai-deep-clean-resource-title {
     margin: 0;
     color: var(--text-main);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-bold);
 }
 
@@ -181,7 +181,7 @@
     top: 50%;
     transform: translateY(-50%);
     color: var(--text-secondary);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     pointer-events: none;
 }
 
@@ -199,7 +199,7 @@
 #blai-deep-clean-workspace .blai-deep-clean-resource-summary {
     min-width: 0;
     color: var(--text-secondary);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     white-space: nowrap;
 }
 
@@ -277,7 +277,7 @@
     font-family: 'Font Awesome 6 Free';
     font-weight: var(--blai-weight-icon);
     color: var(--accent-contrast);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     line-height: 1;
     display: flex;
     align-items: center;
@@ -300,13 +300,13 @@
 
 #blai-deep-clean-workspace .blai-deep-clean-choice-title {
     color: var(--text-main);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-choice-meta {
     color: var(--text-secondary);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     line-height: 1.3;
 }
 
@@ -333,7 +333,7 @@
 
 #blai-deep-clean-workspace .blai-deep-clean-scope-label {
     flex: 0 0 auto;
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-normal);
     color: var(--text-secondary);
 }
@@ -342,7 +342,7 @@
     min-width: 0;
     flex: 0 1 auto;
     overflow: hidden;
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-normal);
     color: var(--text-main);
     text-overflow: ellipsis;
@@ -352,7 +352,7 @@
 #blai-deep-clean-workspace .blai-deep-clean-scope-detail {
     flex: 1 0 100%;
     margin-left: 0;
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     line-height: 1.5;
     color: var(--text-secondary);
 }

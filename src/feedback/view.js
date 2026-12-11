@@ -360,6 +360,14 @@ export function openFeedbackWorkspace(view) {
         button.setAttribute('aria-pressed', String(active));
         button.setAttribute('aria-selected', String(active));
     });
+    // 手机端「提交反馈」是第 4 个标签：与左侧三项在此统一互斥，避免同时亮起。
+    // 桌面/窄屏它是覆盖层开关，不参与此互斥，也不写 is-active。
+    if (window.matchMedia('(max-width: 600px)').matches) {
+        const mobileTab = document.getElementById('blai-feedback-rail-toggle');
+        const active = view === 'feedback';
+        mobileTab?.classList.toggle('is-active', active);
+        mobileTab?.setAttribute('aria-selected', String(active));
+    }
 }
 
 export function renderFeedbackPreview(payloadJson, attachments = []) {

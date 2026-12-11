@@ -125,7 +125,7 @@
     background: var(--bg-base);
     color: var(--text-main);
     font-family: var(--monoFontFamily, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
-    font-size: var(--blai-font-11-5);
+    font-size: var(--blai-fs-note);
     line-height: 1.55;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -148,7 +148,7 @@
 
 .blai-ai-guide-format > span {
     color: var(--accent-ink);
-    font-size: var(--blai-font-11-5);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
 }
 
@@ -166,7 +166,7 @@
 }
 
 .blai-ai-guide-macro > code {
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-bold);
 }
 

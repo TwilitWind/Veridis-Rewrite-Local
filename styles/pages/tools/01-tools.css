@@ -11,7 +11,7 @@
     background: var(--blai-field-bg) !important;
     box-shadow: none !important;
     color: var(--text-main);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-bold);
     text-align: center;
     font-variant-numeric: tabular-nums;
@@ -36,7 +36,7 @@
 #blai-purifier-popup .blai-tools-number-unit {
     flex: none;
     color: var(--text-secondary);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
     line-height: 1;
 }
@@ -77,14 +77,14 @@
 
 #blai-purifier-popup .blai-tools-opencc-header > .blai-tools-setting-copy > strong {
     color: var(--text-main);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-bold);
     line-height: 1.4;
 }
 
 #blai-purifier-popup .blai-tools-opencc-header > .blai-tools-setting-copy > p {
     color: var(--text-secondary);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     line-height: 1.5;
 }
 
@@ -105,7 +105,7 @@
 
 #blai-purifier-popup .blai-tools-opencc-content > p {
     color: var(--text-secondary);
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     line-height: 1.65;
     text-wrap: pretty;
 }
@@ -121,7 +121,7 @@
     border-radius: var(--blai-radius-9);
     background: var(--bg-surface);
     color: var(--text-secondary);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     line-height: 1.5;
 }
 
@@ -129,7 +129,7 @@
     flex: none;
     display: inline-grid;
     place-items: center;
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     color: var(--text-secondary);
 }
 
@@ -164,7 +164,7 @@
     color: var(--text-main);
     box-sizing: border-box;
     font: inherit;
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
     line-height: 1;
     cursor: pointer;
@@ -194,7 +194,7 @@
     color: var(--accent-contrast);
     box-sizing: border-box;
     font: inherit;
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
     line-height: 1;
     white-space: nowrap;
@@ -305,7 +305,7 @@
     border-radius: var(--blai-radius-sm);
     background-color: var(--bg-surface);
     color: var(--text-secondary);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
     line-height: 1;
     white-space: nowrap;
@@ -320,7 +320,7 @@
 }
 
 #blai-purifier-popup .blai-tools-header-action i {
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
 }
 
 /* ---- 绑定记录弹窗 ---- */
@@ -345,7 +345,7 @@
     align-items: center;
     gap: var(--blai-space-8);
     color: var(--text-main);
-    font-size: var(--blai-font-15);
+    font-size: var(--blai-fs-title);
     font-weight: var(--blai-weight-bold);
     line-height: 1.3;
 }
@@ -353,7 +353,7 @@
 #blai-binding-history-modal .blai-binding-history-head p {
     margin-top: var(--blai-space-6);
     color: var(--text-secondary);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     line-height: 1.5;
 }
 
@@ -388,7 +388,7 @@
     margin: 0;
     padding: var(--blai-space-10) var(--blai-space-12) var(--blai-space-6);
     color: var(--text-secondary);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
     letter-spacing: .02em;
 }
@@ -405,7 +405,7 @@
     gap: var(--blai-space-8);
     min-width: 0;
     padding: var(--blai-space-8) var(--blai-space-12);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     line-height: 1.4;
 }
 
@@ -431,7 +431,7 @@
 
 #blai-binding-history-modal .blai-binding-history-arrow {
     flex: 0 0 auto;
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     line-height: 1;
     color: var(--text-secondary);
 }
@@ -460,7 +460,7 @@
     border-radius: var(--blai-radius-sm);
     background: transparent;
     color: var(--text-secondary);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     line-height: 1;
     cursor: pointer;
 }@media (hover: hover) {
@@ -487,7 +487,7 @@
     border-radius: var(--blai-radius-6);
     background-color: color-mix(in srgb, var(--status-danger) 12%, transparent);
     color: color-mix(in srgb, var(--status-danger) 82%, var(--text-main));
-    font-size: var(--blai-font-10);
+    font-size: var(--blai-fs-note);
     font-weight: var(--blai-weight-bold);
     line-height: 1.4;
 }
@@ -499,13 +499,13 @@
     margin: 0;
     padding: var(--blai-space-4) var(--blai-space-12) var(--blai-space-10);
     color: var(--text-secondary);
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     line-height: 1.4;
 }
 
 #blai-binding-history-modal .blai-binding-history-empty i {
     flex: 0 0 auto;
-    font-size: var(--blai-font-11);
+    font-size: var(--blai-fs-note);
     opacity: .72;
 }
 
@@ -523,5 +523,5 @@
     min-width: var(--blai-size-96);
     padding: var(--blai-dialog-btn-pad, var(--blai-modal-btn-pad)) !important;
     min-height: var(--blai-dialog-btn-height, var(--blai-modal-btn-height));
-    font-size: var(--blai-modal-btn-font-size) !important;
+    font-size: var(--blai-fs-control) !important;
 }

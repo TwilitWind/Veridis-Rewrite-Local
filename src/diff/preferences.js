@@ -5,7 +5,7 @@
  * 重开弹窗仍保持上次选择，不用每次重新设置。
  * 业务代码只认 cycleDiffPreference(key) 一个入口，新增菜单项只需加一条规格。
  */
-import { extensionName, diffLineHeightOptions, diffParagraphGapOptions, diffFontSizeOptions, normalizeDiffLineHeight, normalizeDiffParagraphGap, normalizeDiffFontSize } from '../settings/defaults.js';
+import { defaultSettings, extensionName, diffLineHeightOptions, diffParagraphGapOptions, diffFontSizeOptions, normalizeDiffLineHeight, normalizeDiffParagraphGap, normalizeDiffFontSize } from '../settings/defaults.js';
 import { getAppContext } from '../host/appContext.js';
 import { diffRuntimeState } from './state.js';
 
@@ -35,6 +35,29 @@ const SPECS = {
         values: diffFontSizeOptions,
         read: (s) => normalizeDiffFontSize(s.diffFontSize),
         write: (s, v) => { s.diffFontSize = v; },
+    },
+    // 深度清理预览的四项偏好与净化对比同款档位，但键名独立、记忆互不干扰。
+    deepCleanPreviewViewMode: {
+        values: ['snippet', 'full'],
+        read: (s) => (s.deepCleanPreviewViewMode === 'full' ? 'full' : 'snippet'),
+        write: (s, v) => { s.deepCleanPreviewViewMode = v; },
+    },
+    deepCleanPreviewFontSize: {
+        values: diffFontSizeOptions,
+        read: (s) => normalizeDiffFontSize(s.deepCleanPreviewFontSize),
+        write: (s, v) => { s.deepCleanPreviewFontSize = v; },
+    },
+    deepCleanPreviewLineHeight: {
+        values: diffLineHeightOptions,
+        read: (s) => s.deepCleanPreviewLineHeight === undefined
+            ? defaultSettings.deepCleanPreviewLineHeight
+            : normalizeDiffLineHeight(s.deepCleanPreviewLineHeight),
+        write: (s, v) => { s.deepCleanPreviewLineHeight = v; },
+    },
+    deepCleanPreviewParagraphGap: {
+        values: diffParagraphGapOptions,
+        read: (s) => normalizeDiffParagraphGap(s.deepCleanPreviewParagraphGap),
+        write: (s, v) => { s.deepCleanPreviewParagraphGap = v; },
     },
     diffButtonInExtraMenu: {
         values: [false, true],

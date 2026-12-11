@@ -48,7 +48,13 @@ node "$SCRIPTS/project-audit.mjs" . --all  # 看全部线索
 
 验证截图只放 `shots/current/`；每轮交付验证截图前先清空该目录旧图，再截本轮图。`temp/` 只放一次性脚本，用完删除；两者都不随包、不写入用户文档目录。
 
-`.git/hooks/pre-commit` 调仓库根目录两个脚本：`pre-commit-size.mjs` 拦超 30KB 的暂存文件（约 5000 token；`vendor/`、`images/`、`shots/`、`style.css`、`*.map`、lockfile 豁免），`css-frame-guard.mjs` 拦新增的控件可见边框（输入框 / 下拉框 / 弹窗底部按钮白名单，确需豁免在样式里写 `css-frame-guard: allow` 登记）。被拦就按职责拆文件或改回规范写法，不压缩空白、不改扩展名绕过；拆分方向见 [ARCHITECTURE.md](ARCHITECTURE.md) 与 [change-map.md](docs/architecture/change-map.md)。钩子脚本本身不入库，换机器从版本库取回脚本并重设。
+`.git/hooks/pre-commit` 调仓库根目录三个脚本：`pre-commit-size.mjs` 拦超 30KB 的暂存文件（约 5000 token；`vendor/`、`images/`、`shots/`、`style.css`、`*.map`、lockfile 豁免），`css-frame-guard.mjs` 拦新增的控件可见边框（输入框 / 下拉框 / 弹窗底部按钮白名单，确需豁免在样式里写 `css-frame-guard: allow` 登记），`mobile-layout-guard.mjs` 守住双端布局：`99-mobile-split.css` 的每条声明都必须在 `@media (max-width: 600px)` 内，且 `styles/split-layout-baseline.json` 登记的桌面关键声明仍在。被拦就按职责拆文件或改回规范写法，不压缩空白、不改扩展名绕过；拆分方向见 [ARCHITECTURE.md](ARCHITECTURE.md) 与 [change-map.md](docs/architecture/change-map.md)。确属有意的桌面改动要先同步基线再跑闸门。钩子脚本本身不入库，换机器从版本库取回脚本并重设。
+
+## 9224 实测
+
+脚本一律从共享脚本库 `probe-template.mjs` 的 `createProbe()` 起手——内部含写回拦截、禁缓存、UA / 视口切换、开面板、切页与收尾。常用 API：`read(selector, styles)` 一次取文本 / 几何 / 计算样式 / 可见性；`shot(name)` 截图到 `shots/current/`；checker 的 `eq` / `style` / `rect` 写断言，最后 `finish(label)` 统一收尾。不要手搓 `page.evaluate` / `page.screenshot` 或裸连 CDP。
+
+酒馆刷新后齿轮 UI（`#blai-wand-btn`）要几秒才挂载；`reload()` 按它 `attached` 判定就绪，不要加固定 sleep 或把 timeout 缩到 2 秒内。写回拦截、原标签页刷新等红线见工作区 `docs/testing/testing.md` §3。
 
 ## 发布
 

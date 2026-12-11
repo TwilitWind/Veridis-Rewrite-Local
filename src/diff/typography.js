@@ -13,7 +13,7 @@ import {
 } from '../settings/defaults.js';
 import { getAppContext } from '../host/appContext.js';
 
-const DIFF_GAP_LABELS = ['紧凑', '标准', '宽松'];
+export const DIFF_GAP_LABELS = ['紧凑', '标准', '宽松'];
 
 export function syncDiffTypographyState() {
     const { extension_settings } = getAppContext();

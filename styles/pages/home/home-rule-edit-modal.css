@@ -86,13 +86,13 @@
     height: var(--blai-size-32) !important;
     min-height: var(--blai-size-32) !important;
     padding: var(--blai-modal-btn-pad) !important;
-    font-size: var(--blai-font-13) !important;
+    font-size: var(--blai-fs-body) !important;
 }
 
 /* 需求（首页 1）：规则组合集名称 / 处理方式 两个下拉框字号偏大，收到 13px */
 #blai-rule-edit-modal #blai-edit-name,
 #blai-subrule-edit-modal #blai-modal-sub-rewrite-mode {
-    font-size: var(--blai-font-13) !important;
+    font-size: var(--blai-fs-body) !important;
     padding: var(--blai-space-9) var(--blai-space-12) !important;
     height: auto !important;
     min-height: var(--blai-size-36) !important;
@@ -104,8 +104,8 @@
     position: relative;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0;
-    padding: 0;
+    gap: var(--blai-space-4);
+    padding: var(--blai-space-4);
     border: var(--blai-border-1) solid var(--border-color);
     border-radius: var(--blai-radius-8);
     background: var(--bg-surface);
@@ -121,12 +121,12 @@
     min-height: var(--blai-size-32);
     padding: 0 var(--blai-space-8);
     border: 0;
-    border-radius: 0;
+    border-radius: var(--blai-radius-8);
     background: transparent;
     color: var(--text-secondary);
     font-family: inherit;
     font-size: var(--blai-fs-control);
-    font-weight: var(--blai-weight-bold);
+    font-weight: var(--blai-weight-normal);
     white-space: nowrap;
     cursor: pointer;
     transition: background-color var(--blai-duration-base) var(--blai-ease-out),
@@ -271,7 +271,7 @@
 /* 编辑弹窗的规则正文保持 13px / 1.5，作为两端统一基准；首页规则卡跟随这个字号。 */
 #blai-edit-subrules-container .blai-subrule-preview {
     color: var(--text-main);
-    font-size: var(--blai-font-13);
+    font-size: var(--blai-fs-body);
     font-weight: var(--blai-weight-normal);
     line-height: 1.5;
     word-break: break-all;
@@ -288,7 +288,7 @@
 #blai-edit-subrules-container .blai-subrule-empty {
     padding: var(--blai-space-20);
     color: var(--text-secondary);
-    font-size: var(--blai-font-12);
+    font-size: var(--blai-fs-body);
     text-align: center;
 }
 
