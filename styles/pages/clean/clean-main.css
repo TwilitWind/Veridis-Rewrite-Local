@@ -5,7 +5,7 @@
 #blai-deep-clean-workspace .blai-diff-full-modified:not(.blai-deep-clean-review-modified) {
     padding: var(--blai-space-12) var(--blai-space-14);
     background: var(--bg-surface);
-    border-left: var(--blai-border-4) solid var(--blai-border-highlight);
+    border-left: var(--blai-border-1) solid var(--blai-border-highlight);
     border-radius: var(--blai-radius-6);
 }
 

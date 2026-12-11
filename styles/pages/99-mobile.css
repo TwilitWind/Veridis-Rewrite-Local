@@ -346,10 +346,11 @@
  * popover.js 又把 max-height 锁成测量值，所有 portal 菜单都会中招。
  * --------------------------------------------------------------------------- */
 @media (pointer: coarse) {
-    /* 只有一条 min-height：新菜单只要走 .blai-portal-menu 就不会再出假滚动条。 */
+    /* 只有一条 min-height：新菜单只要走 .blai-portal-menu 就不会再出假滚动条。
+       手机菜单项从 44px 收到 36px：列表更紧凑，仍保留足够触控高度。 */
     :is(#blai-purifier-popup, .blai-modal-shell, body) .blai-portal-menu :is(button, [role="menuitem"], [role="option"]) {
         box-sizing: border-box;
-        min-height: var(--blai-size-44);
+        min-height: var(--blai-size-36);
     }
 
     :is(#blai-purifier-popup, .blai-modal-shell, body) :is(.blai-icon-btn, .blai-preset-actions-toggle, .blai-subrule-mini-btn, .blai-global-icon-button, .blai-home-card-pencil, .blai-home-card-menu-toggle) {

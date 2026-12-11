@@ -182,7 +182,7 @@
 /* 点击反馈统一由 components/11-feedback-states.css 提供底色。 */
 
 #blai-purifier-popup .blai-global-icon-button:focus-visible, #blai-purifier-popup .blai-home-dataset-actions button:focus-visible, #blai-purifier-popup .blai-home-toolbar-button:focus-visible, #blai-purifier-popup .blai-home-batch-actions button:focus-visible, #blai-purifier-popup .blai-home-card-menu-toggle:focus-visible, #blai-purifier-popup .blai-home-card-pencil:focus-visible, #blai-purifier-popup .blai-home-selection-control:focus-within, #blai-purifier-popup .blai-home-enabled-control:focus-within {
-    outline: var(--blai-border-2) solid color-mix(in srgb, var(--blai-border-highlight) 58%, transparent);
+    outline: var(--blai-border-1) solid color-mix(in srgb, var(--blai-border-highlight) 58%, transparent);
     outline-offset: var(--blai-focus-offset);
 }
 

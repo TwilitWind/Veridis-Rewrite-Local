@@ -93,7 +93,7 @@
    字段内图标、自绘下拉触发器已有 1.5px 内环，排除在外避免叠加蓝色外框。 */
 #blai-purifier-popup button:not(.blai-tools-binding-main-action):not(.blai-ai-icon-button):not(.blai-ai-embedded-button):not(.blai-native-select-trigger):not(.blai-preset-menu-item):focus-visible,
 #blai-modal-shell button:not(.blai-tools-binding-main-action):not(.blai-ai-icon-button):not(.blai-ai-embedded-button):not(.blai-native-select-trigger):not(.blai-preset-menu-item):focus-visible {
-    outline: var(--blai-border-2) solid color-mix(in srgb, var(--blai-border-highlight) 62%, transparent) !important;
+    outline: var(--blai-border-1) solid color-mix(in srgb, var(--blai-border-highlight) 62%, transparent) !important;
     outline-offset: var(--blai-focus-offset) !important;
 }
 

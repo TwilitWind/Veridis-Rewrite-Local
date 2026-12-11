@@ -121,79 +121,51 @@
         display: none;
     }
 
-    /* ---------------- 净化页：顶栏与标签栏共用容器色 ---------------- */
-    /* 全局顶栏与页内标签栏合成一块容器色，去掉中间的分隔线。 */
+    /* ---------------- 净化页：恢复桌面同构的画布底 + 容器色模块 ---------------- */
+    /* 手机端不再用「标签范围 / 净化设置」两个标签二选一，改为与桌面一致：
+       内容区铺画布色，两栏模块顺序堆叠、各自是一张容器色卡片。 */
     #blai-purifier-popup.blai-app-shell[data-active-page="clean"] .blai-global-header {
-        border-bottom: 0;
+        border-bottom: var(--blai-border-1) solid var(--border-color);
+    }
+
+    /* 标签栏整块移除。 */
+    #blai-purifier-popup .blai-clean-mobile-header {
+        display: none;
+    }
+
+    /* 画布底：覆盖 00-shell.css 手机端 .page-panel 的 --bg-surface。 */
+    #blai-purifier-popup.blai-app-shell .page-panel[data-page="clean"] {
+        background: var(--bg-base);
     }
 
     #blai-purifier-popup.blai-app-shell .blai-clean-page {
-        padding-top: 0;
+        padding: var(--blai-mobile-canvas-inset);
+        box-sizing: border-box;
     }
 
-    #blai-purifier-popup .blai-clean-mobile-header {
-        display: block;
-        margin: 0 calc(-1 * var(--blai-mobile-canvas-inset));
-        padding: 0 var(--blai-mobile-canvas-inset);
-        background: var(--bg-surface);
-        border-bottom: var(--blai-border-1) solid var(--blai-border-soft);
+    /* 两栏改为单列堆叠，全部显示（不再二选一）。 */
+    #blai-purifier-popup .blai-clean-columns {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    #blai-purifier-popup .blai-clean-mobile-tabs {
+    #blai-purifier-popup :is(.blai-clean-primary-column, .blai-clean-secondary-column) {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--blai-panel-gap);
     }
 
-    #blai-purifier-popup .blai-clean-mobile-tab {
-        width: 100%;
-        min-width: 0;
-        height: auto;
-        min-height: var(--blai-size-38);
-        justify-content: center;
-        padding: 0 var(--blai-space-2);
-        display: inline-flex;
-        align-items: flex-end;
-        border: 0;
-        border-radius: 0;
-        text-align: center;
-        background: transparent;
-        color: var(--text-secondary);
-        font: inherit;
-        font-size: var(--blai-fs-body);
-        font-weight: var(--blai-weight-normal);
-        white-space: nowrap;
-        box-shadow: none;
+    /* 每个模块一张容器色卡：画布底与卡片之间靠明度差分区。 */
+    #blai-purifier-popup .blai-clean-page :is(.blai-clean-primary-column, .blai-clean-secondary-column) > .blai-clean-section {
+        display: block;
+        padding: var(--blai-space-14);
+        background: var(--bg-surface);
+        border: var(--blai-border-1) solid var(--border-color);
+        border-radius: var(--blai-radius-lg);
+        box-sizing: border-box;
     }
 
-    #blai-purifier-popup .blai-clean-mobile-tab > span {
-        display: inline-block;
-        position: relative;
-        padding-bottom: var(--blai-space-8);
-        color: inherit;
-        font-size: inherit;
-        font-weight: inherit;
-    }
-
-    #blai-purifier-popup .blai-clean-mobile-tab.is-active {
-        background: transparent;
-        color: var(--accent-ink);
-        font-weight: var(--blai-weight-normal);
-    }
-
-    #blai-purifier-popup .blai-clean-mobile-tab.is-active > span::after {
-        content: "";
-        position: absolute;
-        z-index: 1;
-        left: 0;
-        right: 0;
-        bottom: calc(-1 * var(--blai-border-1));
-        height: var(--blai-border-2);
-        background: var(--accent-color);
-    }
-
-    /* 二选一：数据属性由 cleanMobileTabs.js 写入，桌面无对应规则、两栏照常并行。 */
-    #blai-purifier-popup .blai-clean-page[data-clean-mobile-tab="scope"] .blai-clean-secondary-column,
-    #blai-purifier-popup .blai-clean-page[data-clean-mobile-tab="settings"] .blai-clean-primary-column {
-        display: none;
+    /* 主列 section 在桌面用 grid 撑高，这里交回普通块级，按内容高度排布。 */
+    #blai-purifier-popup .blai-clean-primary-column > .blai-clean-section {
+        grid-template-rows: none;
+        align-content: start;
     }
 }

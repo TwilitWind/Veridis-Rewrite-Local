@@ -76,7 +76,7 @@
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-pipeline li.is-active .blai-deep-clean-pipeline-marker {
-    border: var(--blai-border-2) solid var(--blai-border-highlight);
+    border: var(--blai-border-1) solid var(--blai-border-highlight);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-pipeline li.is-active .blai-deep-clean-pipeline-marker::after {

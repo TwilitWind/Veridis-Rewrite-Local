@@ -103,7 +103,7 @@
   /* 交互控件的重复几何，收成单一出处：改写一处全站同步，避免各页写各自的字面量。 */
   --blai-focus-offset: 2px;       /* :focus-visible 描边与控件的间距（按钮/开关/菜单项一致） */
   --blai-ring-inset: inset 0 0 0 var(--blai-border-1); /* 1px 内描边环，颜色由使用处叠加 */
-  --blai-ring-focus: 0 0 0 var(--blai-border-1-5); /* 焦点环画在边框外侧，不占内容区；原 inset 1.5px 会把基边框 1px 多出的 0.5px 压进文字 */
+  --blai-ring-focus: 0 0 0 var(--blai-border-1); /* 焦点环统一 1px、画在边框外侧不占内容区；避免 inset 时多出的宽度压进文字 */
   /* 说明按钮与说明气泡：工具页与 API 页共用同一套几何。 */
   --blai-info-trigger-size: var(--blai-size-18);
   --blai-info-popover-width: var(--blai-size-280);

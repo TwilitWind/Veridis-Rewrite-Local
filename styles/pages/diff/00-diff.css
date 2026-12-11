@@ -273,7 +273,7 @@
    不叠 outline-offset 的第二层、不加 box-shadow，避免与勾选态/规则定位态的边框叠成厚框。 */
 .blai-diff-change.blai-diff-nav-current {
     background-color: color-mix(in srgb, var(--blai-border-highlight) 12%, transparent);
-    outline: var(--blai-border-2) solid var(--blai-border-highlight);
+    outline: var(--blai-border-1) solid var(--blai-border-highlight);
     outline-offset: 0;
     border-radius: var(--blai-radius-4);
 }
@@ -457,9 +457,9 @@
 
 
 .blai-diff-related-mode .blai-diff-change:hover, .blai-diff-related-mode .blai-diff-change-selected {
-    outline: var(--blai-border-2) solid var(--blai-border-highlight) !important;
+    outline: var(--blai-border-1) solid var(--blai-border-highlight) !important;
     outline-offset: var(--blai-focus-offset) !important;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--blai-border-highlight) 18%, transparent) !important;
+    box-shadow: 0 0 0 var(--blai-border-1) color-mix(in srgb, var(--blai-border-highlight) 18%, transparent) !important;
 }
 }
 

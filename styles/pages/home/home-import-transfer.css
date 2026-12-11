@@ -288,6 +288,12 @@
     z-index: var(--blai-z-menu);
 }
 
+/* [hidden] 必须显式压回：display:grid 会盖过 UA 的 [hidden]{display:none}。
+   关闭后的菜单若仍显示，会停在 body 的 left:0/top:0，就是截图里飞到左上角的小浮层。 */
+.blai-rule-search-menu[hidden] {
+    display: none;
+}
+
 .blai-rule-search-menu-item {
     width: 100%;
     min-height: var(--blai-dropdown-item-height);

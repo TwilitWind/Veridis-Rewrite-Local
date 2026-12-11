@@ -57,7 +57,7 @@
 
 /* 命中处的逐条定位：单层描边压在 mark 上，与命中淡底叠加成当前落点。 */
 #blai-diff-modal .blai-diff-search-hit.blai-diff-nav-current {
-    outline: var(--blai-border-2) solid var(--blai-border-highlight);
+    outline: var(--blai-border-1) solid var(--blai-border-highlight);
     outline-offset: 0;
 }
 

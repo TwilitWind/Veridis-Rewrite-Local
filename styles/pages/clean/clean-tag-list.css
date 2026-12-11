@@ -12,7 +12,7 @@
 }
 
 #blai-purifier-popup .blai-clean-group-switch:focus-visible .blai-clean-switch-track, #blai-purifier-popup .blai-clean-switch:focus-visible .blai-clean-switch-track, #blai-purifier-popup .blai-clean-tag-switch input:focus-visible + .blai-clean-switch-track, #blai-purifier-popup .blai-clean-checkbox-switch input:focus-visible + .blai-clean-switch-track {
-    outline: var(--blai-border-2) solid color-mix(in srgb, var(--blai-border-highlight) 58%, transparent);
+    outline: var(--blai-border-1) solid color-mix(in srgb, var(--blai-border-highlight) 58%, transparent);
     outline-offset: var(--blai-focus-offset);
 }
 
