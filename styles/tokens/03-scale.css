@@ -288,10 +288,10 @@
   --blai-feedback-update-gap: var(--blai-panel-gap);
   /* 左右分栏之间 */
   --blai-column-gap: var(--blai-canvas-pad);
-  /* 模块标题块与正文之间 */
-  --blai-head-gap: var(--blai-space-8);
+  /* 模块标题块与正文之间（标题+副标题视为整体，收紧留白） */
+  --blai-head-gap: var(--blai-space-6);
   /* 模块标题块自身下内边距 */
-  --blai-head-pad: var(--blai-space-12);
+  --blai-head-pad: var(--blai-space-8);
   /* 列表行上下内边距 */
   --blai-row-pad: var(--blai-space-10);
 

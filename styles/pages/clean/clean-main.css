@@ -349,7 +349,9 @@
 #blai-purifier-popup .blai-clean-group-disclosure {
     min-width: 0;
     height: var(--blai-size-41);
-    padding: 0;
+    /* 按下会铺一层中性底：留出左右内边距让底色不贴文字，再用负外边距把折叠箭头拉回原位。 */
+    padding: 0 var(--blai-space-6);
+    margin-left: calc(-1 * var(--blai-space-6));
     display: flex;
     align-items: center;
     gap: var(--blai-space-7);

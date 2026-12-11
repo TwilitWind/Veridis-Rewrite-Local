@@ -28,11 +28,10 @@
     align-items: center;
 }
 
-/* 下拉箭头是文字按钮的一部分：紧跟当前预设文本，不再绝对贴右留空槽。 */
-#blai-purifier-popup .blai-home-preset-field::after {
+/* 下拉箭头是按钮内容的一部分：放进按钮内，高亮底才能连箭头一起覆盖。 */
+#blai-purifier-popup .blai-preset-select-trigger::after {
     content: '\f078';
     position: static;
-    margin-left: var(--blai-space-6);
     flex: 0 0 auto;
     font-family: 'Font Awesome 6 Free';
     font-size: var(--blai-fs-note);
@@ -49,7 +48,11 @@
     min-width: 0;
     height: var(--blai-size-42);
     box-sizing: border-box;
-    padding: 0 !important;
+    /* 左右留出内边距：文字和高亮底都不贴边，与箭头共用一个整体。 */
+    padding: 0 var(--blai-space-8) !important;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--blai-space-6);
     /* 顶栏预设是文字型切换入口，不是表单字段：静态无边框、无背景。 */
     border: 0 !important;
     border-radius: var(--blai-radius-sm);

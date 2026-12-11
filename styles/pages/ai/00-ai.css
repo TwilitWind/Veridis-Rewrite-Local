@@ -1,5 +1,6 @@
 /* css-frame-guard: allow .blai-ai-icon-button */
 /* css-frame-guard: allow .blai-ai-embedded-button */
+/* css-frame-guard: allow .blai-ai-icon-button */
 /* css-frame-guard: allow .blai-ai-compound-control */
 /* css-frame-guard: allow .blai-ai-key-control */
 /* AI 页：AI 改写提示、编辑器与监控弹窗。 */
@@ -427,48 +428,45 @@
 }
 
 /* 普通字段（如 Base URL）自己是一块带底色的框；
-   复合字段的底色由外层整块承接，内层只做布局。 */
+   复合字段的底色由触发器 / 输入框自身承接，外层只做排列。 */
 #blai-purifier-popup.blai-app-shell .blai-ai-control > .blai-input {
     border-radius: var(--blai-control-radius) !important;
     background: var(--blai-field-bg) !important;
 }
 
-/* select 锚点（display:none）与自绘触发器保持无表面，底色由外层复合字段整块承接。 */
-#blai-purifier-popup.blai-app-shell :is(.blai-ai-compound-control > .blai-select-box, .blai-ai-compound-control > .blai-input, .blai-ai-compound-control .blai-native-select-trigger) {
+/* select 锚点（display:none）保持无表面；自绘触发器在下方独立成块，铺自己的字段色。 */
+#blai-purifier-popup.blai-app-shell :is(.blai-ai-compound-control > .blai-select-box, .blai-ai-compound-control > .blai-input) {
     --ui-color-sec: var(--blai-surface-none);
     --blai-dropdown-bg: var(--blai-surface-none);
     border-radius: 0;
     background: var(--blai-surface-none);
 }
 
-/* API Key 输入框复用外层整块底色；保留 embedded 标记让通用焦点规则跳过。 */
+/* API Key 输入框自己是一块完整字段；保留 embedded 标记让通用焦点规则跳过。 */
 #blai-purifier-popup.blai-app-shell .blai-ai-key-control > .blai-input {
-    --ui-color-sec: var(--blai-surface-none);
-    border-radius: 0 !important;
-    background: var(--blai-surface-none) !important;
+    --ui-color-sec: var(--blai-field-bg);
+    border-radius: var(--blai-control-radius) !important;
+    background: var(--blai-field-bg) !important;
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-compound-control > .blai-select-box {
     padding-right: var(--blai-input-pad-inline) !important;
 }
 
-/* 有右侧图标的字段由外层整块承接焦点环，避免只亮输入/触发器那半边。
-   内层仍保持透明，Base URL 这类无图标字段继续由输入框自身描边。 */
-#blai-purifier-popup.blai-app-shell :is(.blai-ai-control > .blai-input, .blai-ai-prompt-input):focus {
+/* 字段本身承接焦点环；右侧图标已是独立控件，不再让外层整块一起亮。 */
+#blai-purifier-popup.blai-app-shell :is(
+    .blai-ai-control > .blai-input,
+    .blai-ai-prompt-input,
+    .blai-ai-compound-control .blai-native-select-trigger,
+    .blai-ai-key-control > .blai-input
+):focus {
     outline: none !important;
     outline-offset: 0 !important;
     border-color: transparent !important;
     box-shadow: var(--blai-ring-focus) var(--blai-border-highlight) !important;
 }
 
-#blai-purifier-popup.blai-app-shell :is(.blai-ai-compound-control, .blai-ai-key-control):has(:is(input, .blai-native-select-trigger):focus) {
-    outline: none;
-    outline-offset: 0;
-    /* 聚焦只留最外层焦点框，整块背景保持常态，不冒出更亮的一层。 */
-    background: var(--blai-field-bg);
-    box-shadow: var(--blai-ring-focus) var(--blai-border-highlight);
-}
-
+/* 连接配置里的复合字段只负责排列：下拉框与右侧图标各自成块，外层不再铺同一张底。 */
 #blai-purifier-popup.blai-app-shell .blai-ai-compound-control {
     min-width: 0;
     min-height: var(--blai-size-44);
@@ -476,9 +474,25 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: var(--blai-space-4);
-    background: var(--blai-field-bg);
+    gap: var(--blai-field-icon-gap);
+    background: var(--blai-surface-none);
+    border-radius: 0;
+}
+
+/* 下拉触发器自己是一块完整字段；caret 放回调触发器内部右侧，
+   与选项文字同属一个控件，不再单独拆成一个外置方块。 */
+#blai-purifier-popup.blai-app-shell .blai-ai-compound-control .blai-native-select-wrap {
+    min-width: 0;
+}
+
+#blai-purifier-popup.blai-app-shell .blai-ai-compound-control .blai-native-select-trigger {
+    width: 100%;
+    min-height: var(--blai-size-44);
+    padding: 0 var(--blai-space-12);
+    border: 0;
     border-radius: var(--blai-control-radius);
+    background: var(--blai-field-bg);
+    color: var(--text-main);
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-api-preset-actions {
@@ -501,9 +515,10 @@
 }
 
 #blai-purifier-popup.blai-app-shell :is(#blai-ai-api-preset-save, .blai-ai-preset-actions-toggle) {
-    width: var(--blai-size-32);
+    width: var(--blai-size-40);
     height: var(--blai-size-44);
-    min-width: var(--blai-size-32);
+    min-width: var(--blai-size-40);
+    padding: 0 var(--blai-space-8);
 }
 
 .blai-ai-preset-actions-menu {
@@ -544,18 +559,28 @@
     box-shadow: none;
     width: var(--blai-size-44);
     height: var(--blai-size-44);
-    padding: 0;
+    padding: 0 var(--blai-space-8);
     display: inline-grid;
     place-items: center;
     font-size: var(--blai-fs-body);
 }
 
-/* 连接区复合字段的 6 个图标按钮（预设保存/菜单、Key 眼睛/清空、模型刷新/菜单）
-   与左侧输入/下拉共用同一整块底色，自身不再单独铺色；全局提示词放大按钮不在复合字段内。 */
+/* 连接区右侧 UI 图标已是独立控件：各自铺与输入框/下拉框相同的圆角底色，不再嵌在字段里。 */
 #blai-purifier-popup.blai-app-shell :is(.blai-ai-compound-control, .blai-ai-preset-actions-wrap) .blai-ai-icon-button,
 #blai-purifier-popup.blai-app-shell .blai-ai-key-actions .blai-ai-embedded-button {
-    background: var(--blai-surface-none);
-    border-radius: 0;
+    background: var(--blai-field-bg);
+    border-radius: var(--blai-control-radius);
+}
+
+@media (hover: hover) {
+    #blai-purifier-popup.blai-app-shell :is(
+        .blai-ai-compound-control .blai-native-select-trigger,
+        .blai-ai-key-control > .blai-input,
+        :is(.blai-ai-compound-control, .blai-ai-preset-actions-wrap) .blai-ai-icon-button,
+        .blai-ai-key-actions .blai-ai-embedded-button
+    ):hover {
+        background: var(--blai-field-bg-hover);
+    }
 }
 
 
@@ -574,14 +599,14 @@
 }
 }
 
-/* 只高亮字段内的图标按钮；下拉触发器本身保持无高亮、无边框。
+/* 连接配置右侧的独立图标按钮做焦点反馈；下拉触发器本身保持无高亮、无边框。
    :focus 也写 outline:none，压掉浏览器在鼠标点击后补的蓝色轮廓。 */
 #blai-purifier-popup.blai-app-shell :is(.blai-ai-icon-button, .blai-ai-embedded-button):focus {
     outline: none;
     box-shadow: none;
 }
 
-/* 键盘焦点只做定位提示；字段内小图标没有空间承载悬停/按下色块，不再提供这两态。 */
+/* 键盘焦点只做定位提示；独立图标按钮不再提供 hover / active 色块。 */
 #blai-purifier-popup.blai-app-shell :is(.blai-ai-icon-button, .blai-ai-embedded-button):focus-visible {
     outline: none;
     box-shadow: none;
@@ -595,8 +620,10 @@
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-model-row .blai-ai-icon-button {
-    width: var(--blai-size-32);
+    width: var(--blai-size-40);
     height: var(--blai-size-44);
+    min-width: var(--blai-size-40);
+    padding: 0 var(--blai-space-8);
 }
 
 /* 模型区：一行 = 模型下拉 + 刷新按钮 + 操作菜单触发器；三者共用字段底色。 */
@@ -628,6 +655,7 @@
     font-weight: var(--blai-weight-normal);
 }
 
+/* 与复合下拉同理：外层只负责把输入框和右侧图标并排，字段底各自画在自己的盒子上。 */
 #blai-purifier-popup.blai-app-shell .blai-ai-key-control {
     min-width: 0;
     min-height: var(--blai-size-44);
@@ -636,16 +664,16 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: var(--blai-space-4);
-    background: var(--blai-field-bg);
-    border-radius: var(--blai-control-radius);
+    gap: var(--blai-field-icon-gap);
+    background: var(--blai-surface-none);
+    border-radius: 0;
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-key-control > .blai-input {
     padding-right: var(--blai-input-pad-inline) !important;
 }
 
-/* 眼睛 / 清空嵌在同一字段内，不再各自带边框。 */
+/* 眼睛 / 清空已在输入框框外，各自是一块独立圆角控件。 */
 #blai-purifier-popup.blai-app-shell .blai-ai-key-actions {
     position: static;
     height: auto;
@@ -655,12 +683,13 @@
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-key-actions .blai-ai-embedded-button {
-    width: var(--blai-size-32);
-    min-width: var(--blai-size-32);
+    width: var(--blai-size-40);
+    min-width: var(--blai-size-40);
     height: var(--blai-size-44);
+    padding: 0 var(--blai-space-8);
     border: 0;
-    border-radius: 0;
-    background: var(--blai-surface-none);
+    border-radius: var(--blai-control-radius);
+    background: var(--blai-field-bg);
 }
 
 #blai-purifier-popup.blai-app-shell .blai-ai-embedded-button {

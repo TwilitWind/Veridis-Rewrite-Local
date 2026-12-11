@@ -266,10 +266,10 @@
 }
 }
 
-/* 列表入口图标与下一行复选框落在同一条竖线上：按钮盒已经贴着顶栏内边距，
-   再去掉自带左内边距，图标起点才不会被多推进 6px。 */
+/* 列表入口图标与下一行复选框落在同一条竖线上：保留左右内边距让 hover 高亮底不贴边，
+   再用等量负 margin 把按钮整体左移，图标起点仍落在顶栏内边距那条线上。 */
 #blai-deep-clean-workspace .blai-deep-clean-preview-bar > .blai-deep-clean-preview-list-toggle {
-    padding-left: 0;
+    margin-left: calc(-1 * var(--blai-space-6));
 }
 
 /* 两组导航都用左右箭头：条目导航在第一行右侧，改写项导航在第二行最右。 */

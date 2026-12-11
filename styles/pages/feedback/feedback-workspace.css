@@ -130,8 +130,8 @@
     min-width: 0;
     flex: 1 1 auto;
     padding: 0;
-    /* 标签指示条贴住这条低对比分隔线，与底边完全重合；不再另起一条重线。 */
-    border-bottom: var(--blai-border-1) solid var(--blai-border-soft);
+    /* 页内顶栏（.blai-feedback-workspace-header）已有唯一一条底部分隔线；
+       这里不能再画，否则桌面端标签下方会叠成两条。 */
     display: flex;
     align-items: flex-end;
     gap: var(--blai-space-2);
@@ -192,7 +192,7 @@
     font-weight: var(--blai-weight-medium);
 }
 
-/* 2px 指示条压在顶栏最下沿，覆盖 1px 分隔线而不是停在线上方。 */
+/* 1px 指示条压在页内顶栏那条唯一分隔线上，高亮描边双端统一 1px。 */
 #blai-feedback-workspace .blai-feedback-workspace-nav button.is-active > span::after {
     content: "";
     position: absolute;
@@ -200,7 +200,7 @@
     left: 0;
     right: 0;
     bottom: calc(-1 * var(--blai-border-1));
-    height: var(--blai-border-2);
+    height: var(--blai-border-1);
     background: var(--accent-color);
 }
 

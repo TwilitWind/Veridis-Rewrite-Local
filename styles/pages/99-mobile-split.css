@@ -13,11 +13,11 @@
         background: var(--bg-surface);
     }
 
-    /* 四个标签（运行日志 / 请求与返回 / 清理诊断 / 提交反馈）整行等分。 */
+    /* 四个标签（运行日志 / 模型返回 / 清理诊断 / 提交反馈）整行等分。 */
     #blai-feedback-workspace .blai-feedback-header-row {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        border-bottom: var(--blai-border-1) solid var(--blai-border-soft);
+        /* 分隔线只由 .blai-feedback-workspace-header 提供；这里再画一条会叠成双线。 */
     }
 
     /* nav 退成透明容器，让三个按钮直接成为四等分网格的前三格。 */
@@ -47,6 +47,12 @@
 
     /* 提交反馈是第 4 个标签：外观、颜色、垂直对齐全部照搬左侧三项标签。
        align-items:flex-end 让它和左侧一样贴着底边/指示条，不再悬在中间偏上。 */
+    /* 顶栏通用 button 规则比普通标签选择器更具体，会把第 4 个标签染成正文色；
+       用同一层级的完整选择器压回去，未选中与左侧三项同为次级文字色。 */
+    #blai-feedback-workspace .blai-feedback-workspace-header .blai-feedback-rail-toggle {
+        color: var(--text-secondary);
+    }
+
     #blai-feedback-workspace .blai-feedback-rail-toggle {
         flex: 1 1 0;
         width: 100%;
@@ -87,7 +93,7 @@
     }
 
     /* 高亮只由第 4 标签选中态驱动，和左侧三项同一套强调色/指示条。 */
-    #blai-feedback-workspace .blai-feedback-rail-toggle.is-active {
+    #blai-feedback-workspace .blai-feedback-workspace-header .blai-feedback-rail-toggle.is-active {
         color: var(--accent-ink);
         font-weight: var(--blai-weight-normal);
     }
@@ -99,7 +105,7 @@
         left: 0;
         right: 0;
         bottom: calc(-1 * var(--blai-border-1));
-        height: var(--blai-border-2);
+        height: var(--blai-border-1);
         background: var(--accent-color);
     }
 

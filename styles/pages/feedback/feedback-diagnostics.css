@@ -11,12 +11,13 @@
     top: calc(-1 * var(--blai-feedback-page-pad-y));
     z-index: var(--blai-z-inner-raised);
     margin: calc(-1 * var(--blai-feedback-page-pad-y)) calc(-1 * var(--blai-feedback-page-pad-x)) 0;
-    padding: var(--blai-feedback-page-pad-y) var(--blai-feedback-page-pad-x) var(--blai-space-14);
+    padding: var(--blai-feedback-page-pad-y) var(--blai-feedback-page-pad-x) var(--blai-head-pad);
     background: var(--bg-surface);
 }
 
 #blai-feedback-workspace .blai-feedback-local-heading {
-    padding-bottom: var(--blai-space-18);
+    /* 标题+副标题视为一个整体，底部留白跟其他页 section header 同档。 */
+    padding-bottom: var(--blai-head-pad);
     display: flex;
     align-items: start;
     justify-content: space-between;
@@ -39,7 +40,7 @@
 }
 
 #blai-feedback-workspace .blai-feedback-local-heading p {
-    margin-top: var(--blai-space-5);
+    margin-top: var(--blai-space-4);
     color: var(--text-secondary);
     font-size: var(--blai-fs-body);
     line-height: 1.55;
@@ -149,7 +150,7 @@
     padding: var(--blai-feedback-box-pad);
     overflow: auto;
     box-sizing: border-box;
-    /* 运行日志与请求与返回共用这一个类：用边框把日志正文包起来。 */
+    /* 运行日志与模型返回共用这一个类：用边框把日志正文包起来。 */
     border: var(--blai-border-1) solid var(--border-color);
     border-radius: var(--blai-radius-10);
     background: var(--bg-base);
@@ -169,7 +170,8 @@
 }
 
 #blai-feedback-workspace .blai-feedback-diagnostics-intro {
-    padding-bottom: var(--blai-space-24);
+    /* 与其他页的「标题+副标题」整体使用同一档下留白。 */
+    padding-bottom: var(--blai-head-pad);
 }
 
 #blai-feedback-workspace .blai-feedback-diagnostics-intro h2 {
@@ -272,7 +274,8 @@
     }
 
     #blai-feedback-workspace .blai-feedback-workspace-content {
-        margin: var(--blai-space-8) 0 0;
+        /* 标签行到标题之间的空白只留一条缝，不再让人觉得标题悬在半空。 */
+        margin: var(--blai-space-2) 0 0;
         padding: var(--blai-space-14) var(--blai-space-10) var(--blai-page-bottom-gap);
         border-radius: 0;
     }
@@ -282,7 +285,10 @@
     #blai-feedback-workspace :is(.blai-feedback-diagnostics-intro, .blai-feedback-local-heading) {
         align-items: center;
         gap: var(--blai-space-8);
-        padding-bottom: var(--blai-space-10);
+        /* 负 margin-top 仍按 page-pad-y 抵消内容卡内边距，保证吸顶时底色铺满；
+           只把上内边距收小，标题就贴近标签行。 */
+        padding-top: var(--blai-space-6);
+        padding-bottom: var(--blai-head-pad);
         /* 副标题独立成第二行、跨满整宽；标题与右侧控件同处第一行垂直居中。
            若用 flex + align-items:center，控件会相对「标题+副标题」整体居中，
            掉到副标题旁边与标题错开约 28px。用 grid + contents 打散纯布局的标题块。 */

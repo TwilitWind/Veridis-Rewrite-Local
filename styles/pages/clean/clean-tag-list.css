@@ -85,7 +85,9 @@
 
 #blai-purifier-popup .blai-clean-tag-copy {
     min-width: 0;
-    padding: 0;
+    /* 按下会铺一层中性底：同分组折叠按钮，用内边距撑开底色、负外边距保住与分组标题的左对齐。 */
+    padding: 0 var(--blai-space-6);
+    margin-left: calc(-1 * var(--blai-space-6));
     display: grid;
     justify-items: start;
     gap: var(--blai-space-3);
@@ -395,6 +397,11 @@
 #blai-purifier-popup .blai-clean-danger-button:hover {
     filter: brightness(1.08);
 }
+}
+
+/* 实心强调按钮按下只同色加深，不落通用中性灰底（否则长按会变成一块难看的灰块）。 */
+#blai-purifier-popup .blai-clean-danger-button:active {
+    filter: brightness(.92);
 }
 
 #blai-purifier-popup .blai-clean-danger-button > i {
