@@ -1,0 +1,91 @@
+/* css-frame-guard: allow .blai-diff-search-hit */
+/* css-frame-guard: allow .blai-diff-filter-panel */
+/* 净化对比第二行状态槽：常态 / 搜索 / 撤回三态互斥，顶栏高度恒定。
+   槽本身只负责显示切换，几何与控件尺寸沿用 00-diff / 01-diff-polish 的令牌。 */
+#blai-diff-modal .blai-diff-toolbar-slot {
+    display: flex;
+    align-items: center;
+    gap: var(--blai-space-8);
+    min-width: 0;
+    width: 100%;
+}
+
+#blai-diff-modal .blai-diff-toolbar-search,
+#blai-diff-modal .blai-diff-toolbar-pick {
+    display: none;
+}
+
+#blai-diff-modal .blai-diff-toolbar[data-blai-diff-mode='search'] .blai-diff-toolbar-normal,
+#blai-diff-modal .blai-diff-toolbar[data-blai-diff-mode='pick'] .blai-diff-toolbar-normal {
+    display: none;
+}
+
+#blai-diff-modal .blai-diff-toolbar[data-blai-diff-mode='search'] .blai-diff-toolbar-search {
+    display: flex;
+}
+
+#blai-diff-modal .blai-diff-toolbar[data-blai-diff-mode='pick'] .blai-diff-toolbar-pick {
+    display: flex;
+}
+
+/* 搜索框：单行输入，宽度自适应占满剩余空间；外观与工具行控件同档。 */
+#blai-diff-modal .blai-diff-search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: var(--blai-diff-head-control, var(--blai-size-28));
+    margin: 0;
+    padding: 0 var(--blai-space-8);
+    border: var(--blai-border-1) solid var(--border-color);
+    border-radius: var(--blai-radius-sm);
+    background: var(--bg-surface);
+    color: var(--text-main);
+    font: inherit;
+    font-size: var(--blai-fs-body);
+    line-height: 1;
+}
+
+#blai-diff-modal .blai-diff-search-input::placeholder {
+    color: var(--text-secondary);
+}
+
+/* 搜索命中：字符级 <mark> 淡底，正文任意文字都能命中，不再只描整个改写项。 */
+#blai-diff-modal .blai-diff-search-hit {
+    background-color: color-mix(in srgb, var(--accent-color) 18%, transparent);
+    color: inherit;
+    border-radius: var(--blai-radius-4);
+}
+
+/* 命中处的逐条定位：单层描边压在 mark 上，与命中淡底叠加成当前落点。 */
+#blai-diff-modal .blai-diff-search-hit.blai-diff-nav-current {
+    outline: var(--blai-border-2) solid var(--blai-border-highlight);
+    outline-offset: 0;
+}
+
+/* 筛选面板改为锚在吸顶组右下的浮层：展开不占布局高度，正文不被推走。 */
+#blai-diff-modal .blai-diff-filter-panel:not([hidden]) {
+    position: absolute;
+    top: 100%;
+    right: var(--blai-modal-head-pad-x);
+    z-index: var(--blai-z-inner-raised);
+    flex-wrap: nowrap;
+    gap: var(--blai-space-4);
+    padding: var(--blai-space-6);
+    border: var(--blai-border-1) solid var(--border-color);
+    border-radius: var(--blai-radius-sm);
+    background: var(--bg-surface);
+    box-shadow: var(--blai-shadow-sm);
+}
+
+@media screen and (max-width: 600px) {
+#blai-diff-modal .blai-diff-toolbar-slot {
+    gap: var(--blai-space-2);
+}
+
+#blai-diff-modal .blai-diff-toolbar-pick {
+    flex-wrap: wrap;
+}
+
+#blai-diff-modal .blai-diff-search-input {
+    font-size: var(--blai-fs-note);
+}
+}

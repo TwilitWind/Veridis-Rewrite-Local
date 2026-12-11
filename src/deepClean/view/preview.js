@@ -86,12 +86,7 @@ function renderPreviewDiffDocument(preview, reviewItem) {
     const reverted = getRevertedBlockSet(preview, itemIndex) || new Set();
     const blocks = reviewItem?.blocks || [];
     let changeIndex = -1;
-    const renderBlock = (block, blockIndex) => {
-        if (block.type === 'equal') {
-            const text = resolveReviewRunsText(block.runs);
-            if (!text) return '';
-            return `<span class="blai-deep-clean-preview-equal">${deepCleanSafeHtml(text)}</span>`;
-        }
+    const renderChangeBlock = (block, blockIndex) => {
         changeIndex += 1;
         const isReverted = reverted.has(blockIndex);
         const oldText = resolveReviewRunsText(block.oldRuns);
@@ -107,8 +102,41 @@ function renderPreviewDiffDocument(preview, reviewItem) {
             + `<input id="${checkId}" class="blai-check-native" type="checkbox" data-deep-clean-preview-change-check="${blockIndex}" ${isReverted ? '' : 'checked'} aria-label="启用第 ${changeIndex + 1} 项改写">`
             + `</span><span class="blai-deep-clean-preview-change-body">${body}</span></span>`;
     };
+
     if (preview.displayMode === 'full') {
-        return `<div class="blai-diff-full-text blai-deep-clean-preview-diff">${blocks.map(renderBlock).join('')}</div>`;
+        /* 按自然段分块，含改写的段落挂 is-changed 卡片标识（淡底 + 左侧线，对齐净化对比）。
+           只把换行切出的「段」作为块级项，段内 equal / del / ins / 复选框仍是内联流式，
+           不会像 flex column 逐 block 分块那样把每个改写项拉成独占一行。切段只在 equal 文本里做，
+           diff 块自带复选框整体并入当前段，导航用的 data-blai-preview-change-* 原样保留。
+           聚合必须只在 full 分支里做：changeIndex 由 renderChangeBlock 累加，若在这里先跑一遍
+           再到片段分支渲染，会把片段模式的改写序号整体 +1。 */
+        const paragraphs = [];
+        let currentHtml = '';
+        let currentHasChange = false;
+        const flushParagraph = () => {
+            if (!currentHtml) return;
+            paragraphs.push({ html: currentHtml, hasChange: currentHasChange });
+            currentHtml = '';
+            currentHasChange = false;
+        };
+        blocks.forEach((block, blockIndex) => {
+            if (block.type === 'equal') {
+                const text = resolveReviewRunsText(block.runs);
+                if (!text) return;
+                text.split(/\r?\n/).forEach((line, lineIndex) => {
+                    if (lineIndex > 0) flushParagraph();
+                    if (line) currentHtml += `<span class="blai-deep-clean-preview-equal">${deepCleanSafeHtml(line)}</span>`;
+                });
+                return;
+            }
+            currentHtml += renderChangeBlock(block, blockIndex);
+            currentHasChange = true;
+        });
+        flushParagraph();
+        const paragraphHtml = paragraphs.map((paragraph) =>
+            `<div class="blai-deep-clean-preview-paragraph${paragraph.hasChange ? ' is-changed' : ''}">${paragraph.html}</div>`,
+        ).join('');
+        return `<div class="blai-diff-full-text blai-deep-clean-preview-diff is-paragraphed">${paragraphHtml}</div>`;
     }
     // 片段模式：每条改写单独成块，只带前后各一句上下文，复选框仍按原 blockIndex 工作。
     const snippets = [];
@@ -122,7 +150,7 @@ function renderPreviewDiffDocument(preview, reviewItem) {
             ? localContextSentences(resolveReviewRunsText(afterBlock.runs)) : '';
         const beforeHtml = before ? `<span class="blai-deep-clean-preview-equal">${deepCleanSafeHtml(before)}</span>` : '';
         const afterHtml = after ? `<span class="blai-deep-clean-preview-equal">${deepCleanSafeHtml(after)}</span>` : '';
-        snippets.push(`<div class="blai-deep-clean-preview-snippet">${beforeHtml}${renderBlock(block, index)}${afterHtml}</div>`);
+        snippets.push(`<div class="blai-deep-clean-preview-snippet is-changed">${beforeHtml}${renderChangeBlock(block, index)}${afterHtml}</div>`);
     });
     return `<div class="blai-diff-full-text blai-deep-clean-preview-diff is-snippet">${snippets.join('')}</div>`;
 }

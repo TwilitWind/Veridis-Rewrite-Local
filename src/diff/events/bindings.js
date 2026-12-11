@@ -31,6 +31,10 @@ export function bindDiffEventHandlers(core) {
         closeDiffModal,
         renderDiffModalContent,
         establishDiffBaselineAtIndex,
+        runDiffSearch,
+        navigateSearchHits,
+        setDiffSearchMode,
+        syncDiffToolbarMode,
     } = core;
 
     diffRuntimeState.diffModalClose = closeDiffModal;
@@ -48,6 +52,11 @@ export function bindDiffEventHandlers(core) {
         if (!msg) return;
         diffRuntimeState.currentMessage = msg;
         diffRuntimeState.diffPickMode = false;
+        diffRuntimeState.diffSearchMode = false;
+        diffRuntimeState.diffSearchQuery = '';
+        diffRuntimeState.diffSearchIndexes = [];
+        diffRuntimeState.diffSearchIndex = -1;
+        syncDiffToolbarMode();
         closeDiffRelatedModal();
         renderDiffModalContent(index);
         closeDiffActionsMenu();
@@ -233,6 +242,72 @@ export function bindDiffEventHandlers(core) {
         e.preventDefault();
         e.stopPropagation();
         setDiffFilterEnabled(!diffRuntimeState.diffFilterEnabled);
+    });
+
+    // 搜索与第二行其它状态互斥：进入时收起筛选浮层，退出时清空查询与高亮。
+    $(document).off('click', '#blai-diff-search-toggle').on('click', '#blai-diff-search-toggle', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (diffRuntimeState.diffFilterEnabled) setDiffFilterEnabled(false);
+        setDiffSearchMode(true, getCurrentDiffIndex() >= 0 ? getDiffMessageByIndex(getCurrentDiffIndex()) : null);
+    });
+
+    $(document).off('click', '#blai-diff-search-back').on('click', '#blai-diff-search-back', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setDiffSearchMode(false, null);
+    });
+
+    $(document).off('click', '#blai-diff-search-clear').on('click', '#blai-diff-search-clear', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const input = document.getElementById('blai-diff-search-input');
+        if (input) input.value = '';
+        runDiffSearch('');
+        if (input) input.focus();
+    });
+
+    // 中文输入法合成期间，Enter 是候选确认键，不能被“跳下一条”抢走。
+    $(document).off('compositionstart', '#blai-diff-search-input').on('compositionstart', '#blai-diff-search-input', function() {
+        $(this).data('blaiComposing', true);
+    });
+    $(document).off('compositionend', '#blai-diff-search-input').on('compositionend', '#blai-diff-search-input', function() {
+        $(this).removeData('blaiComposing');
+        runDiffSearch($(this).val());
+    });
+    $(document).off('focusout', '#blai-diff-search-input').on('focusout', '#blai-diff-search-input', function() {
+        $(this).removeData('blaiComposing');
+    });
+
+    $(document).off('input', '#blai-diff-search-input').on('input', '#blai-diff-search-input', function(e) {
+        // 合成过程中的临时串不搜索，等 compositionend 用最终文字查，避免拼音字母闪高亮。
+        if (e.originalEvent?.isComposing === true || $(this).data('blaiComposing') === true) return;
+        runDiffSearch($(this).val());
+    });
+
+    $(document).off('keydown', '#blai-diff-search-input').on('keydown', '#blai-diff-search-input', function(e) {
+        if (e.isComposing || e.keyCode === 229 || $(this).data('blaiComposing') === true) return;
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            e.stopPropagation();
+            navigateSearchHits(e.shiftKey ? -1 : 1);
+        } else if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopPropagation();
+            setDiffSearchMode(false, null);
+        }
+    });
+
+    $(document).off('click', '#blai-diff-search-prev').on('click', '#blai-diff-search-prev', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        navigateSearchHits(-1);
+    });
+
+    $(document).off('click', '#blai-diff-search-next').on('click', '#blai-diff-search-next', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        navigateSearchHits(1);
     });
 
     $(document).off('click', '#blai-diff-filter-panel [data-blai-diff-filter-source]').on('click', '#blai-diff-filter-panel [data-blai-diff-filter-source]', function(e) {

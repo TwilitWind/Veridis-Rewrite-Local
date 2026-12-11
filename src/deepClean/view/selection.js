@@ -89,6 +89,8 @@ export function setDeepCleanWorkspaceHeader(title, description, actionHtml = '',
     $('#blai-deep-clean-description').text(description).prop('hidden', !description);
     $('#blai-deep-clean-header-back').html(backHtml);
     $('#blai-deep-clean-header-actions').html(actionHtml);
+    // 底栏默认收起，只有扫描结果等明确需要的阶段才显示；不跟随内容滚动。
+    $('#blai-deep-clean-footer').prop('hidden', true).empty();
     // 停止态等无标题页面不留一条 58px 的空白顶栏，避免正文被顶到角落。
     $('#blai-deep-clean-workspace > .blai-deep-clean-header').prop('hidden', !title && !description && !actionHtml && !backHtml);
 }
@@ -284,12 +286,15 @@ export function renderDeepCleanScanResult(scanResult = {}) {
                 <h3 id="blai-deep-clean-scan-categories-title">命中内容项分布</h3>
                 ${categories.map(([key, label]) => `<div><span>${deepCleanSafeHtml(label)}</span><strong>${Number(affectedByType[key]) || 0}</strong></div>`).join('')}
             </section>
-            <div class="blai-deep-clean-actions">
-                <button id="blai-deep-clean-preview" class="blai-deep-clean-secondary-action" type="button" aria-label="预览并筛选" title="预览并筛选">预览</button>
-                <button id="blai-deep-clean-process-program" class="blai-deep-clean-primary-action" type="button">${directProgramApply ? '直接写入' : '开始清理'}</button>
-            </div>
         </section>
     `);
+    // 预览/写入固定在底栏，不跟随内容；底栏不画分隔线，与其它对话框底栏同一组按钮令牌。
+    $('#blai-deep-clean-footer').html(`
+        <div class="blai-deep-clean-actions">
+            <button id="blai-deep-clean-preview" class="blai-deep-clean-secondary-action" type="button" aria-label="预览并筛选" title="预览并筛选">预览</button>
+            <button id="blai-deep-clean-process-program" class="blai-deep-clean-primary-action" type="button">${directProgramApply ? '直接写入' : '开始清理'}</button>
+        </div>
+    `).prop('hidden', false);
 }
 
 export const deepCleanBatchStageLabels = {

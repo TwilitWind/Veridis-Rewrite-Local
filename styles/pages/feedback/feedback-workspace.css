@@ -472,6 +472,8 @@
 /* 涉及区域：整组共用一块画布色容器，单个标签不再各自铺底色。
    checkbox 本身就是业务读取源，选中态只换文字色，不加第二层边框。 */
 #blai-feedback-workspace .blai-feedback-area-chips {
+    /* 未选框与整组容器同色，只留描边；避免深色主题下出现亮的“洞”。 */
+    --blai-checkbox-bg: var(--bg-base);
     padding: var(--blai-space-10);
     border-radius: var(--blai-radius-10);
     background: var(--bg-base);

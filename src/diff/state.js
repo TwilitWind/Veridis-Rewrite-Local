@@ -13,6 +13,11 @@ export const diffRuntimeState = {
     diffFilterEnabled: false,
     diffSelectedSources: [],
     diffNavIndex: -1,
+    // 搜索态：第二行与常态/撤回态互斥。query 只在会话内有效，重开弹窗清空。
+    diffSearchMode: false,
+    diffSearchQuery: '',
+    diffSearchIndexes: [],
+    diffSearchIndex: -1,
 };
 
 export function getCurrentDiffIndex() {
@@ -38,6 +43,10 @@ export function resetDiffRuntimeState() {
     diffRuntimeState.diffFilterEnabled = false;
     diffRuntimeState.diffSelectedSources = [];
     diffRuntimeState.diffNavIndex = -1;
+    diffRuntimeState.diffSearchMode = false;
+    diffRuntimeState.diffSearchQuery = '';
+    diffRuntimeState.diffSearchIndexes = [];
+    diffRuntimeState.diffSearchIndex = -1;
 }
 
 export function getDiffComparisonForMessage(index, section) {

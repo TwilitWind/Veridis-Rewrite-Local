@@ -31,6 +31,7 @@
   "pages/home/home-rule-dialogs-detail.css",
   "pages/diff/00-diff.css",
   "pages/diff/01-diff-polish.css",
+  "pages/diff/02-diff-search.css",
   "pages/clean/clean-main.css",
   "pages/clean/clean-scope-tags.css",
   "pages/clean/clean-tag-list.css",

@@ -38,7 +38,7 @@
     min-width: 0;
     min-height: 0;
     display: none;
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
     /* .blai-modal-shell 带入的 align/justify:center 在 grid 上会把超高的内容区
        在行内上下居中，顶出到 header 之上——这里显式改回 stretch 让它待在自己的行里。 */
     align-items: stretch;
@@ -83,6 +83,24 @@
 
 #blai-deep-clean-workspace [hidden] {
     display: none;
+}
+
+/* 工作区底栏：扫描结果的预览/写入按钮固定在此，不随内容滚动，也不画分隔线。
+   第三行 auto 在未显示时不占高度，其它阶段的布局不受影响。 */
+#blai-deep-clean-workspace .blai-deep-clean-footer {
+    display: none;
+}
+
+#blai-deep-clean-workspace .blai-deep-clean-footer:not([hidden]) {
+    display: flex;
+    justify-content: flex-end;
+    padding: var(--blai-space-10) var(--blai-space-16);
+    background: var(--bg-base);
+}
+
+#blai-deep-clean-workspace .blai-deep-clean-footer .blai-deep-clean-actions {
+    margin: 0;
+    gap: var(--blai-space-10);
 }
 
 #blai-deep-clean-workspace .blai-deep-clean-header {

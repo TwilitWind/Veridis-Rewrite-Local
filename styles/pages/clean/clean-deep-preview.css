@@ -451,8 +451,9 @@
 }
 
 /* 预览差异与「透视净化」共用同一组阶段色：删除线、来源色底纹、正文常规字重。 */
-/* 预览正文是连续长文：改写项与原文沿正文流式排列，不套用透视弹窗 .blai-diff-full-text 的
-   flex column（那是按段落分块的），否则每个 del/ins 会被拉成独占一行。 */
+/* 全文模式正文：外层仍按原样流式排版，但正文按「自然段」拆成块级段落，
+   只有含改写的段落挂卡片（淡底 + 左侧线），纯原文段落保持无底无框，扫读时一眼定位命中位置。
+   段内 equal / del / ins / 复选框继续内联流式，不按 block 分块把每个改写项拉成独占行。 */
 #blai-deep-clean-workspace .blai-deep-clean-preview-diff.blai-diff-full-text {
     display: block;
     padding: var(--blai-space-8) var(--blai-space-10);
@@ -460,6 +461,23 @@
     overflow-wrap: anywhere;
     font-size: var(--blai-deep-clean-preview-body-font-size);
     line-height: var(--blai-deep-clean-preview-line-height);
+}
+
+/* 自然段之间只靠段距令牌分隔；命中段落卡片在段内承接底色与左线，不额外叠 margin。 */
+#blai-deep-clean-workspace .blai-deep-clean-preview-paragraph + .blai-deep-clean-preview-paragraph {
+    margin-top: var(--blai-deep-clean-preview-paragraph-gap);
+}
+
+/* css-frame-guard: allow .blai-deep-clean-preview-paragraph.is-changed */
+/* 命中段落卡片：与净化对比 .blai-diff-full-modified 同款——容器色底 + 3px 左线 + 圆角。
+   左线颜色用边框中性色，不复用强调色，避免和 del/ins 的来源色混读。
+   下内边距靠 line-height 自带行距收口，不再叠 padding-block 把卡片撑成上下不对齐的块。 */
+#blai-deep-clean-workspace .blai-deep-clean-preview-diff .blai-deep-clean-preview-paragraph.is-changed,
+#blai-deep-clean-workspace .blai-deep-clean-preview-diff .blai-deep-clean-preview-snippet.is-changed {
+    padding: var(--blai-space-6) var(--blai-space-10);
+    background: var(--bg-surface);
+    border-left: var(--blai-border-3) solid var(--border-color);
+    border-radius: var(--blai-radius-8);
 }
 
 /* 改写项：左侧复选框默认勾选；撤销后只显示原文、加来源色点，不铺底。

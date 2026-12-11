@@ -27,6 +27,7 @@ import { collectDiffStats } from '../diffStats.js';
 import { computeRevertedText } from '../revertMerge.js';
 import { collectPickedDiffItems, computePickedRevert } from '../pickRevert.js';
 import { DIFF_PICK_HINT } from '../diffCopy.js';
+import { findSearchHitMarks, syncSearchCount, clearSearchState } from '../search.js';
 
 export function createDiffInteractions({
     getDiffMessageByIndex,
@@ -170,22 +171,102 @@ export function createDiffInteractions({
     };
 
 
+    // 第二行三态互斥：搜索态优先（正在找内容），其次撤回态，最后常态。
+    // 撤回条已并入工具行的状态槽，不再是一个独立行，顶栏高度恒定。
+    const syncDiffToolbarMode = () => {
+        const search = diffRuntimeState.diffSearchMode === true;
+        const pick = !search && diffRuntimeState.diffPickMode === true;
+        const mode = search ? 'search' : (pick ? 'pick' : 'normal');
+        $('#blai-diff-toolbar').attr('data-blai-diff-mode', mode);
+        return mode;
+    };
+
+    // 搜索命中项共用「改写项」节点，因此定位/滚动直接复用既有逻辑：
+    // 把命中项的序号映射到 getVisibleRevertItems 的顺序，再滚动到该项。
+    const scrollToItem = (item) => {
+        if (!item || !item.nodes?.length) return;
+        const content = document.getElementById('blai-diff-modal-content');
+        const node = item.nodes[0];
+        if (!content || !node) return;
+        const nodeRect = node.getBoundingClientRect();
+        const contentRect = content.getBoundingClientRect();
+        const nodeTop = nodeRect.top - contentRect.top + content.scrollTop;
+        const center = nodeTop - (content.clientHeight - nodeRect.height) / 2;
+        const max = Math.max(0, content.scrollHeight - content.clientHeight);
+        content.scrollTo({ top: Math.min(Math.max(0, center), max), behavior: 'smooth' });
+    };
+
+    // 命中的 mark 节点缓存在闭包里，与 state 的命中序号数组按下标一一对应。
+    // 正文重渲染时 runDiffSearch 会重新填充，旧节点随正文一起销毁。
+    let searchHitMarks = [];
+
+    /** 输入查询词时重算命中：全文文本节点匹配 + 字符级高亮 + 计数 + 定位首条。 */
+    const runDiffSearch = (query) => {
+        const content = document.getElementById('blai-diff-modal-content');
+        diffRuntimeState.diffSearchQuery = String(query || '');
+        searchHitMarks = findSearchHitMarks(content, diffRuntimeState.diffSearchQuery);
+        diffRuntimeState.diffSearchIndexes = searchHitMarks.map((_, index) => index);
+        diffRuntimeState.diffSearchIndex = -1;
+        syncSearchCount();
+        $('#blai-diff-modal-content .blai-diff-nav-current').removeClass('blai-diff-nav-current');
+        if (searchHitMarks.length) navigateSearchHits(1);
+    };
+
+    /** 搜索态下在命中处之间循环定位，沿用当前项高亮与居中滚动。 */
+    const navigateSearchHits = (delta) => {
+        const hits = diffRuntimeState.diffSearchIndexes;
+        const index = syncSearchCount();
+        if (!hits.length) return;
+        const next = index < 0
+            ? (delta > 0 ? 0 : hits.length - 1)
+            : (index + delta + hits.length) % hits.length;
+        diffRuntimeState.diffSearchIndex = next;
+        syncSearchCount();
+        $('#blai-diff-modal-content .blai-diff-nav-current').removeClass('blai-diff-nav-current');
+        const target = searchHitMarks[next];
+        if (target?.isConnected) {
+            target.classList.add('blai-diff-nav-current');
+            scrollToItem({ nodes: [target] });
+        }
+    };
+
+    /** 进入/退出搜索态；进入时与撤回态互斥，退出时清空查询与高亮。 */
+    const setDiffSearchMode = (enabled, msg) => {
+        const next = enabled === true;
+        if (next && diffRuntimeState.diffPickMode) setDiffPickMode(false, msg);
+        diffRuntimeState.diffSearchMode = next;
+        syncDiffToolbarMode();
+        if (next) {
+            const input = document.getElementById('blai-diff-search-input');
+            if (input) requestAnimationFrame(() => { input.focus(); input.select(); });
+        } else {
+            clearSearchState(document.getElementById('blai-diff-modal-content'));
+            $('#blai-diff-modal-content .blai-diff-nav-current').removeClass('blai-diff-nav-current');
+        }
+    };
+
+    /** 正文重渲染后如需保持搜索，按当前查询重建命中与高亮。 */
+    const reapplyDiffSearch = () => {
+        if (diffRuntimeState.diffSearchMode && diffRuntimeState.diffSearchQuery) runDiffSearch(diffRuntimeState.diffSearchQuery);
+    };
+
     const syncDiffPickModeState = (msg) => {
         const enabled = diffRuntimeState.diffPickMode === true;
         const canPick = enabled && !!msg && typeof msg === 'object' && !isMessageDiffReverted(msg);
         $('#blai-diff-modal').toggleClass('blai-diff-pick-mode', canPick);
-        $('#blai-diff-pick-bar').prop('hidden', !canPick);
         $('#blai-diff-pick-hint').text(DIFF_PICK_HINT);
         $('#blai-diff-pick-toggle').attr('title', canPick ? '退出撤回所选' : '勾选改写项后撤回所选');
         $('#blai-diff-pick-icon').attr('class', canPick ? 'fa-solid fa-list-check blai-related-active-icon' : 'fa-solid fa-list-check');
         $('#blai-diff-pick-text').text(canPick ? '退出勾选' : '撤回所选');
         if (!canPick) $('#blai-diff-modal-content .blai-diff-change-picked').removeClass('blai-diff-change-picked');
         syncDiffPickConfirmState();
+        syncDiffToolbarMode();
     };
 
 
     const setDiffPickMode = (enabled, msg) => {
         const next = enabled === true;
+        if (next && diffRuntimeState.diffSearchMode) setDiffSearchMode(false, msg);
         if (next && diffRuntimeState.diffRelatedRuleMode) {
             // 相关规则与撤回所选互斥；偏好已持久化，关掉时一并写回设置。
             extension_settings[extensionName].diffRelatedRuleEnabled = false;
@@ -278,5 +359,10 @@ export function createDiffInteractions({
         syncDiffPickConfirmState,
         applySelectedDiffReverts,
         clearNavHighlight,
+        runDiffSearch,
+        navigateSearchHits,
+        setDiffSearchMode,
+        reapplyDiffSearch,
+        syncDiffToolbarMode,
     };
 }

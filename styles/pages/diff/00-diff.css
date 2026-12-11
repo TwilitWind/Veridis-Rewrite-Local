@@ -278,22 +278,12 @@
     border-radius: var(--blai-radius-4);
 }
 
-/* 撤回所选操作条：只在勾选模式出现。 */
+/* 撤回所选操作槽：并入第二行，与常态/搜索态互斥；不再自带通栏背景与分隔线。 */
 .blai-diff-pick-bar {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: var(--blai-space-8);
-    /* 背景条通栏、文字与其它行对齐：负 margin 抵消顶栏组左右 padding，
-       纵向留白只由 row-gap 给，不再叠自己的上下 padding。 */
-    margin-inline: calc(-1 * var(--blai-modal-head-pad-x));
-    padding: 0 var(--blai-modal-head-pad-x);
-    border-bottom: var(--blai-border-1) solid var(--border-color);
-    background: color-mix(in srgb, var(--accent-color) 8%, var(--bg-surface));
-}
-
-.blai-diff-pick-bar[hidden] {
-    display: none;
 }
 
 .blai-diff-pick-hint {

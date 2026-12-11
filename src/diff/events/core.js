@@ -17,7 +17,6 @@ import { showRecleanseFeedback } from '../recleanseFeedback.js';
 import { collectAiScopeSegments } from '../../aiRewrite/matching.js';
 import { getMessageDiffBranchKey } from '../../chat/messageBranch.js';
 import { getMessageDiffMeta, isMessageDiffReverted } from '../messageMeta.js';
-import { hasManualEdit } from '../diffStats.js';
 import { showRelatedRulesForDiffElement } from './diffRelatedRules.js';
 import { establishDiffBaselineAtIndex } from '../baseline.js';
 import { syncRelatedRuleRuntime } from '../preferences.js';
@@ -27,8 +26,9 @@ import { requestManualAiRewriteForMessage } from '../../aiRewrite/index.js';
 import { closeMenuPopover, openMenuPopover } from '../../ui/popover.js';
 import { buildEmptyRewriteHint, buildFilterEmptyHtml } from '../emptyHint.js';
 import { getVisibleDiffSections } from '../sourceFilter.js';
-import { buildBaselineEmptyHtml, buildManualEditHintHtml, buildRevertedEmptyHtml, buildRevertedHistoryLostHtml, mountDiffRewriteHelp, mountDiffSourceLegend } from '../diffCopy.js';
+import { buildBaselineEmptyHtml, buildRevertedEmptyHtml, buildRevertedHistoryLostHtml, mountDiffRewriteHelp, mountDiffSourceLegend } from '../diffCopy.js';
 import { createDiffInteractions } from './interactions.js';
+import { clearSearchState } from '../search.js';
 
 // 差异弹窗的一次性闭包：状态与工具函数集中在此，绑定层通过返回对象读取。
 export function recleanseDiffMessageAtIndex(index) {
@@ -243,6 +243,11 @@ export function createDiffEventsCore() {
         syncDiffPickConfirmState,
         applySelectedDiffReverts,
         clearNavHighlight,
+        runDiffSearch,
+        navigateSearchHits,
+        setDiffSearchMode,
+        reapplyDiffSearch,
+        syncDiffToolbarMode,
     } = createDiffInteractions({
         getDiffMessageByIndex,
         syncDiffRelatedModeState,
@@ -272,8 +277,11 @@ export function createDiffEventsCore() {
         closeDiffRelatedModal();
         diffRuntimeState.diffRelatedRuleMode = false;
         diffRuntimeState.diffPickMode = false;
+        diffRuntimeState.diffSearchMode = false;
         syncDiffRelatedModeState();
         syncDiffPickModeState(null);
+        clearSearchState($('#blai-diff-modal-content').get(0));
+        syncDiffToolbarMode();
         diffRuntimeState.diffFilterEnabled = false;
         diffRuntimeState.diffSelectedSources = [];
         syncDiffFilterControls();
@@ -304,6 +312,7 @@ export function createDiffEventsCore() {
                 : buildRevertedEmptyHtml(msg.mes === meta.originalMes ? 'original' : 'different'));
             syncDiffStats(msg);
             syncDiffNavState();
+            reapplyDiffSearch();
             syncDiffPickModeState(msg);
             return;
         }
@@ -311,6 +320,7 @@ export function createDiffEventsCore() {
             contentEl.html(buildBaselineEmptyHtml());
             syncDiffStats(msg);
             syncDiffNavState();
+            reapplyDiffSearch();
             syncDiffPickModeState(msg);
             return;
         }
@@ -340,15 +350,13 @@ export function createDiffEventsCore() {
         }
         if (controller.signal.aborted || diffRuntimeState.currentMessage !== msg
             || getDiffMessageByIndex(index) !== msg || getMessageDiffBranchKey(msg) !== branchKey) return;
-        // 手改提示属于「手改」来源，只有该来源参与渲染时才出现。
-        const showManual = visibleSections === null || visibleSections.includes('manual');
-        const notice = showManual && hasManualEdit(msg, meta) ? buildManualEditHintHtml() : '';
         // 筛选后没有任何命中时说明筛选结果，不套用「本次净化没有改写」的规则诊断。
         const empty = visibleSections === null ? buildEmptyRewriteHint() : buildFilterEmptyHtml();
-        contentEl.html(notice + (mode === 'full'
+        contentEl.html(mode === 'full'
             ? `<div class="blai-diff-full-text">${rendered.join('') || empty}</div>`
-            : rendered.join('<hr class="blai-diff-divider">') || empty));
+            : rendered.join('<hr class="blai-diff-divider">') || empty);
         assignDiffRevertItemIds($('#blai-diff-modal-content').get(0));
+        reapplyDiffSearch();
         syncDiffStats(msg);
         // DOM 已按可见来源重建，定位索引随之复位，避免指向已不存在的节点。
         diffRuntimeState.diffNavIndex = -1;
@@ -378,5 +386,9 @@ export function createDiffEventsCore() {
         closeDiffModal,
         renderDiffModalContent,
         establishDiffBaselineAtIndex,
+        runDiffSearch,
+        navigateSearchHits,
+        setDiffSearchMode,
+        syncDiffToolbarMode,
     };
 }
