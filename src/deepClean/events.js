@@ -1,7 +1,7 @@
 // 负责深度净化的用户操作绑定，并把生命周期与复核变更委托给现有深度净化负责人。
 import { extensionName } from '../settings/defaults.js';
 import { getAppContext } from '../host/appContext.js';
-import { showConfirmModal } from '../ui/notifications.js';
+import { showConfirmModal, showToast } from '../ui/notifications.js';
 import { deepCleanRuntimeState } from './state.js';
 import { logger } from '../log.js';
 import {
@@ -148,6 +148,7 @@ const startDeepCleanProcessing = async () => {
         if (result?.complete) renderDeepCleanComplete(result.summary);
         else if (result) renderDeepCleanReview(result, getDeepCleanLookaheadProgress());
         else if (deepCleanRuntimeState.deepCleanPhase === 'stopped') handleDeepCleanStopped();
+        else showToast('清理未能启动，请重试', undefined, 'warning');
     } catch (error) {
         logger.error('[Deep Clean] Batch processing failed', error);
         showInitialSelectionError(error);

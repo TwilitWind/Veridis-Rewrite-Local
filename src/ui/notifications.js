@@ -117,9 +117,9 @@ function openPluginDialog({ title = '提示', message, value = null, placeholder
                 .appendTo($card);
         const $actions = $('<div class="blai-modal-actions"></div>').appendTo($card);
         if (showCancel) {
-            $('<button type="button" class="blai-secondary-btn"></button>').text(cancelText).appendTo($actions);
+            $('<button type="button" class="blai-secondary-btn" data-dialog-result="cancel"></button>').text(cancelText).appendTo($actions);
         }
-        $('<button type="button" class="blai-primary-btn"></button>')
+        $('<button type="button" class="blai-primary-btn" data-dialog-result="ok"></button>')
             .text(okText)
             .toggleClass('blai-danger-btn', danger === true)
             .appendTo($actions);
@@ -136,8 +136,11 @@ function openPluginDialog({ title = '提示', message, value = null, placeholder
                 resolve(result);
             });
         };
-        $actions.on('click', 'button', function () {
-            const isOk = $(this).hasClass('blai-primary-btn');
+        // click + touchend 双通道：部分手机 WebView 的合成 click 会丢失，
+        // 触摸时 touchend 先到即生效；settled 保证两个事件只处理一次。
+        // 用显式 data 判定结果，不靠样式类反推：样式变化不能再改变按钮行为。
+        $actions.on('click touchend', 'button', function () {
+            const isOk = $(this).attr('data-dialog-result') === 'ok';
             if (!isOk) return close(value === null ? false : null);
             close(value === null ? true : String($input.val() || ''));
         });

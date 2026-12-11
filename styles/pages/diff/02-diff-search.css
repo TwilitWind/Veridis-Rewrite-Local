@@ -61,6 +61,14 @@
     outline-offset: 0;
 }
 
+/* 搜索无命中时内容区不再保留无关正文，只留一条简短空状态。 */
+#blai-diff-modal .blai-diff-search-empty {
+    padding: var(--blai-space-12) var(--blai-space-8);
+    color: var(--text-secondary);
+    font-size: var(--blai-fs-note);
+    line-height: 1.6;
+}
+
 /* 筛选面板改为锚在吸顶组右下的浮层：展开不占布局高度，正文不被推走。 */
 #blai-diff-modal .blai-diff-filter-panel:not([hidden]) {
     position: absolute;

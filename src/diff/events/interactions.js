@@ -199,12 +199,85 @@ export function createDiffInteractions({
     // 命中的 mark 节点缓存在闭包里，与 state 的命中序号数组按下标一一对应。
     // 正文重渲染时 runDiffSearch 会重新填充，旧节点随正文一起销毁。
     let searchHitMarks = [];
+    let searchBaseHtml = '';
+    let searchBaseCaptured = false;
 
-    /** 输入查询词时重算命中：全文文本节点匹配 + 字符级高亮 + 计数 + 定位首条。 */
+    /** 搜索开始前留一份完整正文：每次输入都从这份原文重算，避免 mark / 隐藏态层层叠加。 */
+    const captureDiffSearchBase = (content) => {
+        if (!content || content.dataset.blaiSearchFiltered === '1') return;
+        searchBaseHtml = content.innerHTML;
+        searchBaseCaptured = true;
+    };
+
+    const restoreDiffSearchBase = (content) => {
+        if (!content || !searchBaseCaptured) return;
+        content.innerHTML = searchBaseHtml;
+        delete content.dataset.blaiSearchFiltered;
+        searchHitMarks = [];
+    };
+
+    const resetDiffSearchBase = () => {
+        searchBaseHtml = '';
+        searchBaseCaptured = false;
+        searchHitMarks = [];
+    };
+
+    /** 退出搜索或关闭弹窗：先还原完整正文，再清高亮与计数。 */
+    const clearDiffSearchUi = (content) => {
+        restoreDiffSearchBase(content);
+        clearSearchState(content);
+    };
+
+    /** 片段全文两种模式都按改写块过滤；无块结构时退回顶层子节点。 */
+    const getDiffSearchFilterBlocks = (content) => {
+        const blocks = Array.from(content.querySelectorAll('.blai-diff-snippet, .blai-diff-full-modified, .blai-diff-full-normal'));
+        if (blocks.length) return blocks;
+        return Array.from(content.children).filter((node) => node.tagName !== 'HR');
+    };
+
+    /** 搜索态下只保留含命中的块；一条都没有时给空状态，不让无关正文继续占着内容区。 */
+    const filterDiffSearchContent = (content, query) => {
+        const blocks = getDiffSearchFilterBlocks(content);
+        let kept = 0;
+        blocks.forEach((block) => {
+            if (block.querySelector('mark.blai-diff-search-hit')) {
+                kept += 1;
+            } else {
+                block.hidden = true;
+            }
+        });
+        if (kept) {
+            content.dataset.blaiSearchFiltered = '1';
+            return;
+        }
+        content.replaceChildren();
+        const empty = document.createElement('div');
+        empty.className = 'blai-diff-search-empty';
+        empty.textContent = `没有找到“${String(query || '').trim()}”`;
+        content.appendChild(empty);
+        content.dataset.blaiSearchFiltered = '1';
+    };
+
+    /** 输入查询词时重算命中：过滤无关正文 + 字符级高亮 + 计数 + 定位首条。 */
     const runDiffSearch = (query) => {
         const content = document.getElementById('blai-diff-modal-content');
-        diffRuntimeState.diffSearchQuery = String(query || '');
-        searchHitMarks = findSearchHitMarks(content, diffRuntimeState.diffSearchQuery);
+        if (!content) return;
+        const keyword = String(query || '');
+        diffRuntimeState.diffSearchQuery = keyword;
+        captureDiffSearchBase(content);
+        restoreDiffSearchBase(content);
+
+        if (!keyword.trim()) {
+            searchHitMarks = [];
+            diffRuntimeState.diffSearchIndexes = [];
+            diffRuntimeState.diffSearchIndex = -1;
+            syncSearchCount();
+            $('#blai-diff-modal-content .blai-diff-nav-current').removeClass('blai-diff-nav-current');
+            return;
+        }
+
+        searchHitMarks = findSearchHitMarks(content, keyword);
+        filterDiffSearchContent(content, keyword);
         diffRuntimeState.diffSearchIndexes = searchHitMarks.map((_, index) => index);
         diffRuntimeState.diffSearchIndex = -1;
         syncSearchCount();
@@ -237,10 +310,13 @@ export function createDiffInteractions({
         diffRuntimeState.diffSearchMode = next;
         syncDiffToolbarMode();
         if (next) {
+            captureDiffSearchBase(document.getElementById('blai-diff-modal-content'));
             const input = document.getElementById('blai-diff-search-input');
             if (input) requestAnimationFrame(() => { input.focus(); input.select(); });
         } else {
-            clearSearchState(document.getElementById('blai-diff-modal-content'));
+            const content = document.getElementById('blai-diff-modal-content');
+            clearDiffSearchUi(content);
+            resetDiffSearchBase();
             $('#blai-diff-modal-content .blai-diff-nav-current').removeClass('blai-diff-nav-current');
         }
     };
@@ -363,6 +439,8 @@ export function createDiffInteractions({
         navigateSearchHits,
         setDiffSearchMode,
         reapplyDiffSearch,
+        resetDiffSearchBase,
+        clearDiffSearchUi,
         syncDiffToolbarMode,
     };
 }

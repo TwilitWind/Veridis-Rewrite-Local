@@ -489,7 +489,7 @@
 .blai-plugin-dialog,
 #blai-risk-confirm-modal,
 #blai-risk-info-modal {
-    z-index: var(--blai-z-modal-raised);
+    z-index: var(--blai-z-dialog);
 }
 
 /* 对话框卡片一律取当前主题容器色；手机端由 99-mobile.css 的同名规则补齐。

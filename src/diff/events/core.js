@@ -28,7 +28,6 @@ import { buildEmptyRewriteHint, buildFilterEmptyHtml } from '../emptyHint.js';
 import { getVisibleDiffSections } from '../sourceFilter.js';
 import { buildBaselineEmptyHtml, buildRevertedEmptyHtml, buildRevertedHistoryLostHtml, mountDiffRewriteHelp, mountDiffSourceLegend } from '../diffCopy.js';
 import { createDiffInteractions } from './interactions.js';
-import { clearSearchState } from '../search.js';
 
 // 差异弹窗的一次性闭包：状态与工具函数集中在此，绑定层通过返回对象读取。
 export function recleanseDiffMessageAtIndex(index) {
@@ -247,6 +246,8 @@ export function createDiffEventsCore() {
         navigateSearchHits,
         setDiffSearchMode,
         reapplyDiffSearch,
+        resetDiffSearchBase,
+        clearDiffSearchUi,
         syncDiffToolbarMode,
     } = createDiffInteractions({
         getDiffMessageByIndex,
@@ -280,7 +281,8 @@ export function createDiffEventsCore() {
         diffRuntimeState.diffSearchMode = false;
         syncDiffRelatedModeState();
         syncDiffPickModeState(null);
-        clearSearchState($('#blai-diff-modal-content').get(0));
+        clearDiffSearchUi($('#blai-diff-modal-content').get(0));
+        resetDiffSearchBase();
         syncDiffToolbarMode();
         diffRuntimeState.diffFilterEnabled = false;
         diffRuntimeState.diffSelectedSources = [];
@@ -389,6 +391,7 @@ export function createDiffEventsCore() {
         runDiffSearch,
         navigateSearchHits,
         setDiffSearchMode,
+        resetDiffSearchBase,
         syncDiffToolbarMode,
     };
 }

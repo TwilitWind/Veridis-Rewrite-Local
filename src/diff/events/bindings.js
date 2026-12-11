@@ -34,6 +34,7 @@ export function bindDiffEventHandlers(core) {
         runDiffSearch,
         navigateSearchHits,
         setDiffSearchMode,
+        resetDiffSearchBase,
         syncDiffToolbarMode,
     } = core;
 
@@ -56,6 +57,7 @@ export function bindDiffEventHandlers(core) {
         diffRuntimeState.diffSearchQuery = '';
         diffRuntimeState.diffSearchIndexes = [];
         diffRuntimeState.diffSearchIndex = -1;
+        resetDiffSearchBase();
         syncDiffToolbarMode();
         closeDiffRelatedModal();
         renderDiffModalContent(index);

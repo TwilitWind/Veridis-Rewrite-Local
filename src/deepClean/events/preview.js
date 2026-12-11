@@ -1,8 +1,8 @@
 // 深度净化的预览区交互：入口、筛选、逐条定位、差异勾选与提交。
 // 从 events.js 拆出；主流程通过 startDeepCleanProcessing 回调接回执行阶段。
 import { logger } from '../../log.js';
-import { showAlertModal, showConfirmModal } from '../../ui/notifications.js';
-import { openMenuPopover, closeMenuPopover, getPortalMenu } from '../../ui/popover.js';
+import { showAlertModal, showConfirmModal, showToast } from '../../ui/notifications.js';
+import { openMenuPopover, closeMenuPopover, closeAllMenuPopovers, getPortalMenu } from '../../ui/popover.js';
 import { deepCleanRuntimeState } from '../state.js';
 import { applyDeepCleanPreviewSelection } from '../lifecycle.js';
 import { cancelDeepCleanReviewComparisons } from '../review.js';
@@ -66,12 +66,19 @@ const commitPreviewAndRun = async (preview, runAll) => {
         preview.included = new Set(preview.itemIndexes);
     }
     if (preview.included.size === 0) return;
+    // 先关掉可能残留的下拉菜单：portal 菜单层级高，会盖住确认框的执行按钮导致点不到。
+    closeAllMenuPopovers();
     if (!await showConfirmModal(`本次将对 ${preview.included.size} 个内容项执行清理并写回正式数据，操作不可撤销。确定执行吗？`, { okText: '执行' })) return;
-    applyDeepCleanPreviewSelection(lifecycle, preview.skipped, preview.aiCache, preview.revertedBlocks);
-    // 执行前取消在途预览：否则 AI 预览回调会在处理进度页上重绘预览。
-    cancelDeepCleanPreviewRequest(preview);
-    lifecycle.previewSession = null;
-    startDeepCleanProcessing();
+    try {
+        applyDeepCleanPreviewSelection(lifecycle, preview.skipped, preview.aiCache, preview.revertedBlocks);
+        // 执行前取消在途预览：否则 AI 预览回调会在处理进度页上重绘预览。
+        cancelDeepCleanPreviewRequest(preview);
+        lifecycle.previewSession = null;
+        startDeepCleanProcessing();
+    } catch (error) {
+        logger.error('[Deep Clean] preview commit failed', error);
+        showToast('清理启动失败，请重试', String(error?.message || error || ''), 'error');
+    }
 };
 
 $(document).off('click', '#blai-deep-clean-preview').on('click', '#blai-deep-clean-preview', () => {
