@@ -28,8 +28,7 @@ function collectSubruleFromForm() {
     }
 
     if (mode === 'regex' && hasPendingRegexReplacementInput()) {
-        const recognizeLabel = String($('#blai-modal-sub-regex-recognize').text() || '识别为替换项').trim();
-        showToast(`还有未识别的替换内容，请先点「${recognizeLabel}」。`, undefined, 'error');
+        showToast('请先识别替换内容', undefined, 'error');
         $('#blai-modal-sub-rep').trigger('focus');
         return null;
     }

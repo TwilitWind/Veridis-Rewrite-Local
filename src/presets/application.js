@@ -33,13 +33,12 @@ export function saveActivePresetSnapshot(options = {}) {
     const settings = extension_settings[extensionName];
     const active = String(settings.activePreset || '');
     if (!active) {
-        if (options.toast !== false) showToast('当前为临时预设，请点「新建」保存。', undefined, 'warning');
+        if (options.toast !== false) showToast('临时预设未保存', undefined, 'warning');
         return false;
     }
     settings.presets[active] = buildPresetEntry(settings.rules || [], getActivePresetAiSettings(settings.aiRewrite));
     saveSettingsDebounced();
     markRulesDataDirty({ rulesUi: false });
-    if (options.toast !== false) showToast('已保存', undefined, 'success');
     return true;
 }
 

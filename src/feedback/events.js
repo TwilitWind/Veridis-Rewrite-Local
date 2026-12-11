@@ -77,7 +77,6 @@ function exportWorkspaceText(kind, label) {
     anchor.click();
     anchor.remove();
     URL.revokeObjectURL(url);
-    showToast(`${label}已导出`, undefined, 'success');
 }
 
 async function copyWorkspaceText(kind, label) {
@@ -85,7 +84,6 @@ async function copyWorkspaceText(kind, label) {
     if (!text || text.startsWith('暂无')) return;
     try {
         await copyTextToClipboard(text);
-        showToast(`${label}已复制`, undefined, 'success');
     } catch (_) {
         showToast(`${label}复制失败`, undefined, 'error');
     }
@@ -317,15 +315,15 @@ export function bindFeedbackEvents() {
     });
 
     $(document).off('click', '#blai-ai-monitor-copy').on('click', '#blai-ai-monitor-copy', () => {
-        copyWorkspaceText('context', '请求与返回');
+        copyWorkspaceText('context', '模型返回');
     });
 
     $(document).off('click', '#blai-ai-monitor-export').on('click', '#blai-ai-monitor-export', () => {
-        exportWorkspaceText('context', '请求与返回');
+        exportWorkspaceText('context', '模型返回');
     });
 
     $(document).off('click', '#blai-ai-monitor-clear').on('click', '#blai-ai-monitor-clear', async () => {
-        const confirmed = await showConfirmModal('清空后，本地保存的请求与返回记录将移除，无法恢复。确定清空吗？', {
+        const confirmed = await showConfirmModal('清空后，本地保存的模型返回记录将移除，无法恢复。确定清空吗？', {
             okText: '清空',
             danger: true,
         });
@@ -333,7 +331,7 @@ export function bindFeedbackEvents() {
         clearAiCommunicationRecords();
         // 清空后立刻重绘，否则旧内容还留在屏幕上，用户会以为按钮没生效。
         renderAiContext();
-        showToast('请求与返回已清空', undefined, 'success');
+        showToast('模型返回已清空', undefined, 'success');
     });
 
     $(document).off('click', '#blai-feedback-diagnostics-copy').on('click', '#blai-feedback-diagnostics-copy', () => {
@@ -366,7 +364,7 @@ export function bindFeedbackEvents() {
             invalidateFeedbackPreview();
             showFeedbackSubmissionStatus(`提交成功。反馈 ID：${result.feedbackId}`, 'success');
             clearRenderedFeedbackPreview({ preserveSubmissionStatus: true });
-            showToast(`匿名反馈已提交 · ID ${result.feedbackId}`, '如需更新提醒，请在贴内附 ID 并 @我，处理后会在贴内回复。', 'success');
+            showToast(`反馈已提交（ID ${result.feedbackId}）`, undefined, 'success');
         } catch (error) {
             const message = error instanceof Error ? error.message : String(error);
             showFeedbackSubmissionStatus(`提交失败：${message}`, 'error');

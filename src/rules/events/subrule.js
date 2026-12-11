@@ -79,7 +79,6 @@ export function bindRuleSubruleEditorEvents() {
         } else if (action === 'copy') {
             list.splice(index + 1, 0, deepClone(list[index]));
             renderSubrulesToModal();
-            showToast('已复制该条规则', undefined, 'success');
         } else if (action === 'transfer') {
             openSubruleTransferModal(index);
         } else if (action === 'remark') {

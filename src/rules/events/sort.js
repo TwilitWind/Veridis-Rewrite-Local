@@ -16,7 +16,7 @@ export function bindRuleSortEvents() {
     function reverseRuleOrder() {
         const rules = extension_settings[extensionName].rules || [];
         if (rules.length < 2) {
-            showToast('至少需要两个分组才能反转顺序。');
+            showToast('至少需要两个分组');
             return;
         }
         rules.reverse();
@@ -93,7 +93,7 @@ export function bindRuleSortEvents() {
     function enterSortMode() {
         const rules = extension_settings[extensionName].rules || [];
         if (rules.length < 2) {
-            showToast('至少需要两个分组才能排序。');
+            showToast('至少需要两个分组');
             return;
         }
         closeGroupFilterMenu();
@@ -111,7 +111,7 @@ export function bindRuleSortEvents() {
         syncSortModeUi();
         markRulesUiDirty(true);
         renderTags();
-        showToast('已进入排序模式：拖动卡片，或用「更多」里的置顶 / 上移 / 下移 / 置底。');
+        showToast('已进入排序模式：拖动或用「更多」调整顺序');
     }
 
     // 顶栏下拉：排序与「更多」共用开合逻辑，菜单由 popover.js 挂到 body。
@@ -164,7 +164,6 @@ export function bindRuleSortEvents() {
         markRulesDataDirty();
         saveSettingsDebounced();
         exitSortMode();
-        showToast('分组顺序已保存', undefined, 'success');
     });
 
     $(document).off('click', '#blai-home-sort-cancel').on('click', '#blai-home-sort-cancel', (e) => {
@@ -174,7 +173,6 @@ export function bindRuleSortEvents() {
         const rules = extension_settings[extensionName].rules || [];
         if (Array.isArray(snapshot)) rules.splice(0, rules.length, ...snapshot);
         exitSortMode();
-        showToast('已恢复原顺序');
     });
 
     // ---------------- 拖拽排序：桌面用拖拽，触屏用快捷动作 ----------------

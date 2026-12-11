@@ -83,7 +83,6 @@ export function bindPresetEvents() {
             presetsRuntimeState.lastPresetBindingSignature = '';
             saveSettingsDebounced();
             refreshCharacterBindingUI();
-            showToast(isBound ? '已解除角色卡绑定' : '已绑定到当前角色卡', undefined, 'success');
             return;
         }
 
@@ -106,7 +105,6 @@ export function bindPresetEvents() {
             presetsRuntimeState.lastPresetBindingSignature = '';
             saveSettingsDebounced();
             refreshCharacterBindingUI();
-            showToast(isBound ? '已解除对话补全预设绑定' : '已绑定到当前对话补全预设', undefined, 'success');
         }
     };
 
@@ -153,7 +151,6 @@ export function bindPresetEvents() {
         presetsRuntimeState.lastPresetBindingSignature = '';
         saveSettingsDebounced();
         refreshCharacterBindingUI();
-        showToast('已解除绑定', undefined, 'success');
     });
 
     $(document).off('click', '#blai-preset-rename').on('click', '#blai-preset-rename', async function() {
@@ -176,7 +173,6 @@ export function bindPresetEvents() {
         markPresetsUiDirty(true);
         saveSettingsDebounced();
         updateToolbarUI();
-        showToast(`已重命名为：${newName}`, undefined, 'success');
     });
 
     $(document).off('click', '#blai-preset-delete').on('click', '#blai-preset-delete', async function() {
@@ -198,7 +194,6 @@ export function bindPresetEvents() {
             saveSettingsDebounced();
             renderTags();
             updateToolbarUI();
-            showToast('已删除', undefined, 'success');
         }
     });
 
@@ -214,7 +209,6 @@ export function bindPresetEvents() {
         saveSettingsDebounced();
         updateToolbarUI();
         renderTags(); // 必须重新渲染以清空列表
-        showToast(`已新建预设：${name}`, undefined, 'success');
     });
 
     $(document).off('click', '#blai-preset-export').on('click', '#blai-preset-export', function() {

@@ -3,7 +3,6 @@
  */
 import { extensionName } from '../settings/defaults.js';
 import { getAppContext } from '../host/appContext.js';
-import { showToast } from './notifications.js';
 import { openMenuPopover, closeMenuPopover } from './popover.js';
 
 // 主题清单是显示名/图标的唯一来源；settings 层的合法值校验见 migration.js。
@@ -64,6 +63,5 @@ export function bindThemeEvents() {
         applyThemeMode(mode);
         closeMenuPopover(document.getElementById('blai-theme-menu'));
         saveSettingsDebounced();
-        showToast(`已切换主题：${themeByMode.get(normalizeThemeMode(mode)).label}`, undefined, 'success');
     });
 }

@@ -59,7 +59,7 @@ export function bindScopeEvents() {
         if (scopeTags.find((tag) => tag.startTag === parsed.value.startTag && tag.id !== editId)) { applyScopeTagValidationError('该范围标签已存在，无需重复添加。'); $('#blai-scope-tag-input').trigger('focus'); return false; }
         const currentBuiltinKey = currentTag?.builtinKey || ''; const inferredBuiltinKey = getBuiltinStartTagKey(parsed.value.startTag); const nextBuiltinKey = currentBuiltinKey ? (inferredBuiltinKey || currentBuiltinKey) : inferredBuiltinKey; const dismissedBuiltinKeys = [...normalizeScopeTagBuiltinDismissedList(settings.scopeTagBuiltinDismissed)]; if (currentBuiltinKey && inferredBuiltinKey && inferredBuiltinKey !== currentBuiltinKey) dismissedBuiltinKeys.push(currentBuiltinKey);
         const nextScopeTag = { id: editId || createScopeTagId(), startTag: parsed.value.startTag, endTag: parsed.value.endTag, label: parsed.value.label, groupId: getSelectedScopeTagGroupId(), enabled: currentTag ? currentTag.enabled !== false : true }; if (nextBuiltinKey) nextScopeTag.builtinKey = nextBuiltinKey;
-        persistScopeTags(editId ? scopeTags.map((tag) => (tag.id === editId ? { ...tag, ...nextScopeTag, enabled: tag.enabled !== false } : tag)) : [...scopeTags, nextScopeTag], { dismissedBuiltinKeys }); showToast(editId ? '范围标签已更新' : '范围标签已添加', undefined, 'success'); resetScopeTagEditor(); return true;
+        persistScopeTags(editId ? scopeTags.map((tag) => (tag.id === editId ? { ...tag, ...nextScopeTag, enabled: tag.enabled !== false } : tag)) : [...scopeTags, nextScopeTag], { dismissedBuiltinKeys }); resetScopeTagEditor(); return true;
     };
     let openGroupMenu = null;
     let openGroupMenuTrigger = null;
@@ -110,7 +110,6 @@ export function bindScopeEvents() {
         const groups = getScopeTagGroups();
         if (groups.some((group) => group.name === groupName)) { showToast('该分组已存在', undefined, 'error'); return; }
         persistScopeTagGroups([...groups, { id: createScopeTagGroupId(), name: groupName }]);
-        showToast('分组已创建', undefined, 'success');
     });
     $(document).off('click', '#blai-scope-tag-new').on('click', '#blai-scope-tag-new', () => { closeScopeTagActionMenu(); closeScopeGroupMenus(); openScopeTagEditor(null); });
 

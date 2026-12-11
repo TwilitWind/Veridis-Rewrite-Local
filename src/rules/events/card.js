@@ -5,7 +5,7 @@ import { getAppContext } from '../../host/appContext.js';
 import { markRulesDataDirty, markRulesUiDirty, rulesUiState } from '.././state.js';
 import { getRuleActivationWarning, isRuleActivationWarningEnabled } from '.././model.js';
 import { deepClone } from '../../presets/model.js';
-import { showRiskInfoModal, showToast } from '../../ui/notifications.js';
+import { showRiskInfoModal } from '../../ui/notifications.js';
 import { closeMenuPopover, getPortalMenu, openMenuPopover } from '../../ui/popover.js';
 import { openEditModal, openTransferModal, renderTags } from '.././view.js';
 
@@ -120,7 +120,6 @@ export function bindRuleCardEvents() {
             markRulesDataDirty();
             saveSettingsDebounced();
             renderTagsPreserveBatchSelection();
-            showToast(copiedCount > 1 ? `已复制 ${copiedCount} 个规则分组` : '已复制规则分组', undefined, 'success');
             return;
         }
 

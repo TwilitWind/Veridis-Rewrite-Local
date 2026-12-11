@@ -255,27 +255,27 @@ export function renderAiContext() {
     content.innerHTML = `
         <section class="blai-feedback-local-view">
             <header class="blai-feedback-local-heading">
-                <div><h2>请求与返回</h2><p>查看本插件实际发送的请求及返回结果。其中可能包含提示词、上下文和模型回复，仅在本地显示。</p></div>
+                <div><h2>模型返回</h2><p>查看本插件实际发送的请求及返回结果。其中可能包含提示词、上下文和模型回复，仅在本地显示。</p></div>
                 ${logActionGroup([
-                    logActionButton('blai-ai-monitor-copy', 'fa-regular fa-copy', '复制请求与返回', {
+                    logActionButton('blai-ai-monitor-copy', 'fa-regular fa-copy', '复制模型返回', {
                         iconOnly: true,
                         disabled: !hasEntries,
-                        title: '复制请求与返回到剪贴板',
+                        title: '复制模型返回到剪贴板',
                     }),
-                    logActionButton('blai-ai-monitor-export', 'fas fa-file-arrow-down', '导出请求与返回', {
+                    logActionButton('blai-ai-monitor-export', 'fas fa-file-arrow-down', '导出模型返回', {
                         iconOnly: true,
                         disabled: !hasEntries,
-                        title: '导出请求与返回为文本文件',
+                        title: '导出模型返回为文本文件',
                     }),
-                    logActionButton('blai-ai-monitor-clear', 'fas fa-eraser', '清空请求与返回', {
+                    logActionButton('blai-ai-monitor-clear', 'fas fa-eraser', '清空模型返回', {
                         danger: true,
                         iconOnly: true,
                         disabled: !hasEntries,
-                        title: '清空全部请求与返回记录',
+                        title: '清空全部模型返回记录',
                     }),
                 ])}
             </header>
-            <pre id="blai-ai-monitor-output" class="blai-feedback-log-output" tabindex="0" aria-label="请求与返回"></pre>
+            <pre id="blai-ai-monitor-output" class="blai-feedback-log-output" tabindex="0" aria-label="模型返回"></pre>
         </section>
     `;
     content.querySelector('#blai-ai-monitor-output').textContent = recordText;

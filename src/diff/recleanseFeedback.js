@@ -3,5 +3,5 @@ import { showToast } from '../ui/notifications.js';
 
 export function showRecleanseFeedback(textChanged) {
     if (textChanged) return;
-    showToast('本次未产生改写：规则未命中或结果相同', undefined, 'info');
+    showToast('本次无改写', undefined, 'info');
 }
