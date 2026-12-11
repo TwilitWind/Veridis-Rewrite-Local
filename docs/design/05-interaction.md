@@ -16,14 +16,14 @@
 - 悬停（仅桌面 `@media (hover: hover)`）：轻按钮统一 `--blai-state-hover-bg` + `--blai-state-hover-ink`（中性微底 / 正文色）；不缩放、不换强调色。危险项用 `--blai-state-danger-hover-bg` 保留危险色文字。
 - 按下（双端）：轻按钮统一 `--blai-state-active-bg`（比悬停再深一档）；选中项用 `--blai-state-selected-active-bg`；主按钮用 `--blai-state-primary-active-bg`，危险按钮用 `--blai-state-danger-active-bg` / `--blai-state-danger-solid-active-bg`，全部同色加深，不缩放。active 规则不放在 hover 查询里。
 - 选中 / 展开（持续态）：用 `--blai-state-selected-bg` / `--blai-state-selected-ink`（底层仍读 `--blai-focus-fill` / `--blai-focus-ink`）。选中规则写在 hover 之后，鼠标停在激活项上也不会被中性 hover 抹掉。
-- 键盘焦点：独立按钮用 `--blai-ring-focus` 外描边，不放在 hover 查询里；字段内图标按钮因容器裁切改用 `--blai-state-selected-bg`，但 hover 不得再借这个强调色块。
+- 键盘焦点：独立按钮用 `--blai-ring-focus` 外描边，不放在 hover 查询里；连接配置右侧外置图标按钮改用 `--blai-state-selected-bg`，但 hover 不得再借这个强调色块。
 - 禁用：降透明度 + `pointer-events:none` + `aria-disabled`；手机端没有 hover，只保留按下 / 选中 / 焦点 / 禁用。
 - 主按钮与危险按钮保留自己的语义色：hover 只压暗一档，按下再压暗一档；不为它们另造中性 hover 块。
 
 ## 焦点 / 高亮
 
-- 焦点 / 选中的强调色统一走 `--blai-border-highlight`（= 当前主题 `--accent-color`）：带边框控件把边框与内描边染成同一色，不叠 outline / 外阴影；焦点环统一走 `--blai-ring-focus`（1.5px，画在边框外侧），只让描边变粗绝不挤占内容区，静态不画框（宿主原生 `textarea:focus` 会画自己的主题色边框，插件用 `border: 0 !important` 压掉，避免叠成两种颜色并挤压文字）。
-- 只有字段内 UI 图标按钮的键盘焦点用 `--blai-focus-fill` 铺满自身方块，不画描边；通用按钮 outline 明确排除 `.blai-ai-icon-button`、`.blai-ai-embedded-button`、`.blai-native-select-trigger`、`.blai-preset-menu-item`（描边会被右侧图标截断成半截高亮框）。
+- 焦点 / 选中的强调色统一走 `--blai-border-highlight`（= 当前主题 `--accent-color`）：带边框控件把边框与内描边染成同一色，不叠 outline / 外阴影；焦点环统一走 `--blai-ring-focus`（1px，画在边框外侧），只让描边变粗绝不挤占内容区，静态不画框（宿主原生 `textarea:focus` 会画自己的主题色边框，插件用 `border: 0 !important` 压掉，避免叠成两种颜色并挤压文字）。
+- 只有连接配置右侧外置 UI 图标按钮的键盘焦点用 `--blai-focus-fill` 铺满自身方块，不画描边；通用按钮 outline 明确排除 `.blai-ai-icon-button`、`.blai-ai-embedded-button`、`.blai-native-select-trigger`、`.blai-preset-menu-item`（描边会被右侧图标截断成半截高亮框）。
 
 ## 改写反馈
 
